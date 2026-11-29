@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
-  // Keep links from the old Wix site (and Google's index of it) working.
+  // Keep links from the old Weebly site (and Google's index of it) working.
   async redirects() {
     return [
       { source: "/contact-us.html", destination: "/contact", permanent: true },
@@ -14,8 +14,10 @@ const nextConfig: NextConfig = {
       { source: "/our-products.html", destination: "/products", permanent: true },
       { source: "/new-stock.html", destination: "/products?tag=new", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
-      // Old Wix shop pages (still in Google's index).
+      // Old shop pages (still in Google's index).
       { source: "/store/:path*", destination: "/products", permanent: true },
+      // Old downloadable price lists. Temporary, so a current list can take this address later.
+      { source: "/uploads/:path(.*\\.pdf)", destination: "/contact", permanent: false },
     ];
   },
   turbopack: {
