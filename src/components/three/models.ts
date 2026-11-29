@@ -240,30 +240,6 @@ function euroCylinder(len: number, thumbTurn: boolean) {
   return g;
 }
 
-/**
- * Australian-style security door lock: a narrow, tall escutcheon with a lever (hinged doors)
- * or a vertical D-pull (sliding doors), and the key cylinder below the handle.
- */
-function securityDoorLock(body: Mat, kind: "lever" | "pull") {
-  const g = new THREE.Group();
-  const W = 42, H = 200, T = 14;
-  g.add(rbox(W, H, T, 6, body));
-  // Key cylinder face
-  g.add(at(cyl(8.5, 3, MATS.nickel(), 40), 0, -52, T / 2 + 1, Math.PI / 2, 0, 0));
-  g.add(at(rbox(1.4, 8, 1, 0.2, MATS.nylonBlack()), 0, -52, T / 2 + 2.6));
-  if (kind === "lever") {
-    g.add(at(cyl(11, 6, body, 40), 0, 34, T / 2 + 3, Math.PI / 2, 0, 0));
-    g.add(tubeAlong([[0, 34, T / 2 + 5], [0, 34, T / 2 + 20], [10, 32, T / 2 + 25], [95, 22, T / 2 + 25]], 6, body));
-  } else {
-    // Vertical D-pull standing proud of the plate
-    g.add(tubeAlong([[0, 70, T / 2], [0, 66, T / 2 + 22], [0, 40, T / 2 + 26], [0, 0, T / 2 + 26], [0, -14, T / 2 + 22], [0, -18, T / 2]], 6, body));
-    g.add(at(rbox(14, 26, 6, 2, body), 0, 52, T / 2 + 2));
-  }
-  g.add(at(screwHead(2.4, MATS.steel()), 0, 88, T / 2, Math.PI / 2, 0, 0));
-  g.add(at(screwHead(2.4, MATS.steel()), 0, -88, T / 2, Math.PI / 2, 0, 0));
-  return g;
-}
-
 /** Mortice lock with two extension boxes on a faceplate (3 point systems). */
 function threePoint(sliding: boolean) {
   const g = new THREE.Group();
@@ -512,6 +488,260 @@ function spigotBlock(withBolt: boolean) {
   return g;
 }
 
+
+// ---------- batch 2: locks, clips and brackets matched to showroom photos ----------
+const blackSatin = () => physical("#1e2024", 0.38, 0.1, { clearcoat: 0.5 });
+
+/** Flat plate with fully rounded (stadium) ends, in the XY plane. */
+function stadium(w: number, h: number) {
+  const s = new THREE.Shape();
+  const r = w / 2;
+  s.absarc(0, h / 2 - r, r, 0, Math.PI, false);
+  s.absarc(0, -h / 2 + r, r, Math.PI, Math.PI * 2, false);
+  s.closePath();
+  return s;
+}
+
+/** Euro-profile cylinder cut-out (keyhole shape) as a path. */
+function euroHole(cx: number, cy: number) {
+  const p = new THREE.Path();
+  p.absarc(cx, cy + 6, 8.5, Math.PI * 1.1, Math.PI * 1.9 + Math.PI * 2, true);
+  p.lineTo(cx + 5, cy - 18);
+  p.absarc(cx, cy - 18, 5, 0, Math.PI, true);
+  p.closePath();
+  return p;
+}
+
+/** Lever handle on a rosette, curving down (security and hinged door locks). */
+function leverDown(mat: Mat, len = 120) {
+  const g = new THREE.Group();
+  g.add(at(cyl(11, 8, mat, 40), 0, 0, 4, Math.PI / 2, 0, 0));
+  g.add(tubeAlong([[0, 0, 6], [0, -2, 24], [0, -16, 32], [0, -len * 0.6, 33], [0, -len, 31]], 7.5, mat));
+  return g;
+}
+
+/** KL16: lever on a long narrow escutcheon with a euro cylinder cut-out below. */
+function hingeDoorLock(mat: Mat) {
+  const g = new THREE.Group();
+  const s = stadium(34, 230);
+  s.holes.push(euroHole(0, -58), circlePath(0, 100, 2.4), circlePath(0, -102, 2.4));
+  g.add(shapeSolid(s, 9, mat, 1.2));
+  g.add(at(leverDown(mat, 125), 0, 50, 4.5));
+  return g;
+}
+
+/** KL01: tall rectangular lock body with a side faceplate, ribbed latch bolt and a lever. */
+function securityLockBody(mat: Mat) {
+  const g = new THREE.Group();
+  g.add(rbox(36, 180, 22, 6, mat));
+  g.add(at(rbox(4, 210, 26, 1, mat), 21, -6, -2));
+  const bolt = new THREE.Group();
+  bolt.add(rbox(16, 22, 14, 1.5, MATS.nickel()));
+  for (let i = 0; i < 6; i++) bolt.add(at(rbox(0.8, 22.4, 14.4, 0.2, MATS.steel()), -6 + i * 2.4, 0, 0));
+  g.add(at(bolt, 30, 55, -2));
+  g.add(at(leverDown(mat, 110), 0, 30, 11));
+  return g;
+}
+
+/** KL03: narrow escutcheon with two square spindle holes, a cylinder recess and a side flange. */
+function slidingDoorLock(mat: Mat) {
+  const g = new THREE.Group();
+  const s = stadium(42, 200);
+  s.holes.push(euroHole(0, -50));
+  g.add(shapeSolid(s, 10, mat, 1.2));
+  for (const y of [60, -18]) {
+    g.add(at(cyl(8, 2, mat, 32), 0, y, 5.5, Math.PI / 2, 0, 0));
+    g.add(at(rbox(7, 7, 2.6, 0.3, MATS.rubber()), 0, y, 6.4, 0, 0, Math.PI / 4));
+  }
+  g.add(at(rbox(20, 12, 2, 0.5, mat), 0, 22, 5.8));
+  g.add(at(rbox(3, 230, 22, 0.8, mat), 24, 0, -6));
+  return g;
+}
+
+/** KL18: slim lock with the key cylinder at the top and a recessed flush pull. */
+function slimKeyedLock(mat: Mat) {
+  const g = new THREE.Group();
+  const s = roundedRectShape(30, 190, 6);
+  g.add(shapeSolid(s, 10, mat, 1));
+  g.add(at(cyl(6, 2, MATS.nickel(), 32), 0, 78, 5.5, Math.PI / 2, 0, 0));
+  g.add(at(rbox(1.2, 7, 1, 0.2, MATS.rubber()), 0, 78, 6.8));
+  g.add(at(cyl(1.6, 1, MATS.rubber(), 16), 0, 52, 5.4, Math.PI / 2, 0, 0));
+  g.add(at(rbox(18, 78, 3, 3, MATS.rubber()), 0, -8, 4.2));
+  g.add(at(rbox(14, 66, 3, 3, mat), 0, -4, 5.2));
+  g.add(at(rbox(3, 190, 18, 0.6, physical("#6b4a3a", 0.6)), -17, 0, -6));
+  return g;
+}
+
+/** KL20: small rectangular window lock with ribbed top, key cylinder and a blue key. */
+function windowKeyLock() {
+  const g = new THREE.Group();
+  const m = MATS.nylonBlack();
+  g.add(rbox(44, 72, 16, 3, m));
+  g.add(at(rbox(36, 14, 4, 2, m), 0, 30, 9, -0.35, 0, 0));
+  for (let i = 0; i < 6; i++) g.add(at(rbox(1.4, 12, 1.2, 0.3, physical("#101113", 0.7)), -12 + i * 4.6, 26, 9.3));
+  g.add(at(cyl(9, 3, MATS.nickel(), 36), 0, 2, 9, Math.PI / 2, 0, 0));
+  const key = new THREE.Group();
+  key.add(at(rbox(8, 18, 3, 3, MATS.nylonBlue()), 0, 12, 0));
+  key.add(at(rbox(4, 6, 2, 0.4, MATS.stainless()), 0, 1, 0));
+  g.add(at(key, 0, 2, 11, 0, 0, 0.15));
+  return g;
+}
+
+/** KL22: magnetic latch, ribbed body in a frame, plus the flat keeper strip. */
+function magneticLatch() {
+  const g = new THREE.Group();
+  const m = MATS.nylonBlack();
+  const frame = roundedRectShape(34, 84, 4);
+  frame.holes.push(roundedRectShape(24, 70, 2));
+  g.add(shapeSolid(frame, 10, m, 0.8));
+  g.add(at(rbox(24, 70, 6, 1, m), 0, 0, -1.5));
+  for (let i = 0; i < 8; i++) g.add(at(rbox(1, 64, 0.8, 0.2, physical("#0f1012", 0.8)), -9.5 + i * 2.7, 0, 1.9));
+  for (const y of [30, -30]) g.add(at(rbox(10, 10, 7, 1, m), 6, y, 0.5));
+  g.add(at(plate(14, 74, 3, m, [[0, 30, 2.6], [0, -30, 2.6]], 2), 30, -60, 0));
+  return g;
+}
+
+/** KL09: round latch made of two D halves; the right half carries the lock knob. */
+function roundLatch() {
+  const g = new THREE.Group();
+  const m = physical("#24262a", 0.6);
+  for (const side of [-1, 1]) {
+    const s = new THREE.Shape();
+    s.absarc(0, 0, 40, -Math.PI / 2, Math.PI / 2, false);
+    s.closePath();
+    const half = shapeSolid(s, 12, m, 1.2);
+    half.scale.x = side;
+    half.position.x = side * 1;
+    g.add(half);
+    const pocket = new THREE.Shape();
+    pocket.absarc(0, 0, 33, -Math.PI / 3, Math.PI / 3, false);
+    pocket.absarc(0, 0, 18, Math.PI / 3, -Math.PI / 3, true);
+    const pk = shapeSolid(pocket, 2, physical("#111214", 0.8), 0.3);
+    pk.scale.x = side;
+    pk.position.set(side * 1, 0, 5.8);
+    g.add(pk);
+    for (const y of [30, -30]) g.add(at(screwHead(2.6, MATS.brass()), side * 9, y, 6, Math.PI / 2, 0, 0));
+  }
+  g.add(at(cyl(5, 3, MATS.nickel(), 24), 14, 4, 7.5, Math.PI / 2, 0, 0));
+  g.add(at(cyl(4.5, 3, MATS.nickel(), 24), 22, -10, 7.5, Math.PI / 2, 0, 0));
+  return g;
+}
+
+/** Curtain/blind track bracket: channel body with a white clip cartridge; optional wall flange. */
+function trackBracket(len: number, clips: number, mat: Mat, flange: boolean) {
+  const g = new THREE.Group();
+  const prof = polyShape([[-11, 0], [-11, 5], [-9, 5], [-9, 1.4], [9, 1.4], [9, 5], [11, 5], [11, 0]]);
+  const body = shapeSolid(prof, len, mat, 0.3);
+  body.rotation.x = Math.PI / 2;
+  g.add(body);
+  const holes = clips > 1 ? [len / 2 - 6, 0, -len / 2 + 6] : [len / 2 - 6];
+  for (const y of holes) g.add(at(cyl(2.4, 2, MATS.rubber(), 16), 0, y, 0.5, Math.PI / 2, 0, 0));
+  const clipYs = clips === 1 ? [-len * 0.15] : [len * 0.25, -len * 0.25];
+  for (const y of clipYs) {
+    g.add(at(rbox(14, 22, 8, 1.5, MATS.nylonWhite()), 0, y, 5));
+    g.add(at(screwHead(2.2, MATS.brass()), 0, y - 4, 9, Math.PI / 2, 0, 0));
+  }
+  if (flange) {
+    const f = plate(32, 26, 1.6, mat, [[-8, 0, 2.6], [8, 0, 2.6], [0, 6, 2]], 1);
+    g.add(at(f, 0, len / 2 + 0.8, 13, Math.PI / 2 + 0.5, 0, 0));
+  }
+  return g;
+}
+
+/** U-shaped sheet clip (AU007/2): flat back, two folded sides and a lip over the top. */
+function uClip() {
+  const t = 0.8, w = 28, d = 7, h = 38;
+  const prof = polyShape([[-w / 2, 0], [w / 2, 0], [w / 2, d], [w / 2 - t, d], [w / 2 - t, t], [-w / 2 + t, t], [-w / 2 + t, d], [-w / 2, d]]);
+  const body = shapeSolid(prof, h, MATS.zinc(), 0.2);
+  body.rotation.x = Math.PI / 2;
+  const g = group(body);
+  g.add(at(rbox(w + 2, t, d + 4, 0.2, MATS.zinc()), 0, h / 2 + t / 2, d / 2 - 1));
+  g.rotation.y = 0.25;
+  return g;
+}
+
+/** Clear swivel clip: short sleeve with a round paddle. */
+function clearSwivel(arm: number) {
+  const g = new THREE.Group();
+  const m = MATS.clear();
+  const sleeve = mesh(new THREE.CylinderGeometry(5, 5, 12, 32, 1, true), m);
+  g.add(at(sleeve, 0, 0, 0, 0, 0, Math.PI / 2));
+  g.add(at(rbox(1.6, arm, 10, 0.4, m), 3, -arm / 2 - 3, 0));
+  g.add(at(cyl(7, 1.6, m, 32), 3, -arm - 6, 0, 0, 0, Math.PI / 2));
+  return g;
+}
+
+/** RL01/1: pair of white nylon angle strips, stacked. */
+function springGuide() {
+  const g = new THREE.Group();
+  const m = MATS.nylonWhite();
+  for (let i = 0; i < 2; i++) {
+    const s = shapeSolid(polyShape([[0, 0], [3, 0], [3, 40], [0, 40]]), 10, m, 0.3);
+    const top = at(rbox(26, 3, 10, 0.6, m), 12, 40, 0, 0, 0, 0.5);
+    const piece = group(s, top);
+    piece.position.set(i * 4, i * -3, i * 1.5);
+    g.add(piece);
+  }
+  g.position.set(-8, -20, 0);
+  return g;
+}
+
+/** AU060 commercial bracket: galvanised strap with two pressed tabs and holes at one end. */
+function strapBracket() {
+  const m = MATS.zinc();
+  const s = roundedRectShape(150, 30, 1);
+  s.holes.push(circlePath(48, 7, 4.2), circlePath(48, -7, 2.4), circlePath(62, 7, 2.4), circlePath(62, -7, 4.2));
+  const g = group(shapeSolid(s, 1.6, m, 0.2));
+  for (const x of [-60, 5]) {
+    g.add(at(rbox(14, 22, 1.4, 0.4, m), x, 0, 6, 0, -0.6, 0));
+    g.add(at(rbox(4, 22, 7, 0.4, m), x - 6, 0, 3));
+  }
+  return g;
+}
+
+/** HG/Packers: flat aluminium strip with a hole, a slot and a hole. */
+function hingePacker() {
+  const s = roundedRectShape(90, 16, 1);
+  s.holes.push(circlePath(-34, 0, 2.4), slotPath(0, 0, 18, 2.6, false), circlePath(34, 0, 2.4));
+  return group(shapeSolid(s, 1.6, alu(), 0.2));
+}
+
+/** PC04: sub sill end cap, flat plate with a chamfered toe and a return lip. */
+function sillEndCap(mat: Mat) {
+  const g = new THREE.Group();
+  g.add(shapeSolid(polyShape([[0, 0], [100, 0], [100, 22], [26, 22], [8, 6], [0, 6]]), 2.5, mat, 0.3));
+  g.add(at(rbox(104, 2.5, 10, 0.5, mat), 50, 23, 4));
+  g.add(at(rbox(2.5, 8, 10, 0.4, mat), 101, 20, 4));
+  g.position.set(-50, -10, 0);
+  return g;
+}
+
+/** GK45: black foam gasket, a cut length of the 45 mm strip. */
+function gasketPad() {
+  return group(rbox(100, 45, 3, 0.8, physical("#1d1e20", 0.95)));
+}
+
+/** AU044/1: subsill packer cut from a T section, 100 mm long. */
+function teePacker() {
+  const m = alu();
+  const sec = polyShape([[-18, 0], [18, 0], [18, -2.6], [1.3, -2.6], [1.3, -48], [-1.3, -48], [-1.3, -2.6], [-18, -2.6]]);
+  const solid = shapeSolid(sec, 100, m, 0.3);
+  const g = group(solid);
+  g.rotation.y = Math.PI / 2;
+  g.position.y = 24;
+  return g;
+}
+
+/** AU607/1 skirting end cap: long black plate with a pointed nose and a raised rib. */
+function skirtingCap() {
+  const m = MATS.nylonBlack();
+  const g = new THREE.Group();
+  g.add(shapeSolid(polyShape([[-60, -6], [44, -6], [44, 6], [-52, 6], [-64, 0]]), 3, m, 0.3));
+  g.add(at(rbox(70, 10, 6, 0.6, m), -6, 0, 4));
+  for (const x of [-34, 30]) g.add(at(rbox(3, 18, 8, 0.4, m), x, 0, 2));
+  return g;
+}
+
 // ---------- catalogue of models by product id ----------
 type Builder = (fin: string) => THREE.Group;
 
@@ -548,23 +778,10 @@ const MODELS: Record<string, Builder> = {
     return g;
   },
   // Bent stainless "hat" clip that holds a spreader bar in the screen frame.
-  "AU007/2": () => {
-    const t = 0.8;
-    const s = new THREE.Shape();
-    s.moveTo(-14, 0); s.lineTo(-7, 0); s.lineTo(-7, 9); s.lineTo(7, 9); s.lineTo(7, 0); s.lineTo(14, 0);
-    s.lineTo(14, t); s.lineTo(7 + t, t); s.lineTo(7 + t, 9 + t); s.lineTo(-7 - t, 9 + t); s.lineTo(-7 - t, t); s.lineTo(-14, t);
-    s.closePath();
-    return group(shapeSolid(s, 12, MATS.stainless(), 0.2));
-  },
-  "AU007/3": () => swivelClip(22, 0),
-  "AU007/4": () => swivelClip(30, 4),
-
-  "AU607/1": () => {
-    const g = new THREE.Group();
-    g.add(rbox(25, 45, 2.5, 1, MATS.nylonBlack()));
-    g.add(at(rbox(19, 38, 8, 0.6, MATS.nylonBlack()), 0, 0, -5));
-    return g;
-  },
+  "AU007/2": () => uClip(),
+  "AU007/3": () => clearSwivel(10),
+  "AU007/4": () => clearSwivel(18),
+  "AU607/1": () => skirtingCap(),
   BL01: () => clutch(MATS.nylonWhite()),
   "BL01/New": () => clutch(MATS.nylonGrey()),
   BL03: () => {
@@ -638,79 +855,28 @@ const MODELS: Record<string, Builder> = {
     g.add(at(screwHead(2.6, MATS.steel()), 0, 11, 0));
     return g;
   },
-  "AU087/3": () => {
-    const g = new THREE.Group();
-    const m = MATS.nylonWhite();
-    g.add(plate(22, 44, 3, m, [[0, 12, 2.4], [0, -12, 2.4]], 3));
-    g.add(at(rbox(14, 6, 50, 2, m), 0, 16, 25));
-    g.add(at(rbox(30, 8, 16, 2, m), 0, 12, 52));
-    return g;
-  },
-  "AU087/4": () => {
-    const g = new THREE.Group();
-    g.add(at(plate(36, 20, 3, MATS.nylonWhite(), [[-11, 0, 2.4], [11, 0, 2.4]], 3), 0, 0, 0, -Math.PI / 2, 0, 0));
-    g.add(at(rbox(30, 8, 16, 2, MATS.nylonWhite()), 0, -5.5, 0));
-    return g;
-  },
-  "AU087/5": () => {
-    const g = new THREE.Group();
-    g.add(at(plate(64, 20, 3, MATS.nylonWhite(), [[-24, 0, 2.4], [0, 0, 2.4], [24, 0, 2.4]], 3), 0, 0, 0, -Math.PI / 2, 0, 0));
-    g.add(at(rbox(26, 8, 16, 2, MATS.nylonWhite()), -16, -5.5, 0));
-    g.add(at(rbox(26, 8, 16, 2, MATS.nylonWhite()), 16, -5.5, 0));
-    return g;
-  },
+  "AU087/3": () => trackBracket(64, 1, MATS.nylonWhite(), true),
+  "AU087/4": () => trackBracket(40, 1, MATS.beige(), false),
+  "AU087/5": () => trackBracket(80, 2, MATS.beige(), false),
   "AU087/6": () => coil(26, 12, 18, MATS.tape(), 8),
 
   "BS-WOOL": () => coil(55, 18, 7, MATS.pileBlack(), 14),
   "BS-FRINGE": () => coil(50, 18, 5, MATS.pileBlue(), 12),
-  GK45: () => coil(48, 24, 22, MATS.foam(), 12),
-
   HG01: (fin) => screenHinge(finishMat(fin, MATS.beige)),
   HG02: () => flushHinge(100, 64, 2.5, 5, MATS.stainless()),
   HG03: (fin) => hinge(30, 90, 3, 4.4, finishMat(fin, MATS.zinc), 3, 3, 165, true),
   HG04: (fin) => flushHinge(100, 64, 2.5, 5, finishMat(fin, MATS.diecastBlack)),
-  "HG/Packers": () => {
-    const g = new THREE.Group();
-    for (let i = 0; i < 3; i++) {
-      const p = plate(18, 90, 1, MATS.zinc(), [], 1.5, [
-        [0, -28, 8, 2.2, true],
-        [0, 0, 8, 2.2, true],
-        [0, 28, 8, 2.2, true],
-      ]);
-      g.add(at(p, i * 5, i * 1.2 + 0.5, i * 3, -Math.PI / 2, 0, i * 0.08));
-    }
-    return g;
-  },
-
   // Keyed sliding window lock: black rounded body with a cylinder on top.
-  KL20: () => {
-    const g = new THREE.Group();
-    g.add(rbox(48, 14, 20, 6, MATS.nylonBlack()));
-    g.add(at(cyl(6, 3, MATS.nickel(), 32), 4, 7.5, 0));
-    g.add(at(rbox(1.2, 1, 6, 0.2, MATS.nylonBlack()), 4, 9.1, 0));
-    return g;
-  },
+  KL20: () => windowKeyLock(),
   // Semicircle screen door latch: inside latch with a small lever plus the outside pull.
-  KL09: () => {
-    const g = new THREE.Group();
-    g.add(semicircle(26, 12, MATS.nylonBlack()));
-    g.add(at(rbox(20, 6, 6, 2, MATS.nylonBlack()), 0, 12, 9));
-    g.add(at(semicircle(26, 8, MATS.nylonBlack()), 0, -42, 0));
-    return g;
-  },
+  KL09: () => roundLatch(),
   "KL09/1": () => {
     const g = new THREE.Group();
     g.add(semicircle(30, 14, MATS.nylonBlack()));
     g.add(at(semicircle(20, 8, MATS.nylonGrey()), 0, 2, 5));
     return g;
   },
-  KL22: () => {
-    const g = new THREE.Group();
-    g.add(at(rbox(46, 14, 12, 3, MATS.nylonBlack()), -10, 0, 0));
-    g.add(at(rbox(6, 10, 8, 1, MATS.steel()), 15.5, 0, 0));
-    g.add(at(plate(12, 40, 2, MATS.stainless(), [[0, 13, 2], [0, -13, 2]], 2), 34, 0, 0, 0, Math.PI / 2, 0));
-    return g;
-  },
+  KL22: () => magneticLatch(),
   // Pneumatic screen door closer: tube, piston rod and the two mounting brackets.
   DC01: (fin) => {
     const m = finishMat(fin, MATS.nylonBlack);
@@ -728,33 +894,15 @@ const MODELS: Record<string, Builder> = {
   WR01: () => windowRoller(true),
   WR02: () => windowRoller(false),
   RL01: () => blockRoller(),
-  "RL01/1": () => {
-    const g = new THREE.Group();
-    g.add(rbox(30, 14, 12, 2, MATS.nylonBlack()));
-    g.add(at(helix(3.5, 1.4, 9, 0.6, MATS.stainless()), 0, 7, 0));
-    return g;
-  },
   // Tandem door roller: zinc U-carriage with two wheels and an adjuster.
   RL02: () => doubleRoller(),
   // Flat steel strap bracket with slots and holes.
-  AU060: () => group(plate(26, 120, 3, MATS.zinc(), [[0, 45, 3], [0, -45, 3]], 3, [
-    [0, 18, 16, 3, true],
-    [0, -18, 16, 3, true],
-  ])),
-
-  KL01: (fin) => securityDoorLock(finishMat(fin, MATS.nylonBlack), "lever"),
-  KL03: (fin) => securityDoorLock(finishMat(fin, MATS.nylonBlack), "pull"),
-  KL16: (fin) => securityDoorLock(finishMat(fin, MATS.nylonBlack), "lever"),
+  AU060: () => strapBracket(),
+  KL01: (fin) => securityLockBody(finishMat(fin, blackSatin)),
+  KL03: (fin) => slidingDoorLock(finishMat(fin, blackSatin)),
+  KL16: (fin) => hingeDoorLock(finishMat(fin, blackSatin)),
   // Slim keyed sliding window lock.
-  KL18: (fin) => {
-    const m = finishMat(fin, MATS.zinc);
-    const g = new THREE.Group();
-    g.add(rbox(70, 12, 14, 4, m));
-    g.add(at(rbox(14, 13, 15, 4, MATS.nylonBlack()), 30, 0, 0));
-    g.add(at(cyl(4.5, 2, MATS.nickel(), 32), -18, 6.5, 0));
-    g.add(at(rbox(1, 1, 4, 0.2, MATS.nylonBlack()), -18, 7.6, 0));
-    return g;
-  },
+  KL18: (fin) => slimKeyedLock(finishMat(fin, blackSatin)),
   KL10: () => threePoint(false),
   KL11: () => threePoint(true),
   // Pair of D-pull handles for double-opening sliding doors.
@@ -771,23 +919,14 @@ const MODELS: Record<string, Builder> = {
     }
     return g;
   },
+  "RL01/1": () => springGuide(),
+  "HG/Packers": () => hingePacker(),
+  PC04: (fin) => sillEndCap(finishMat(fin, MATS.nylonBlack)),
+  GK45: () => gasketPad(),
+  "AU044/1": () => teePacker(),
   "KL01/1": () => euroCylinder(60, false),
   "KL16/1": () => euroCylinder(45, true),
 };
-
-function swivelClip(len: number, offset: number) {
-  const g = new THREE.Group();
-  const m = MATS.clear();
-  g.add(at(plate(12, 12, 1.6, m, [[0, 0, 2]], 5), 0, 0, 0, -Math.PI / 2, 0, 0));
-  if (offset) {
-    g.add(at(rbox(1.6, offset + 1.6, 10, 0.4, m), 6, offset / 2, 0));
-    g.add(at(rbox(len - 12, 1.6, 10, 0.6, m), 6 + (len - 12) / 2, offset, 0));
-  } else {
-    g.add(at(rbox(len - 12, 1.6, 10, 0.6, m), 6 + (len - 12) / 2, 0, 0));
-  }
-  g.add(at(screwHead(2.6, MATS.steel()), 0, 0.8, 0));
-  return g;
-}
 
 function clutch(housing: Mat) {
   const g = new THREE.Group();
@@ -811,10 +950,10 @@ function clutch(housing: Mat) {
   return g;
 }
 
-const FACE_ON = new Set(["AU010", "AU077", "AU078", "AU098", "PC01", "PC02", "AU601/1", "AU605/1"]);
+const FACE_ON = new Set(["KL01", "KL03", "KL16", "KL18", "KL20", "KL22", "KL09", "AU060", "HG/Packers", "PC04", "GK45", "AU607/1", "AU087/4", "AU087/5", "AU007/2", "AU010", "AU077", "AU078", "AU098", "PC01", "PC02", "AU601/1", "AU605/1"]);
 
 // Long, upright parts read better lying across the frame.
-const LIE_FLAT = new Set(["KL10", "KL11", "HG03", "AU060"]);
+const LIE_FLAT = new Set(["KL10", "KL11", "HG03"]);
 
 /** Build the representative 3D model for a product, or null if it has no hand-built model. */
 export function buildHardware(id: string, finish: string): THREE.Group | null {

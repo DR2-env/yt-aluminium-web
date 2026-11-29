@@ -255,17 +255,25 @@ export function buildObject(c: ViewItem, fin: string): THREE.Group {
     g.rotation.y = -0.42;
     view([0.35, 0.22, 1]);
   } else if (c.kind === "packer") {
-    const t = (c.t || 3) / 100;
-    // Colour-coded by thickness as stocked: 1.0 beige, 1.5 blue, 3.0 green. 5 and 10 mm: colour to confirm.
-    const PACKER_COLOURS: Record<number, string> = { 1: "#d6c4a3", 1.5: "#2f78c8", 3: "#9fd6b1" };
-    const mat = new THREE.MeshPhysicalMaterial({ color: PACKER_COLOURS[c.t ?? 0] ?? "#3a3f46", roughness: 0.5, clearcoat: 0.3 });
-    for (let i = 0; i < 6; i++) {
-      const b = mesh(new THREE.BoxGeometry(0.75, t, 0.28), mat);
-      b.position.set(i * 0.03, t / 2 + i * t * 1.02, i * 0.02);
-      b.rotation.y = (i % 2 ? 1 : -1) * 0.1 + i * 0.05;
+    // Forked packer (75 mm long, slot for the fixing), colour-coded by thickness as stocked.
+    const PACKER_COLOURS: Record<number, string> = { 1: "#e7b08f", 1.5: "#2f8fd8", 3: "#a8e3c4", 5: "#3f7a4f", 10: "#222326" };
+    const mat = new THREE.MeshPhysicalMaterial({ color: PACKER_COLOURS[c.t ?? 0] ?? "#3a3f46", roughness: 0.55, clearcoat: 0.2 });
+    const t = Math.max((c.t || 3) / 100, 0.012);
+    const s = new THREE.Shape();
+    s.moveTo(-0.22, -0.375); s.lineTo(-0.22, 0.375); s.lineTo(0.22, 0.375); s.lineTo(0.22, -0.375);
+    s.lineTo(0.08, -0.375); s.lineTo(0.08, 0.05);
+    s.absarc(0, 0.05, 0.08, 0, Math.PI, false);
+    s.lineTo(-0.08, -0.375); s.closePath();
+    const hole = new THREE.Path(); hole.absarc(0, 0.25, 0.025, 0, Math.PI * 2, true); s.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.004, bevelSegments: 2 });
+    for (let i = 0; i < 3; i++) {
+      const b = mesh(geo, mat);
+      b.rotation.x = -Math.PI / 2;
+      b.position.set(i * 0.05, i * (t + 0.01), i * -0.03);
+      b.rotation.z = i * 0.12;
       g.add(b);
     }
-    view([1, 0.9, 1.2]);
+    view([0.6, 1.1, 1.0]);
   }
   return g;
 }
