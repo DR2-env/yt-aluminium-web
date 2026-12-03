@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ArrowCounterClockwise, Check, Minus, Pause, Play, Plus, WhatsappLogo } from "@phosphor-icons/react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { ArrowCounterClockwise, Check, Minus, Package, Pause, Play, Plus, WhatsappLogo } from "@phosphor-icons/react";
 import { LazyViewer } from "@/components/three/LazyViewer";
 import { SectionDrawing } from "./SectionDrawing";
 import { finishOf, swatchBackground } from "@/lib/finishes";
@@ -33,7 +33,6 @@ export interface ConfigProduct {
   mesh?: string;
   spool?: string;
   rubber?: boolean;
-  photo?: string;
   /** Size from src/data/sizes.ts, for items the price list gives no dimensions for. */
   sizeText?: string;
   /** Pre-rendered picture shown until the live 3D model is ready. */
@@ -41,6 +40,8 @@ export interface ConfigProduct {
   /** The part is light in its standard finish (white nylon, mill aluminium). */
   lightPart: boolean;
   note: "section" | "standin" | "model";
+  /** First range the product belongs to, shown in the spec table. */
+  range?: { name: string; href: string };
   variants: ConfigVariant[];
   sections: Record<string, Section>;
 }
@@ -48,7 +49,6 @@ export interface ConfigProduct {
 export interface ConfigStrings {
   view3d: string;
   viewSection: string;
-  viewPhoto: string;
   rotate: string;
   pause: string;
   reset: string;
@@ -70,6 +70,14 @@ export interface ConfigStrings {
   noteColour: string;
   ask: string;
   askMessage: string;
+  sample: string;
+  /** English, like askMessage: it lands with YT staff. */
+  sampleMessage: string;
+  specs: string;
+  code: string;
+  range: string;
+  colours: string;
+  coloursCount: string;
   price: string;
   priceNoQuote: string;
   tag?: string;
@@ -80,7 +88,7 @@ export interface ConfigStrings {
   quoteEnabled: boolean;
 }
 
-type Mode = "3d" | "section" | "photo";
+type Mode = "3d" | "section";
 
 // The ?size= link option is read in the browser only. Reading it with useSearchParams would make
 // the whole panel (product name, sizes, finishes) render client-side, hiding it from search engines.
@@ -113,6 +121,27 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
     return () => window.clearTimeout(t);
   }, [toast]);
   const lines = useQuote();
+  // The action bar slides in once the inline buttons have scrolled off the top of the screen.
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+  useEffect(() => {
+    const el = actionsRef.current;
+    if (!el) return;
+    // Hidden again at the footer so it never covers the address and opening hours.
+    const footer = document.querySelector("footer");
+    let actionsGone = false;
+    let footerSeen = false;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === el) actionsGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+        else footerSeen = e.isIntersecting;
+      }
+      setShowBar(actionsGone && !footerSeen);
+    });
+    io.observe(el);
+    if (footer) io.observe(footer);
+    return () => io.disconnect();
+  }, []);
 
   const unit = (n: number) => (s.units[product.unit] ?? s.units.item)[n === 1 ? 0 : 1];
   const fname = (code: string) => s.finishNames[code] ?? finishOf(code).name;
@@ -128,7 +157,6 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
   const views: { id: Mode; label: string }[] = [
     { id: "3d", label: s.view3d },
     ...(section ? [{ id: "section" as const, label: s.viewSection }] : []),
-    ...(product.photo ? [{ id: "photo" as const, label: s.viewPhoto }] : []),
   ];
 
   const add = () => {
@@ -147,14 +175,27 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
     window.setTimeout(() => setAdded(false), 2000);
   };
 
-  const seg = (active: boolean) =>
-    `h-8 rounded-sm px-3 text-xs font-medium transition-colors ${active ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-muted hover:text-ink"}`;
   const note = product.note === "section" ? s.noteSection : product.note === "standin" ? s.noteStandin : s.noteModel;
 
-  const specs: [string, string][] = [[s.suppliedAs, v.len], [s.soldIn, v.packText]];
-  if (v.dims) specs.push([s.size, `${v.dims[0]} × ${v.dims[1]} mm`]);
-  else if (product.sizeText) specs.push([s.size, product.sizeText]);
-  if (v.label && product.variants.length > 1) specs.push([s.option, v.label]);
+  // Confirmed data only: a row appears when the price list (or YT) gives the figure.
+  const colourCount = v.fin.filter((f) => f !== "NA" && f !== "RB").length;
+  const specs: { k: string; val: ReactNode; ltr?: boolean }[] = [{ k: s.code, val: v.code, ltr: true }];
+  if (v.label && product.variants.length > 1) specs.push({ k: s.option, val: v.label, ltr: true });
+  if (v.dims) specs.push({ k: s.size, val: `${v.dims[0]} × ${v.dims[1]} mm`, ltr: true });
+  else if (product.sizeText) specs.push({ k: s.size, val: product.sizeText, ltr: true });
+  specs.push({ k: s.suppliedAs, val: v.len }, { k: s.soldIn, val: v.packText });
+  if (colourCount > 1) specs.push({ k: s.colours, val: fill(s.coloursCount, { n: colourCount }) });
+  if (product.range)
+    specs.push({
+      k: s.range,
+      val: (
+        <Link href={product.range.href} className="text-accent hover:underline">
+          {product.range.name}
+        </Link>
+      ),
+    });
+  const askHref = whatsappLink(fill(s.askMessage, { code: v.code, name: product.nameEn }));
+  const sampleHref = whatsappLink(fill(s.sampleMessage, { code: v.code, name: product.nameEn, finish: finishOf(activeFinish).name }));
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -171,10 +212,6 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
                 <SectionDrawing section={section} finish={activeFinish} dims={v.dims} showDims className="h-full w-full text-ink" title={product.name} />
               </div>
             )}
-            {mode === "photo" && product.photo && (
-              // eslint-disable-next-line @next/next/no-img-element -- small local cut-out, already optimised webp
-              <img src={product.photo} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-10 mix-blend-multiply dark:mix-blend-normal" />
-            )}
             <span className="absolute start-3 top-3 rounded-sm bg-surface px-2 py-0.5 font-mono text-xs" dir="ltr">
               {v.code}
             </span>
@@ -184,7 +221,13 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
             {views.length > 1 ? (
               <div className="flex rounded bg-surface-2 p-0.5" role="group">
                 {views.map((x) => (
-                  <button key={x.id} type="button" className={seg(mode === x.id)} aria-pressed={mode === x.id} onClick={() => setMode(x.id)}>
+                  <button
+                    key={x.id}
+                    type="button"
+                    aria-pressed={mode === x.id}
+                    onClick={() => setMode(x.id)}
+                    className={`h-9 rounded-sm px-4 text-sm font-medium transition-colors ${mode === x.id ? "bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-muted hover:text-ink"}`}
+                  >
                     {x.label}
                   </button>
                 ))}
@@ -215,25 +258,27 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
           {v.code}
         </p>
 
-        <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
-          {specs.map(([k, val]) => (
-            <div key={k} className="flex justify-between gap-4 py-2.5">
+        <h2 className="mt-6 text-[15px] font-semibold">{s.specs}</h2>
+        <dl className="mt-2 divide-y divide-line border-y border-line text-[15px]">
+          {specs.map(({ k, val, ltr }) => (
+            <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2.5">
               <dt className="text-muted">{k}</dt>
-              <dd className="text-end font-medium">{val}</dd>
+              <dd className="text-end font-medium" dir={ltr ? "ltr" : undefined}>{val}</dd>
             </div>
           ))}
         </dl>
 
         <p className="mt-4 rounded border border-line bg-surface-2 p-3 text-sm leading-relaxed">{s.quoteEnabled ? s.price : s.priceNoQuote}</p>
-        <a
-          href={whatsappLink(fill(s.askMessage, { code: v.code, name: product.nameEn }))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded border border-line-strong text-[15px] font-medium hover:bg-surface-2 sm:w-auto sm:px-4"
-        >
-          <WhatsappLogo size={18} />
-          {s.ask}
-        </a>
+        <div ref={actionsRef} className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <a href={askHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded border border-line-strong px-4 text-[15px] font-medium hover:bg-surface-2">
+            <WhatsappLogo size={18} />
+            {s.ask}
+          </a>
+          <a href={sampleHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded border border-line-strong px-4 text-[15px] font-medium hover:bg-surface-2">
+            <Package size={18} />
+            {s.sample}
+          </a>
+        </div>
 
         {product.variants.length > 1 && (
           <fieldset className="mt-6">
@@ -281,7 +326,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
 
         {s.quoteEnabled && (
           <>
-        <div className="sticky bottom-[calc(3.6rem+env(safe-area-inset-bottom))] z-10 -mx-4 mt-8 flex flex-wrap items-center gap-3 border-t border-line bg-bg px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:p-0">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <div className="flex h-11 items-center rounded border border-line-strong">
             <button type="button" className="grid h-full w-10 place-items-center text-muted hover:text-ink" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={s.fewer}>
               <Minus size={14} />
@@ -320,6 +365,35 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
         )}
           </>
         )}
+      </div>
+      <div
+        aria-hidden={!showBar}
+        inert={!showBar}
+        className={`fixed inset-x-0 bottom-[calc(3.6rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-surface/95 backdrop-blur transition-transform duration-200 sm:bottom-0 motion-reduce:transition-none ${showBar ? "translate-y-0" : "translate-y-[calc(100%+4rem)]"}`}
+      >
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-2.5 md:px-8">
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-sm text-ink/75" dir="ltr">{v.code}</p>
+            <p className="truncate text-[15px] font-semibold">
+              {product.name}
+              {showFinishPicker && <span className="hidden font-normal text-muted sm:inline"> · {fname(activeFinish)}</span>}
+            </p>
+          </div>
+          <a href={sampleHref} target="_blank" rel="noopener noreferrer" aria-label={s.sample} className="inline-flex h-10 items-center justify-center gap-2 rounded border border-line-strong px-3 text-sm font-medium hover:bg-surface-2">
+            <Package size={18} />
+            <span className="hidden md:inline">{s.sample}</span>
+          </a>
+          <a href={askHref} target="_blank" rel="noopener noreferrer" aria-label={s.ask} className="inline-flex h-10 items-center justify-center gap-2 rounded border border-line-strong px-3 text-sm font-medium hover:bg-surface-2">
+            <WhatsappLogo size={18} />
+            <span className="hidden md:inline">{s.ask}</span>
+          </a>
+          {s.quoteEnabled && (
+            <button type="button" onClick={add} className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand px-4 text-sm font-medium text-accent-ink">
+              {added ? <Check size={16} /> : <Plus size={16} />}
+              <span className="hidden sm:inline">{added ? s.added : s.add}</span>
+            </button>
+          )}
+        </div>
       </div>
       {s.quoteEnabled && toast && (
         <div

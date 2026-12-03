@@ -8,7 +8,6 @@ import { CaretRight } from "@phosphor-icons/react/ssr";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { ProductConfigurator, type ConfigProduct } from "@/components/catalogue/ProductConfigurator";
 import {
-  PHOTOS,
   PRODUCTS,
   SECTIONS,
   getProductBySlug,
@@ -90,10 +89,13 @@ function toConfig(p: Product, lang: Locale): ConfigProduct {
     mesh: p.mesh,
     spool: p.spool,
     rubber: p.rubber,
-    photo: p.kind === "photo" && p.img ? PHOTOS[p.img] : undefined,
     sizeText: SIZES[p.id] || undefined,
     poster: renderSrc(p),
     lightPart: isLightRender(p),
+    range: (() => {
+      const r = getRange(p.ranges[0]);
+      return r ? { name: tc(lang, r.name), href: localePath(lang, rangeHref(r)) } : undefined;
+    })(),
     note: isStandinSection(base) ? "standin" : hasHandBuiltModel(p.id) ? "model" : base.sec ? "section" : "model",
     variants,
     sections,
@@ -154,6 +156,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             ...d.product,
             // Messages land with YT staff, so the pre-filled WhatsApp text is always in English.
             askMessage: getDictionary("en").product.askMessage,
+            sampleMessage: getDictionary("en").product.sampleMessage,
             tag: p.tag === "New" ? d.catalogue.new : p.tag === "Special" ? d.catalogue.special : undefined,
             units: d.units as Record<string, string[]>,
             finishNames: finishNameMap(lang),
