@@ -5,6 +5,7 @@
 // screen door closers). They are representative models, not engineering drawings.
 // Dimensions are in millimetres; the group is scaled to scene units at the end.
 import * as THREE from "three";
+import { applyFinishTexture } from "./finishTextures";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { finishOf } from "@/lib/finishes";
 
@@ -38,7 +39,9 @@ const MATS = {
 function finishMat(code: string, fallback: () => Mat): Mat {
   if (!code || code === "NA" || code === "RB") return fallback();
   const f = finishOf(code);
-  return physical(f.hex, f.rough, f.metal ?? 0, { clearcoat: f.cc ?? 0 });
+  const m = physical(f.hex, f.rough, f.metal ?? 0, { clearcoat: f.cc ?? 0 });
+  if (m instanceof THREE.MeshPhysicalMaterial) applyFinishTexture(m, f, 0.5);
+  return m;
 }
 
 // ---------- primitive helpers (all sizes in mm) ----------

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { finishOf } from "@/lib/finishes";
 import type { Section } from "@/lib/catalogue";
 import { buildHardware } from "./models";
+import { applyFinishTexture } from "./finishTextures";
 
 /** The subset of an item the 3D builders need. Kept small so pages pass little data to the client. */
 export interface ViewItem {
@@ -141,6 +142,7 @@ function makeMaterial(code: string): THREE.MeshPhysicalMaterial {
     clearcoatRoughness: 0.35,
     envMapIntensity: f.metal ? 1.15 : 0.85,
   });
+  applyFinishTexture(m, f, 40); // profile UVs are in mm: one grain repeat every 40 mm
   if (f.wood) {
     const t = woodTex();
     t.repeat.set(1 / 140, 1 / 140);
@@ -337,6 +339,7 @@ export function disposeObject(o: THREE.Object3D) {
         if (m instanceof THREE.MeshStandardMaterial) {
           m.map?.dispose();
           m.bumpMap?.dispose();
+          m.roughnessMap?.dispose();
         }
         m.dispose();
       });
