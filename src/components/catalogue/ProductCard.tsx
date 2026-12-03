@@ -9,6 +9,8 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
   const d = getDictionary(lang);
   const item = resolveItem(product);
   const sizes = product.variants?.length ?? 0;
+  // Only confirmed sizes: labelled on the price list sketch, or a size note. Unknown sizes stay blank.
+  const size = item.dims ? `${item.dims[0]} × ${item.dims[1]} mm` : SIZES[product.id];
   const tag = product.tag === "New" ? d.catalogue.new : product.tag === "Special" ? d.catalogue.special : null;
   return (
     <Link
@@ -17,22 +19,23 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
     >
       <div className={`relative aspect-[4/3] p-3 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
         <ProductVisual item={{ ...item, name: tc(lang, item.name) }} />
-        {tag && <span className="absolute start-2 top-2 rounded-sm bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-ink">{tag}</span>}
+        {tag && <span className="absolute start-2 top-2 rounded-sm bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">{tag}</span>}
       </div>
       <div className="flex flex-1 flex-col gap-2 border-t border-line p-3">
         <div>
-          <p className="font-mono text-xs text-muted" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
-          <h3 className="mt-0.5 text-sm font-medium leading-snug group-hover:text-accent">{tc(lang, product.name)}</h3>
-          {SIZES[product.id] && (
-            <p className="mt-0.5 text-xs text-muted" dir="ltr">
-              {SIZES[product.id]}
+          <p className="font-mono text-sm text-ink/75" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
+          <h3 className="mt-0.5 text-[15px] font-semibold leading-snug group-hover:text-accent md:text-base">{tc(lang, product.name)}</h3>
+          {size && (
+            <p className="mt-0.5 text-sm text-muted" dir="ltr">
+              {size}
             </p>
           )}
         </div>
-        <div className="mt-auto flex items-center justify-between gap-2">
+        {/* Wraps on narrow phone cards so the length drops under the swatches instead of clipping. */}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <SwatchStrip fin={item.fin} lang={lang} standardLabel={d.catalogue.standardFinish} max={5} />
           {/* "Accessory" says nothing useful, so show the pack size instead. */}
-          <span className="shrink-0 whitespace-nowrap text-xs text-muted">{product.len === "Accessory" ? packLabel(lang, d, item) : tc(lang, product.len)}</span>
+          <span className="shrink-0 whitespace-nowrap text-sm text-muted">{product.len === "Accessory" ? packLabel(lang, d, item) : tc(lang, product.len)}</span>
         </div>
       </div>
     </Link>
