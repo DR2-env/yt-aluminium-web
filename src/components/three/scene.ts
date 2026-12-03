@@ -1,7 +1,6 @@
 // Three.js scene builders, ported from the standalone catalogue (yt-catalogue.html).
 // Client-only: imported dynamically so three.js never lands in the initial bundle.
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { finishOf } from "@/lib/finishes";
 import type { Section } from "@/lib/catalogue";
 import { buildHardware } from "./models";
@@ -182,9 +181,10 @@ export function buildObject(c: ViewItem, fin: string): THREE.Group {
   if (c.section) {
     const S = c.section;
     const size = Math.max(S.w, S.h);
-    const len = S.depth || (c.rubber ? size * 4 : Math.min(Math.max(size * 2.4, 70), 260));
+    // Short piece seen near the cut end, so the profile shape reads at card size.
+    const len = S.depth || (c.rubber ? size * 4 : Math.min(Math.max(size * 1.5, 45), 160));
     g.add(mesh(profileGeometry(S, len), makeMaterial(fin)));
-    if (!c.view) view([1.55, 0.5, 1.0]);
+    if (!c.view) view([2.1, 0.8, 1.15]);
   } else if (c.kind === "spool") {
     const rubber = c.spool === "rubber";
     const Rf = 0.9, W = 0.9, Rw = 0.74;
@@ -278,24 +278,49 @@ export function buildObject(c: ViewItem, fin: string): THREE.Group {
   return g;
 }
 
+/**
+ * Studio light: a light grey room with one big overhead softbox, two side strips and a front fill.
+ * Metal reflects its surroundings, so the room tone sets how bright mill and anodised look.
+ */
+function studioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: "#a4a7ac", side: THREE.BackSide })));
+  const panel = (w: number, h: number, intensity: number, pos: [number, number, number]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(intensity, intensity, intensity), side: THREE.DoubleSide }));
+    m.position.set(...pos);
+    m.lookAt(0, 0, 0);
+    env.add(m);
+  };
+  panel(10, 6, 7, [0, 5.9, 0]);
+  panel(3, 8, 4.5, [-9.5, 2, 2]);
+  panel(3, 8, 2.2, [9.5, 2, -2]);
+  panel(8, 3, 2.5, [0, 1, 9.5]);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const tex = pmrem.fromScene(env, 0.03).texture;
+  pmrem.dispose();
+  return tex;
+}
+
 export function makeStage(canvas: HTMLCanvasElement, keepBuffer = false): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: keepBuffer });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // Khronos PBR Neutral tone mapping keeps finish colours close to the real powder coat.
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  scene.environment = studioEnvironment(renderer);
+  const key = new THREE.DirectionalLight(0xffffff, 1.1);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 6;
-  scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xdfe3e8, 0.55));
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 10;
+  // Rim light from behind lifts the edges of dark finishes (Monument, Black) off the background.
+  const rim = new THREE.DirectionalLight(0xffffff, 1.4);
+  rim.position.set(-4, 3, -6);
+  scene.add(key, key.target, rim, new THREE.HemisphereLight(0xffffff, 0xdfe3e8, 0.55));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.26 }));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
@@ -344,7 +369,7 @@ export function placeObject(st: Stage, obj: THREE.Group) {
   const target = sph.center.clone();
   st.fit = { r, target };
   const dist = fitDistance(st.camera, r);
-  const v = (obj.userData.view as [number, number, number] | undefined) ?? [1.55, 0.5, 1];
+  const v = (obj.userData.view as [number, number, number] | undefined) ?? [2.1, 0.8, 1.15];
   const dir = new THREE.Vector3(...v).normalize();
   st.camera.position.copy(target).addScaledVector(dir, dist);
   st.camera.near = dist / 60;
