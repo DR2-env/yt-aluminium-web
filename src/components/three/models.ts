@@ -931,6 +931,7 @@ const MODELS: Record<string, Builder> = {
   "KL16/1": () => euroCylinder(45, true),
 };
 
+/** Roller blind clutch. YT supplies it without a chain, so none is drawn. */
 function clutch(housing: Mat) {
   const g = new THREE.Group();
   g.add(plate(46, 62, 3, housing, [[0, 22, 2.4]], 6));
@@ -939,17 +940,6 @@ function clutch(housing: Mat) {
   drum.position.z = 12;
   g.add(drum);
   g.add(at(cyl(12, 26, housing, 6), 0, 0, 14, Math.PI / 2, 0, 0));
-  // Bead chain loop hanging from the drum
-  const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(1.6, 12, 8), MATS.nylonWhite(), 70);
-  const tmp = new THREE.Object3D();
-  for (let i = 0; i < 70; i++) {
-    const a = (i / 70) * Math.PI * 2;
-    tmp.position.set(Math.cos(a) * 15, -40 + Math.sin(a) * 55, 12);
-    tmp.updateMatrix();
-    beads.setMatrixAt(i, tmp.matrix);
-  }
-  beads.castShadow = true;
-  g.add(beads);
   return g;
 }
 

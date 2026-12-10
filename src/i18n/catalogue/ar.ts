@@ -24,20 +24,20 @@ const ar: Record<string, string> = {
     "نظام بتزجيج مركزي مقاس 101.6 × 45 مم لواجهات المحلات والمداخل ذات الزجاج المفرد. إطارات وعتبات ومحولات وكشوف وملحقات، أغلبها بطول 6.5 م.",
   "Stiles, rails, beads and thresholds for commercial hinged doors, plus the full awning window sash system with hinges, stops and corners.":
     "قوائم وعوارض وكشوف وعتبات للأبواب المفصلية التجارية، إضافة إلى نظام ضلف النوافذ العلوية الكامل مع المفصلات والمصدات والزوايا.",
-  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black, white, Monument or mill.":
-    "قطاعات الأبواب القابلة للطي: قائم القفل، وعتبات مشقوقة وقابلة للقلب، وحلق، ومسار علوي 60 مم. أسود أو أبيض أو Monument أو خام.",
-  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black, white, Monument, clear anodised or mill.":
-    "نظام زجاج مزدوج تجاري: إطار رئيسي وعتبة ومحول وكشف. أسود أو أبيض أو Monument أو أنودايز فضي أو خام.",
-  "Frames, tracks, receivers, interlocks and beads for hinged and sliding security doors and windows. All 19 colours across the range, with Western Red Cedar on selected frames.":
-    "إطارات ومسارات ومستقبلات وقطع تعشيق وكشوف للأبواب والنوافذ الأمنية المفصلية والمنزلقة. تتوفر المجموعة بكل الألوان الـ19، مع نقشة Western Red Cedar لبعض الإطارات.",
+  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black Matt, white, Monument Matt or mill.":
+    "قطاعات الأبواب القابلة للطي: قائم القفل، وعتبات مشقوقة وقابلة للقلب، وحلق، ومسار علوي 60 مم. أسود مطفي أو أبيض أو Monument مطفي أو خام.",
+  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black Matt, white, Monument Matt, clear anodised or mill.":
+    "نظام زجاج مزدوج تجاري: إطار رئيسي وعتبة ومحول وكشف. أسود مطفي أو أبيض أو Monument مطفي أو أنودايز فضي أو خام.",
+  "Frames, tracks, receivers, interlocks and beads for hinged and sliding security doors and windows. A wide choice of colours across the range, with Western Red Cedar on selected frames.":
+    "إطارات ومسارات ومستقبلات وقطع تعشيق وكشوف للأبواب والنوافذ الأمنية المفصلية والمنزلقة. تشكيلة ألوان واسعة في المجموعة، مع نقشة Western Red Cedar لبعض الإطارات.",
   "Corners for security door and window frames, jamb adaptor corners and frame packers from 1 mm to 10 mm.":
     "زوايا لإطارات الأبواب والنوافذ الأمنية، وزوايا محولات الحلق، وحشوات إطارات من 1 إلى 10 مم.",
   "Flyscreen frames, tracks, corners, springs and clips, with rubber and foam spline on 300 to 500 m spools.":
     "إطارات ومسارات وزوايا ونوابض ومشابك للمناخل، مع حبال تثبيت مطاطية وإسفنجية على بكرات من 300 إلى 500 م.",
   "Flyscreen mesh in 50 m rolls from 610 to 1800 mm wide, and heavy duty pet mesh in 15 m rolls.":
     "شبك منخل بلفات 50 م بعرض من 610 إلى 1800 مم، وشبك متين للحيوانات الأليفة بلفات 15 م.",
-  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black, white or clear anodised.":
-    "نظام قواطع 45 × 25 مم للمكاتب وتجهيز المحلات: إطارات وكشوف زجاج وحلوق أبواب ووزرات وزوايا. أسود أو أبيض أو أنودايز فضي.",
+  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matt, white or clear anodised.":
+    "نظام قواطع 45 × 25 مم للمكاتب وتجهيز المحلات: إطارات وكشوف زجاج وحلوق أبواب ووزرات وزوايا. أسود مطفي أو أبيض أو أنودايز فضي.",
   "Vertical blind track and tilt rod, roller blind tubes, bottom bar, clutches and end caps.":
     "مسار الستائر العمودية وقضيب الإمالة، وأنابيب الستائر الدوارة، والقضيب السفلي، والقوابض، والأغطية الطرفية.",
   "Curtain rods and commercial and style curtain tracks, with wheels, carriers, end caps and wall and ceiling brackets.":
@@ -296,11 +296,11 @@ const ar: Record<string, string> = {
   "Apo Grey": "رمادي Apo",
   "Ultra Silver": "فضي لامع",
   "Woodland Grey": "رمادي Woodland",
-  Monument: "Monument",
+  "Monument Matt": "Monument مطفي",
   Brown: "بني",
   "Bronze Anodised": "أنودايز برونزي",
   Charcoal: "فحمي",
-  Black: "أسود",
+  "Black Matt": "أسود مطفي",
   "Dune Matte": "رملي مطفي",
   "Notre Dame": "Notre Dame",
   "Western Red Cedar": "نقشة Western Red Cedar",

@@ -64,7 +64,35 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="ambient">
-        <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-20 md:pt-14 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:gap-10 lg:py-10`}>
+        {/* Seasonal: after 11 January 2027 delete this block and the `holiday` strings, and restore
+            the hero grid classes `lg:min-h-[calc(100svh-4rem)] lg:py-10 md:pt-14`. */}
+        <aside aria-labelledby="holiday-title" className={`${wrap} pt-8 md:pt-14`}>
+          <div className="rounded-2xl bg-[#14472f] p-5 text-white shadow-lg md:p-7">
+            <h2 id="holiday-title" className="text-3xl font-semibold md:text-4xl">
+              <span aria-hidden>🎄 </span>
+              {d.holiday.title}
+              <span aria-hidden> 🎄</span>
+            </h2>
+            <p className="mt-3 text-lg text-white/90 md:text-xl">
+              {d.holiday.greeting} {d.holiday.intro}
+            </p>
+            <dl className="mt-4 grid gap-3 md:grid-cols-3">
+              {[
+                [d.holiday.lastLabel, d.holiday.lastDate, d.holiday.lastNote],
+                [d.holiday.closedLabel, d.holiday.closedDate],
+                [d.holiday.resumeLabel, d.holiday.resumeDate],
+              ].map(([label, date, note]) => (
+                <div key={label} className="rounded-xl bg-white p-4 text-ink">
+                  <dt className="text-base font-semibold text-[#b3261e] md:text-lg">{label}</dt>
+                  <dd className="mt-1 text-xl font-semibold leading-snug md:text-2xl">{date}</dd>
+                  {note && <dd className="mt-2 text-base text-muted">{note}</dd>}
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-lg text-white/90 md:text-xl">{d.holiday.thanks}</p>
+          </div>
+        </aside>
+        <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-20 md:pt-8 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-7">
             <h1 className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>
             <p className="mt-3 max-w-[36ch] text-lg leading-snug sm:mt-4 md:text-2xl">{d.home.heroSub}</p>

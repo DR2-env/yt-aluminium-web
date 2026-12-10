@@ -18,6 +18,8 @@ export interface ConfigVariant {
   dims?: [number, number];
   len: string;
   packText: string;
+  /** Extra line under "Sold in", e.g. that single lengths can be bought. */
+  packNote?: string;
   w?: number;
   h?: number;
   t?: number;
@@ -183,7 +185,20 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
   if (v.label && product.variants.length > 1) specs.push({ k: s.option, val: v.label, ltr: true });
   if (v.dims) specs.push({ k: s.size, val: `${v.dims[0]} × ${v.dims[1]} mm`, ltr: true });
   else if (product.sizeText) specs.push({ k: s.size, val: product.sizeText, ltr: true });
-  specs.push({ k: s.suppliedAs, val: v.len }, { k: s.soldIn, val: v.packText });
+  specs.push(
+    { k: s.suppliedAs, val: v.len },
+    {
+      k: s.soldIn,
+      val: v.packNote ? (
+        <>
+          {v.packText}
+          <span className="block text-sm font-normal text-muted">{v.packNote}</span>
+        </>
+      ) : (
+        v.packText
+      ),
+    },
+  );
   if (colourCount > 1) specs.push({ k: s.colours, val: fill(s.coloursCount, { n: colourCount }) });
   if (product.range)
     specs.push({

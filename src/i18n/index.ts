@@ -32,6 +32,8 @@ export function unitName(dict: Dictionary, unit: string, n: number): string {
 /** "Bundles of 2", "Packs of 50" and so on, in the page language. */
 export function packLabel(lang: Locale, dict: Dictionary, c: { packtext?: string; unit: string; pack: number }): string {
   if (c.packtext) return tc(lang, c.packtext);
+  // Two-packs are worded as "2 pcs/pack"; single lengths can also be bought (see the product page).
+  if (c.unit === "length" && c.pack === 2) return fmt(dict.pack.pieces, { n: c.pack });
   if (c.unit === "length") return c.pack > 1 ? fmt(dict.pack.bundles, { n: c.pack }) : dict.pack.single;
   if (c.unit === "pack" || c.pack > 1) return fmt(dict.pack.packs, { n: c.pack });
   return fmt(dict.pack.per, { unit: unitName(dict, c.unit, 1) });

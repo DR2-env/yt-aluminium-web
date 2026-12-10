@@ -69,6 +69,7 @@ function toConfig(p: Product, lang: Locale): ConfigProduct {
       dims: c.dims,
       len: tc(lang, c.len),
       packText: packLabel(lang, d, c),
+      packNote: c.unit === "length" && c.pack === 2 ? d.pack.byLength : undefined,
       w: c.w,
       h: c.h,
       t: c.t,

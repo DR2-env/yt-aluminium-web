@@ -23,11 +23,11 @@ export const FINISHES: Record<string, Finish> = {
   AG: { name: "Apo Grey", type: "Powder coat", hex: "#c2c3c0", rough: 0.4, cc: 0.3 },
   US: { name: "Ultra Silver", type: "Pearl powder coat", hex: "#b1b9ba", metal: 0.75, rough: 0.3, cc: 0.4, css: "linear-gradient(135deg,#d5dbdc,#98a1a2 55%,#c3cacb)" },
   WG: { name: "Woodland Grey", type: "Powder coat", hex: "#52595d", rough: 0.42, cc: 0.3 },
-  MM: { name: "Monument", type: "Powder coat", hex: "#383e42", rough: 0.42, cc: 0.3 },
+  MM: { name: "Monument Matt", type: "Matt powder coat", hex: "#383e42", rough: 0.8 },
   BR: { name: "Brown", type: "Powder coat", hex: "#4c2b20", rough: 0.42, cc: 0.3 },
   BA: { name: "Bronze Anodised", type: "Anodised", hex: "#5a4331", metal: 0.85, rough: 0.33, css: "linear-gradient(135deg,#7d6450,#4a3526 55%,#6b5341)" },
   CC: { name: "Charcoal", type: "Powder coat", hex: "#2f3a42", rough: 0.42, cc: 0.3 },
-  BK: { name: "Black", type: "Powder coat", hex: "#232325", rough: 0.45, cc: 0.3 },
+  BK: { name: "Black Matt", type: "Matt powder coat", hex: "#232325", rough: 0.8 },
   DM: { name: "Dune Matte", type: "Matt powder coat", hex: "#b7b3a8", rough: 0.75 },
   ND: { name: "Notre Dame", type: "Powder coat", hex: "#596064", rough: 0.42, cc: 0.3 },
   WRC: { name: "Western Red Cedar", type: "Timber finish", hex: "#974026", rough: 0.55, wood: true, css: "repeating-linear-gradient(100deg,#8a3a22 0 3px,#a8502f 3px 7px,#7c321d 7px 9px)" },
@@ -35,7 +35,7 @@ export const FINISHES: Record<string, Finish> = {
   NA: { name: "Standard", type: "Standard finish", hex: "#8c939b", rough: 0.55, css: "repeating-linear-gradient(45deg,#d9dde2 0 4px,#c4c9cf 4px 8px)" },
 };
 
-/** The 19 customer-facing colours, in price list order (excludes rubber and "standard"). */
+/** The customer-facing colours, in price list order (excludes rubber and "standard"). */
 export const COLOUR_CODES = ["ML", "CA", "PW", "SF", "WB", "SB", "PR", "PS", "AG", "US", "WG", "MM", "BR", "BA", "CC", "BK", "DM", "ND", "WRC"] as const;
 
 export const DEFAULT_FINISH = "MM";
