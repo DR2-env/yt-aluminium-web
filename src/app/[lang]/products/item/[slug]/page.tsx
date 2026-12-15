@@ -97,7 +97,7 @@ function toConfig(p: Product, lang: Locale): ConfigProduct {
       const r = getRange(p.ranges[0]);
       return r ? { name: tc(lang, r.name), href: localePath(lang, rangeHref(r)) } : undefined;
     })(),
-    note: isStandinSection(base) ? "standin" : hasHandBuiltModel(p.id) ? "model" : base.sec ? "section" : "model",
+    note: isStandinSection(base) ? "standin" : hasHandBuiltModel(p.id) ? "model" : base.sec ? (SECTIONS[base.sec]?.cad ? "drawing" : "section") : "model",
     variants,
     sections,
   };

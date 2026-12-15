@@ -12,7 +12,7 @@ interface Props {
   outline?: boolean;
 }
 
-// End-on cross section of a profile, drawn from the traced price-list sketch.
+// End-on cross section of a profile, from the factory drawing (or a price-list trace where there is none).
 // Stroke uses currentColor so it follows light and dark mode.
 export function SectionDrawing({ section: S, finish, dims, showDims = false, className = "", title, outline = false }: Props) {
   const pad = Math.max(S.w, S.h) * (showDims ? 0.34 : 0.14);

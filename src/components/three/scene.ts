@@ -152,19 +152,26 @@ function makeMaterial(code: string): THREE.MeshPhysicalMaterial {
 }
 
 function profileGeometry(S: Section, len: number): THREE.ExtrudeGeometry {
+  // three only corrects the holes when it also has to flip the outline, so set both directions here,
+  // otherwise inside walls face the wrong way and the profile looks hollow from some angles
+  const wound = (pts: [number, number][], clockwise: boolean) => {
+    const v = pts.map(([x, y]) => new THREE.Vector2(x, y));
+    return THREE.ShapeUtils.isClockWise(v) === clockwise ? v : v.reverse();
+  };
   const shapes = S.shapes.map((s) => {
-    const sh = new THREE.Shape(s.outer.map(([x, y]) => new THREE.Vector2(x, y)));
-    s.holes.forEach((h) => sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y)))));
+    const sh = new THREE.Shape(wound(s.outer, true));
+    s.holes.forEach((h) => sh.holes.push(new THREE.Path(wound(h, false))));
     return sh;
   });
-  const g = new THREE.ExtrudeGeometry(shapes, { depth: len, bevelEnabled: false, curveSegments: 4 });
+  const edge = Math.min(0.18, Math.max(S.w, S.h) / 300);
+  const g = new THREE.ExtrudeGeometry(shapes, { depth: len, curveSegments: 4, bevelSize: edge, bevelThickness: edge, bevelOffset: -edge, bevelSegments: 1 });
   g.translate(0, 0, -len / 2);
   g.rotateY(-Math.PI / 2);
   g.scale(0.01, 0.01, 0.01);
   return g;
 }
 
-function mesh(geo: THREE.BufferGeometry, mat: THREE.Material, shadow = true) {
+function mesh(geo: THREE.BufferGeometry, mat: THREE.Material | THREE.Material[], shadow = true) {
   const m = new THREE.Mesh(geo, mat);
   m.castShadow = shadow;
   return m;
@@ -185,7 +192,10 @@ export function buildObject(c: ViewItem, fin: string): THREE.Group {
     const size = Math.max(S.w, S.h);
     // Short piece seen near the cut end, so the profile shape reads at card size.
     const len = S.depth || (c.rubber ? size * 4 : Math.min(Math.max(size * 1.5, 45), 160));
-    g.add(mesh(profileGeometry(S, len), makeMaterial(fin)));
+    const body = makeMaterial(fin);
+    // A sawn end goes through the coating: bare aluminium there makes the cross section readable.
+    const coated = !c.rubber && !["ML", "CA", "NA", "RB"].includes(fin);
+    g.add(mesh(profileGeometry(S, len), coated ? [makeMaterial("ML"), body] : body));
     if (!c.view) view([2.1, 0.8, 1.15]);
   } else if (c.kind === "spool") {
     const rubber = c.spool === "rubber";

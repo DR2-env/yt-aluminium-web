@@ -60,7 +60,7 @@ const zh: Dictionary = {
     searchButton: "搜索",
     groupsTitle: "按类别浏览",
     latestTitle: "最新产品目录",
-    latestText: "最新价目表（{date}）中的新产品。",
+    latestText: "最新价目表中的新产品。",
     latestLink: "查看全部新品",
     groups: [
       { title: "门窗及商铺门面", text: "商铺门面、平开门、上悬窗、折叠门、双层玻璃和隔断型材，还有铝角材。" },
@@ -109,8 +109,8 @@ const zh: Dictionary = {
     trust: ["20 多年铝材经验", "约 200 位老客户", "Milperra 门店"],
   },
   catalogue: {
-    intro: "共 {codes} 个产品编号，按 {date} 价目表。加到询价单里，我们给您报价。",
-    introNoQuote: "共 {codes} 个产品编号，按 {date} 价目表。要报价请打电话、WhatsApp 联系我们，或直接来门市。",
+    intro: "共 {codes} 个产品编号。加到询价单里，我们给您报价。",
+    introNoQuote: "共 {codes} 个产品编号。要报价请打电话、WhatsApp 联系我们，或直接来门市。",
     searchLabel: "搜编号或名称",
     searchPlaceholder: "搜编号或名称，比如 AU014",
     clearSearch: "清除",
@@ -166,6 +166,7 @@ const zh: Dictionary = {
     added: "已加入",
     inQuote: "询价单里已有 {code} {n} {unit}。",
     reviewQuote: "查看询价单",
+    noteDrawing: "截面取自工厂图纸。",
     noteSection: "截面按价目表上的图画的。",
     noteStandin: "截面仅供参考，准确型材请问我们。",
     noteModel: "3D 模型仅供参考，准确规格请问我们。",

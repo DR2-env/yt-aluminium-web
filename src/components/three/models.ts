@@ -6,6 +6,7 @@
 // Dimensions are in millimetres; the group is scaled to scene units at the end.
 import * as THREE from "three";
 import { applyFinishTexture } from "./finishTextures";
+import { blindSet } from "./blindSet";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { finishOf } from "@/lib/finishes";
 
@@ -300,62 +301,6 @@ const polyShape = (pts: [number, number][]) => {
   s.closePath();
   return s;
 };
-
-/** A bar from x=0 to len (width w) with barbed teeth on one edge: side +1 = +y edge, -1 = -y edge. */
-function serratedShape(len: number, w: number, teeth: number, th: number, side: 1 | -1, plainFrom = 0.18) {
-  const pts: [number, number][] = [[0, -side * w / 2], [len, -side * w / 2], [len, side * w / 2]];
-  const p = (len * (1 - plainFrom)) / teeth;
-  for (let k = 0; k < teeth; k++) {
-    const xa = len - k * p;
-    pts.push([xa, side * w / 2], [xa - p, side * (w / 2 + th)], [xa - p, side * w / 2]);
-  }
-  pts.push([0, side * w / 2]);
-  return polyShape(pts);
-}
-
-/** Straight bar between two points in the XY plane, depth along Z. */
-function bar(x1: number, y1: number, x2: number, y2: number, t: number, depth: number, mat: Mat) {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  return at(rbox(len + t * 0.6, t, depth, Math.min(0.5, t / 4), mat), (x1 + x2) / 2, (y1 + y2) / 2, 0, 0, 0, Math.atan2(y2 - y1, x2 - x1));
-}
-
-/**
- * Arrow-shaped corner cleat cut from an extrusion (AU010 HD, AU077 LD security door corners):
- * two arms at 90° forming a roof, a central stem, and a serrated forked tail.
- */
-function arrowCorner(arm: number, armT: number, stem: number, leg: number, legW: number, depth: number, mat: Mat) {
-  const g = new THREE.Group();
-  const d = arm * Math.SQRT1_2;
-  for (const s of [-1, 1]) {
-    g.add(bar(0, 0, s * d, -d, armT, depth, mat));
-    g.add(bar(s * d, -d, s * d, -d - armT * 1.4, armT * 0.9, depth, mat)); // small lip at the tip
-  }
-  g.add(bar(0, -armT * 0.3, 0, -stem, armT * 1.3, depth, mat));
-  g.add(at(rbox(armT * 2.8, armT * 1.6, depth, 0.6, mat), 0, -stem * 0.55, 0));
-  for (const s of [-1, 1] as const) {
-    const legMesh = shapeSolid(serratedShape(leg, legW, 4, legW * 0.45, s === 1 ? -1 : 1, 0.12), depth, mat, 0.3);
-    legMesh.position.set(0, -stem, 0);
-    legMesh.rotation.z = s === 1 ? -Math.PI / 4 : (-3 * Math.PI) / 4;
-    g.add(legMesh);
-  }
-  g.position.y = stem * 0.6;
-  return g;
-}
-
-/** Solid L corner key with barbed teeth on the inner (or outer) edges: AU078, AU098. */
-function barbedL(leg: number, w: number, depth: number, mat: Mat, outer: boolean, teeth = 4, th = 0.45, plainFrom = 0.18) {
-  const g = new THREE.Group();
-  const h = shapeSolid(serratedShape(leg, w, teeth, w * th, outer ? 1 : -1, plainFrom), depth, mat, 0.3);
-  h.position.x = -w / 2;
-  g.add(h);
-  const v = shapeSolid(serratedShape(leg, w, teeth, w * th, outer ? -1 : 1, plainFrom), depth, mat, 0.3);
-  v.rotation.z = -Math.PI / 2;
-  v.position.y = w / 2;
-  g.add(v);
-  g.add(at(rbox(w, w, depth, 0.8, mat), 0, 0, 0));
-  g.position.set(-leg * 0.35, leg * 0.35, 0);
-  return g;
-}
 
 /** Flat moulded L corner with rounded ends (PC01, PC02 plastic corners). */
 function flatL(leg: number, w: number, t: number, mat: Mat, groove = false) {
@@ -753,10 +698,6 @@ const MODELS: Record<string, Builder> = {
   SPIGOT: () => spigotBlock(true),
   "SPIGOT-NEW": () => spigotBlock(false),
 
-  AU010: () => arrowCorner(54, 4, 30, 30, 7, 10, alu()),
-  AU077: (fin) => arrowCorner(50, 2.6, 26, 22, 6, 8, finishMat(fin, alu)),
-  AU078: () => barbedL(38, 10, 10, alu(), false, 3, 0.3, 0.4),
-  AU098: (fin) => barbedL(44, 8, 10, finishMat(fin, alu), true, 6),
   "AU601/1": (fin) => angleCleat(50, 48, 2.6, 34, finishMat(fin, alu), 2),
   "AU605/1": (fin) => angleCleat(50, 54, 5, 36, finishMat(fin, alu)),
   "AU005/2": () => lCorner(36, 9, 26, MATS.nylonBlack(), false),
@@ -785,8 +726,7 @@ const MODELS: Record<string, Builder> = {
   "AU007/3": () => clearSwivel(10),
   "AU007/4": () => clearSwivel(18),
   "AU607/1": () => skirtingCap(),
-  BL01: () => clutch(MATS.nylonWhite()),
-  "BL01/New": () => clutch(MATS.nylonGrey()),
+  "BL01/New": () => blindSet(),
   BL03: () => {
     const g = new THREE.Group();
     const s = new THREE.Shape();
@@ -930,18 +870,6 @@ const MODELS: Record<string, Builder> = {
   "KL01/1": () => euroCylinder(60, false),
   "KL16/1": () => euroCylinder(45, true),
 };
-
-/** Roller blind clutch. YT supplies it without a chain, so none is drawn. */
-function clutch(housing: Mat) {
-  const g = new THREE.Group();
-  g.add(plate(46, 62, 3, housing, [[0, 22, 2.4]], 6));
-  const drum = cyl(17, 22, housing, 48);
-  drum.rotation.x = Math.PI / 2;
-  drum.position.z = 12;
-  g.add(drum);
-  g.add(at(cyl(12, 26, housing, 6), 0, 0, 14, Math.PI / 2, 0, 0));
-  return g;
-}
 
 const FACE_ON = new Set(["KL01", "KL03", "KL16", "KL18", "KL20", "KL22", "KL09", "AU060", "HG/Packers", "PC04", "GK45", "AU607/1", "AU087/4", "AU087/5", "AU007/2", "AU010", "AU077", "AU078", "AU098", "PC01", "PC02", "AU601/1", "AU605/1"]);
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter_Tight, JetBrains_Mono, Noto_Sans_Arabic, Noto_Sans_KR, Noto_Sans_SC } from "next/font/google";
 import "../globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -88,6 +89,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />
         <MobileActionBar s={strings} />
+        <Analytics />
       </body>
     </html>
   );

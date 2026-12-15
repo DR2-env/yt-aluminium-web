@@ -9,6 +9,8 @@ export interface Section {
   w: number;
   h: number;
   depth?: number;
+  /** Taken from the factory CAD drawings rather than traced from the price list. */
+  cad?: boolean;
   shapes: { outer: Point[]; holes: Point[][] }[];
 }
 

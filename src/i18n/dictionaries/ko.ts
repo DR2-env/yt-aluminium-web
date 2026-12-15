@@ -60,7 +60,7 @@ const ko: Dictionary = {
     searchButton: "검색",
     groupsTitle: "카테고리별 보기",
     latestTitle: "최신 카탈로그",
-    latestText: "{date} 가격표에 새로 들어온 제품이에요.",
+    latestText: "현재 가격표에 새로 들어온 제품이에요.",
     latestLink: "신제품 모두 보기",
     groups: [
       { title: "도어·창호·상가 샷시", text: "상가 샷시, 여닫이 도어, 어닝창, 폴딩 도어, 복층 유리, 파티션 프로파일과 앵글." },
@@ -109,8 +109,8 @@ const ko: Dictionary = {
     trust: ["알루미늄 20년 이상", "약 200곳의 단골 고객", "Milperra 매장"],
   },
   catalogue: {
-    intro: "{date} 가격표 기준 제품 코드 {codes}개. 견적 목록에 담아 보내 주시면 가격을 알려 드려요.",
-    introNoQuote: "{date} 가격표 기준 제품 코드 {codes}개. 가격은 전화, WhatsApp 또는 매장 방문으로 문의해 주세요.",
+    intro: "현재 가격표 기준 제품 코드 {codes}개. 견적 목록에 담아 보내 주시면 가격을 알려 드려요.",
+    introNoQuote: "현재 가격표 기준 제품 코드 {codes}개. 가격은 전화, WhatsApp 또는 매장 방문으로 문의해 주세요.",
     searchLabel: "코드나 제품명으로 검색",
     searchPlaceholder: "코드나 제품명 검색 (예: AU014)",
     clearSearch: "검색어 지우기",
@@ -166,6 +166,7 @@ const ko: Dictionary = {
     added: "담았어요",
     inQuote: "견적 목록에 {code} {n}{unit} 담겨 있어요.",
     reviewQuote: "견적 목록 보기",
+    noteDrawing: "단면은 공장 도면에서 가져왔습니다.",
     noteSection: "가격표 도면을 보고 그린 단면입니다.",
     noteStandin: "참고용 단면입니다. 정확한 프로파일은 문의 주세요.",
     noteModel: "참고용 3D 모델입니다. 정확한 사양은 문의 주세요.",

@@ -41,7 +41,7 @@ export interface ConfigProduct {
   poster: string;
   /** The part is light in its standard finish (white nylon, mill aluminium). */
   lightPart: boolean;
-  note: "section" | "standin" | "model";
+  note: "drawing" | "section" | "standin" | "model";
   /** First range the product belongs to, shown in the spec table. */
   range?: { name: string; href: string };
   variants: ConfigVariant[];
@@ -66,6 +66,7 @@ export interface ConfigStrings {
   added: string;
   inQuote: string;
   reviewQuote: string;
+  noteDrawing: string;
   noteSection: string;
   noteStandin: string;
   noteModel: string;
@@ -177,7 +178,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
     window.setTimeout(() => setAdded(false), 2000);
   };
 
-  const note = product.note === "section" ? s.noteSection : product.note === "standin" ? s.noteStandin : s.noteModel;
+  const note = product.note === "drawing" ? s.noteDrawing : product.note === "section" ? s.noteSection : product.note === "standin" ? s.noteStandin : s.noteModel;
 
   // Confirmed data only: a row appears when the price list (or YT) gives the figure.
   const colourCount = v.fin.filter((f) => f !== "NA" && f !== "RB").length;
@@ -216,7 +217,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
         <div className="lg:sticky lg:top-24">
-          <div className={`relative aspect-[4/3] overflow-hidden rounded-md border border-line transition-colors ${darkStage ? "bg-tile-dark" : "bg-tile"}`}>
+          <div className={`relative aspect-[4/3] overflow-hidden rounded-md border border-line transition-colors ${darkStage && mode === "3d" ? "bg-tile-dark" : "bg-tile"}`}>
             {mode === "3d" && !ready && (
               // eslint-disable-next-line @next/next/no-img-element -- local pre-rendered placeholder
               <img src={product.poster} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-6" />

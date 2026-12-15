@@ -74,7 +74,7 @@ export function applyFinishTexture(m: THREE.MeshPhysicalMaterial, f: Finish, til
     m.roughnessMap = t;
     m.roughness = Math.min(1, f.rough * 1.3); // map averages ~0.78, so the overall roughness holds
     // No material anisotropy: it blanks extruded profiles (no tangents), and the grain map is enough.
-  } else if (f.type.includes("powder coat")) {
+  } else if (f.type.toLowerCase().includes("powder coat")) {
     const t = satin();
     t.repeat.set(4 / tile, 4 / tile);
     m.bumpMap = t;

@@ -58,7 +58,7 @@ const en = {
     searchButton: "Search",
     groupsTitle: "Browse by category",
     latestTitle: "Our latest catalogue",
-    latestText: "New products in our current price list, dated {date}.",
+    latestText: "New products in our current price list.",
     latestLink: "See all new products",
     groups: [
       { title: "Doors, windows and shopfronts", text: "Shopfront, hinged door, awning, bifold, double glazed and partition sections, plus angles." },
@@ -107,8 +107,8 @@ const en = {
     trust: ["20+ years in aluminium", "Around 200 regular customers", "Trade counter in Milperra"],
   },
   catalogue: {
-    intro: "{codes} product codes from the price list dated {date}. Add items to a quote request to get pricing.",
-    introNoQuote: "{codes} product codes from the price list dated {date}. For prices, call us, message us on WhatsApp or visit the trade counter.",
+    intro: "{codes} product codes from our current price list. Add items to a quote request to get pricing.",
+    introNoQuote: "{codes} product codes from our current price list. For prices, call us, message us on WhatsApp or visit the trade counter.",
     searchLabel: "Search by code or name",
     searchPlaceholder: "Search by code or name, for example AU014",
     clearSearch: "Clear search",
@@ -164,6 +164,7 @@ const en = {
     added: "Added",
     inQuote: "{n} {unit} of {code} in your quote request.",
     reviewQuote: "Review quote",
+    noteDrawing: "Section taken from the factory drawing.",
     noteSection: "Section traced from the price list.",
     noteStandin: "Representative section. Contact us for the exact profile.",
     noteModel: "Representative 3D model. Contact us for exact specifications.",

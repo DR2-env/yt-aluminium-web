@@ -228,7 +228,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <h2 className="display text-3xl md:text-6xl">{d.home.latestTitle}</h2>
-                <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{fmt(d.home.latestText, { date: lang === "en" ? SITE.priceListDate : "16/02/2026" })}</p>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{d.home.latestText}</p>
               </div>
               <Link href={`${p("/products")}?tag=new`} className="mb-1 inline-flex shrink-0 items-center gap-1.5 text-[15px] text-muted hover:text-ink">
                 {d.home.latestLink}
