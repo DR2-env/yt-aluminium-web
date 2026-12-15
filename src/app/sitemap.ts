@@ -5,7 +5,7 @@ import { QUOTE_ENABLED } from "@/lib/features";
 import { LOCALES, LOCALE_META, localePath } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/products", "/finishes", "/about", "/contact", ...(QUOTE_ENABLED ? ["/quote"] : []), "/faq", "/privacy", "/cookies", ...RANGES.map(rangeHref), ...Object.values(PRODUCTS).map(productHref)];
+  const paths = ["/", "/products", "/finishes", "/about", "/contact", ...(QUOTE_ENABLED ? ["/quote"] : []), "/faq", "/privacy", "/cookies", "/terms", ...RANGES.map(rangeHref), ...Object.values(PRODUCTS).map(productHref)];
   return paths.flatMap((path) =>
     LOCALES.map((lang) => ({
       url: `${SITE.url}${localePath(lang, path)}`,

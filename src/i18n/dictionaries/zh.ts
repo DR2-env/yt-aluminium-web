@@ -309,6 +309,7 @@ const zh: Dictionary = {
     faq: "常见问题",
     privacy: "隐私政策",
     cookies: "Cookie 政策",
+    terms: "使用条款",
   },
   notFound: {
     title: "找不到这个页面",
@@ -343,6 +344,10 @@ const zh: Dictionary = {
   cookiesPage: {
     title: "Cookie 政策",
     englishNote: "本 Cookie 政策以英文提供。",
+  },
+  termsPage: {
+    title: "使用条款",
+    englishNote: "本使用条款以英文提供。",
   },
   closure: {
     title: "圣诞假期停业",

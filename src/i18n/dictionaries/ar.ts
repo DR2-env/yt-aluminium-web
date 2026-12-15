@@ -311,6 +311,7 @@ const ar: Dictionary = {
     faq: "أسئلة شائعة",
     privacy: "الخصوصية",
     cookies: "ملفات الارتباط",
+    terms: "الشروط",
   },
   notFound: {
     title: "الصفحة غير موجودة",
@@ -345,6 +346,10 @@ const ar: Dictionary = {
   cookiesPage: {
     title: "سياسة ملفات تعريف الارتباط",
     englishNote: "سياسة ملفات تعريف الارتباط هذه متوفرة باللغة الإنجليزية.",
+  },
+  termsPage: {
+    title: "شروط الاستخدام",
+    englishNote: "شروط الاستخدام هذه متوفرة باللغة الإنجليزية.",
   },
   closure: {
     title: "إغلاق عطلة الأعياد",

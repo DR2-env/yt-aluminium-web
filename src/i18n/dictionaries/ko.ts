@@ -309,6 +309,7 @@ const ko: Dictionary = {
     faq: "자주 묻는 질문",
     privacy: "개인정보 처리방침",
     cookies: "쿠키 정책",
+    terms: "이용약관",
   },
   notFound: {
     title: "페이지를 찾을 수 없어요",
@@ -343,6 +344,10 @@ const ko: Dictionary = {
   cookiesPage: {
     title: "쿠키 정책",
     englishNote: "이 쿠키 정책은 영어로 제공됩니다.",
+  },
+  termsPage: {
+    title: "이용약관",
+    englishNote: "이 이용약관은 영어로 제공됩니다.",
   },
   closure: {
     title: "연말 휴무 안내",

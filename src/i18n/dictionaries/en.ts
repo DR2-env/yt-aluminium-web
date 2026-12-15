@@ -307,6 +307,7 @@ const en = {
     faq: "FAQ",
     privacy: "Privacy",
     cookies: "Cookies",
+    terms: "Terms",
   },
   notFound: {
     title: "Page not found",
@@ -340,6 +341,10 @@ const en = {
   },
   cookiesPage: {
     title: "Cookie policy",
+    englishNote: "",
+  },
+  termsPage: {
+    title: "Terms of use",
     englishNote: "",
   },
   closure: {
