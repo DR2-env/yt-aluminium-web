@@ -1,8 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { LOCALES, LOCALE_META, localePath, stripLocale, type Locale } from "@/i18n/config";
+
+/** Dims and pulses the tapped language until the new page arrives, so the tap feels answered. */
+function Label({ text }: { text: string }) {
+  const { pending } = useLinkStatus();
+  return <span className={pending ? "animate-pulse opacity-60" : undefined}>{text}</span>;
+}
 
 /** The four languages as short, plain links (no dropdown), each in its own script. */
 export function LanguageLinks({ lang, label, className = "", compact = false }: { lang: Locale; label: string; className?: string; compact?: boolean }) {
@@ -24,12 +30,11 @@ export function LanguageLinks({ lang, label, className = "", compact = false }: 
           hrefLang={LOCALE_META[l].htmlLang}
           lang={LOCALE_META[l].htmlLang}
           title={LOCALE_META[l].label}
-          prefetch={false}
           onClick={remember}
           aria-current={l === lang ? "true" : undefined}
           className={`${compact ? "px-1 text-[12px] sm:px-2 sm:text-[13px]" : "px-2 text-[13px]"} transition-colors ${i > 0 && !compact ? "border-s border-line-strong" : ""} ${l === lang ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
         >
-          {LOCALE_META[l].short}
+          <Label text={LOCALE_META[l].short} />
         </Link>
       ))}
     </nav>

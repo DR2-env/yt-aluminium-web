@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { LanguageSuggest } from "@/components/layout/LanguageSuggest";
 import { ClosureNotice } from "@/components/layout/ClosureNotice";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import type { LayoutStrings } from "@/components/layout/types";
 import { LOCALES, LOCALE_META, getDictionary, isLocale, localePath, type Locale } from "@/i18n";
 import { alternatesFor } from "@/i18n/metadata";
@@ -89,6 +90,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <SiteFooter lang={lang} />
         <MobileActionBar s={strings} />
+        <ScrollReveal />
         <Analytics />
       </body>
     </html>

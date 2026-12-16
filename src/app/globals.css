@@ -14,7 +14,9 @@
   --surface-2: #f0f2fa;
   /* Soft grey behind product pictures so white and silver parts stay visible. */
   --tile: rgb(222 226 242 / 0.7);
-  --tile-dark: #2b2f36; /* behind light-coloured parts, so their colour reads clearly */
+  /* Behind light-coloured parts (white nylon, mill, pale powder coat): a deep periwinkle from the
+     site palette, lighter in the middle, so the part stands out without a black box. */
+  --tile-dark: radial-gradient(120% 95% at 50% 30%, #a3a9d4 0%, #7d84b8 60%, #6a71a6 100%);
   --ink: #0b0d1a;
   --muted: #555b70;
   --line: rgb(11 13 26 / 0.09);
@@ -44,7 +46,6 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-tile: var(--tile);
-  --color-tile-dark: var(--tile-dark);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -193,4 +194,26 @@ body {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   letter-spacing: 0;
+}
+
+@utility bg-tile-dark {
+  background-color: #7d84b8;
+  background-image: var(--tile-dark);
+}
+
+/*
+  Scroll reveal. ScrollReveal.tsx adds .reveal-on to <html> only after it has marked what is
+  already on screen, so nothing above the fold ever hides. No JavaScript or reduced motion:
+  everything stays visible.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-on [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  html.reveal-on [data-reveal] {
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
 }
