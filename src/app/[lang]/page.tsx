@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/catalogue/ProductCard";
 import { QUOTE_ENABLED } from "@/lib/features";
 import { CATEGORIES, CODE_COUNT, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
 import { COLOUR_CODES, swatchBackground } from "@/lib/finishes";
-import { SITE, fullAddress, whatsappLink } from "@/lib/site";
+import { HAS_WHATSAPP, SITE, fullAddress, whatsappLink } from "@/lib/site";
 import { finishName, fmt, getDictionary, isLocale, localePath, tc } from "@/i18n";
 
 function rangeCover(rangeId: string) {
@@ -49,57 +49,29 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {d.nav.call} <span dir="ltr">{SITE.mobile}</span>
         </a>
       )}
-      <a
-        href={sendListHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium hover:border-ink"
-      >
-        <WhatsappLogo size={18} />
-        {d.home.sendList}
-      </a>
+      {HAS_WHATSAPP && (
+        <a
+          href={sendListHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium hover:border-ink"
+        >
+          <WhatsappLogo size={18} />
+          {d.home.sendList}
+        </a>
+      )}
     </div>
   );
 
   return (
     <>
       <section className="ambient">
-        {/* Seasonal: after 11 January 2027 delete this block and the `holiday` strings, and restore
-            the hero grid classes `lg:min-h-[calc(100svh-4rem)] lg:py-10 md:pt-14`. */}
-        <aside data-holiday aria-labelledby="holiday-title" className={`${wrap} pt-4 md:pt-5`}>
-          <div className="rounded-2xl bg-[#14472f] p-3 text-white shadow-lg md:px-6 md:py-4">
-            <h2 id="holiday-title" className="text-xl font-semibold md:text-3xl">
-              <span aria-hidden>🎄 </span>
-              {d.holiday.title}
-              <span aria-hidden> 🎄</span>
-            </h2>
-            <p className="mt-1 text-sm text-white/90 md:text-base">
-              {d.holiday.greeting} {d.holiday.intro}
-            </p>
-            <dl className="mt-2 grid gap-1.5 md:mt-3 md:grid-cols-3 md:gap-3">
-              {[
-                [d.holiday.lastLabel, d.holiday.lastDate, d.holiday.lastNote],
-                [d.holiday.closedLabel, d.holiday.closedDate],
-                [d.holiday.resumeLabel, d.holiday.resumeDate],
-              ].map(([label, date, note]) => (
-                <div key={label} className="rounded-xl bg-white px-3 py-2 text-ink md:px-3.5 md:py-2.5">
-                  <dt className="text-sm font-semibold text-[#b3261e]">{label}</dt>
-                  <dd className="text-base font-semibold leading-snug md:text-xl">{date}</dd>
-                  {note && <dd className="mt-0.5 text-xs text-muted">{note}</dd>}
-                </div>
-              ))}
-            </dl>
-            <p className="mt-2 text-sm text-white/90 md:text-base">{d.holiday.thanks}</p>
-          </div>
-        </aside>
         <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-14 md:pt-10 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-7">
             <h1 className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>
             <p className="mt-3 max-w-[36ch] text-lg leading-snug sm:mt-4 md:text-2xl">{d.home.heroSub}</p>
             <p className="mt-3 hidden max-w-[48ch] text-[15px] leading-relaxed text-muted sm:block md:text-base">{d.home.heroText}</p>
 
-            {/* Product search by code or name; the Products page reads ?q=. */}
-    
             {/* Product search by code or name; the Products page reads ?q=. */}
             <form action={p("/products")} method="get" role="search" className="mt-4 flex max-w-[620px] items-center gap-2 rounded-full border border-ink/20 bg-white p-1.5 ps-4 shadow-card sm:mt-7 sm:p-2 sm:ps-5">
               <MagnifyingGlass size={18} className="shrink-0 text-muted" aria-hidden />
@@ -130,15 +102,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 <a href={SITE.phoneHref} className="flex min-h-11 w-fit items-center text-[15px] text-muted hover:text-ink sm:min-h-0" dir="ltr">
                   {SITE.phone}
                 </a>
+                <a href={`mailto:${SITE.email}`} className="flex min-h-11 w-fit items-center break-all text-[15px] font-medium hover:text-accent sm:min-h-9" dir="ltr">
+                  {SITE.email}
+                </a>
                 <div className="mt-3 hidden flex-wrap gap-2 sm:flex">
                   <a href={SITE.mobileHref} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-white hover:opacity-90">
                     <Phone size={16} />
                     {d.nav.call}
                   </a>
-                  <a href={sendListHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-medium hover:border-ink">
-                    <WhatsappLogo size={16} />
-                    {d.nav.whatsapp}
-                  </a>
+                  {HAS_WHATSAPP && (
+                    <a href={sendListHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-medium hover:border-ink">
+                      <WhatsappLogo size={16} />
+                      {d.nav.whatsapp}
+                    </a>
+                  )}
                 </div>
               </div>
               <p className="text-xs text-muted sm:col-span-2 sm:text-sm">{d.home.languages}</p>
@@ -164,7 +141,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Five plain categories; each lists its ranges. */}
       <section className={`${wrap} pb-10 pt-4 sm:py-14 md:py-16`}>
         <div className="flex items-end justify-between gap-6">
-          <h2 className="display text-3xl md:text-5xl">{d.home.groupsTitle}</h2>
+          <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.groupsTitle}</h2>
           <Link href={p("/products")} className="mb-1 hidden shrink-0 sm:inline-flex items-center gap-1.5 text-[15px] text-muted hover:text-ink">
             {d.home.viewProducts}
             <ArrowRight size={14} className="rtl:-scale-x-100" />
@@ -176,7 +153,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             const cover = ranges[0] ? rangeCover(ranges[0].id) : null;
             const group = d.home.groups[i];
             return (
-              <div key={group.title} className="flex gap-4 sm:block">
+              <div key={group.title} data-reveal className="flex gap-4 sm:block">
                 <Link href={p(rangeHref(ranges[0]))} className="group shrink-0 sm:block" tabIndex={-1} aria-hidden>
                   <div className={`size-20 rounded-xl p-2 shadow-card sm:aspect-[4/3] sm:size-auto sm:rounded-2xl sm:p-3 ${cover && isLightRender(cover) ? "bg-tile-dark" : "bg-tile"}`}>
                     {cover && <ProductVisual item={{ ...cover, name: group.title }} alt="" />}
@@ -222,7 +199,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 className="display text-3xl md:text-5xl">{d.home.latestTitle}</h2>
+                <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.latestTitle}</h2>
                 <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{d.home.latestText}</p>
               </div>
               <Link href={`${p("/products")}?tag=new`} className="mb-1 inline-flex shrink-0 items-center gap-1.5 text-[15px] text-muted hover:text-ink">
@@ -242,10 +219,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Why customers choose YT: four plain promises and a short line of facts. */}
       <section className="border-line sm:border-t">
         <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
-          <h2 className="display text-3xl md:text-5xl">{d.edge.title}</h2>
+          <h2 data-reveal className="display text-3xl md:text-5xl">{d.edge.title}</h2>
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
             {d.edge.items.map((item) => (
-              <div key={item.title} className="sm:border-t sm:border-ink sm:pt-6">
+              <div key={item.title} data-reveal className="sm:border-t sm:border-ink sm:pt-6">
                 <h3 className="text-lg font-medium sm:text-xl">{item.title}</h3>
                 <p className="mt-1 leading-relaxed text-muted sm:mt-3">{fmt(item.text, { codes: CODE_COUNT })}</p>
               </div>
@@ -266,7 +243,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
           <div className="flex items-end justify-between gap-6">
             <div>
-              <h2 className="display text-3xl md:text-5xl">{d.home.finishesTitle}</h2>
+              <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.finishesTitle}</h2>
               <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{fmt(d.home.finishesText, { n: COLOUR_CODES.length })}</p>
             </div>
             <Link href={p("/finishes")} className="mb-1 hidden shrink-0 items-center gap-1.5 text-[15px] text-muted hover:text-ink sm:inline-flex">
@@ -276,7 +253,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="mt-8 grid grid-cols-5 gap-x-2 gap-y-4 sm:mt-12 sm:gap-x-3 sm:gap-y-6 lg:grid-cols-10">
             {COLOUR_CODES.map((code) => (
-              <div key={code}>
+              <div key={code} data-reveal>
                 <div className="aspect-square rounded-md ring-1 ring-inset ring-black/10" style={{ background: swatchBackground(code) }} />
                 <p className="mt-1.5 text-xs leading-snug text-muted sm:mt-2 sm:text-xs">{finishName(lang, code)}</p>
               </div>
@@ -291,7 +268,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section className="ambient-end">
         <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
-          <h2 className="display max-w-[16ch] text-balance text-3xl md:text-5xl">{QUOTE_ENABLED ? d.home.requestQuote : d.contactPage.priceTitle}</h2>
+          <h2 data-reveal className="display max-w-[16ch] text-balance text-3xl md:text-5xl">{QUOTE_ENABLED ? d.home.requestQuote : d.contactPage.priceTitle}</h2>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted">{QUOTE_ENABLED ? d.home.orderSteps[1].text : d.contactPage.priceText}</p>
           {QUOTE_ENABLED && (
           <div className="mt-10 max-w-[560px]">

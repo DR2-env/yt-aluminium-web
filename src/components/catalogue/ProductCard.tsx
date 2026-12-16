@@ -15,6 +15,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
   return (
     <Link
       href={localePath(lang, productHref(product))}
+      data-reveal
       className="group flex flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card transition-colors hover:border-line-strong"
     >
       <div className={`relative aspect-[4/3] p-3 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>

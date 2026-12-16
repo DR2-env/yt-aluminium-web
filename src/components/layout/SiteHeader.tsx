@@ -62,7 +62,7 @@ export function SiteHeader({ s }: { s: LayoutStrings }) {
       <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-[1fr_auto] items-center gap-2 px-3 sm:gap-6 sm:px-4 md:px-8 xl:grid-cols-[1fr_auto_1fr]">
         <Logo href={s.home} />
 
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 xl:flex" aria-label={s.a11y.main}>
           {s.nav.map((n) => (
             <Link
               key={n.href}
@@ -96,7 +96,7 @@ export function SiteHeader({ s }: { s: LayoutStrings }) {
 
       {open && (
         <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-4 pb-28 pt-2 xl:hidden">
-          <nav className="flex flex-col" aria-label="Mobile">
+          <nav className="flex flex-col" aria-label={s.a11y.main}>
             {[...s.nav, ...(s.quote ? [{ href: s.quote.href, label: s.quote.label, match: "/quote" }] : [])].map((n) => (
               <Link
                 key={n.href}

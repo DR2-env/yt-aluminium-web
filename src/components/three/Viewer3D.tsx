@@ -14,9 +14,11 @@ interface Props {
   onInteract?: () => void;
   /** Called once the model has been drawn, so a placeholder image can be removed. */
   onReady?: () => void;
+  /** Screen reader label for the canvas, in the page language. */
+  label?: string;
 }
 
-export default function Viewer3D({ item, finish, autoRotate = true, resetKey = 0, onInteract, onReady }: Props) {
+export default function Viewer3D({ item, finish, autoRotate = true, resetKey = 0, onInteract, onReady, label = "3D view. Drag to rotate." }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage | null>(null);
@@ -126,7 +128,7 @@ export default function Viewer3D({ item, finish, autoRotate = true, resetKey = 0
 
   return (
     <div ref={wrapRef} className="absolute inset-0">
-      <canvas ref={canvasRef} className="block h-full w-full touch-pan-y cursor-grab active:cursor-grabbing" aria-label="3D view, drag to rotate" />
+      <canvas ref={canvasRef} className="block h-full w-full touch-pan-y cursor-grab active:cursor-grabbing" aria-label={label} />
     </div>
   );
 }

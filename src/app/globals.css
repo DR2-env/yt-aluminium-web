@@ -127,7 +127,8 @@ body {
   &::before {
     content: "";
     position: absolute;
-    inset: 0 0 -12rem 0;
+    /* Starts 6rem above the hero so the glow also sits behind the holiday strip. */
+    inset: -6rem 0 -12rem 0;
     z-index: -1;
     pointer-events: none;
     opacity: 0.6;
@@ -205,7 +206,33 @@ body {
 
 /* Catalogue pages use the wide screen; the header and footer line up with them. */
 body:has([data-wide]) header > div,
+body:has([data-wide]) [data-holiday] > div:first-of-type,
 body:has([data-wide]) footer > div,
 body:has([data-wide]) footer > div > div {
   max-width: 1920px;
+}
+
+/*
+  Scroll reveal. ScrollReveal.tsx adds .reveal-on to <html> only after it has marked what is
+  already on screen, so nothing above the fold ever hides. No JavaScript or reduced motion:
+  everything stays visible.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-on [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  html.reveal-on [data-reveal] {
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Chinese and Korean use the system fonts every phone and computer already has: no download. */
+html:lang(zh) {
+  --font-locale: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+html:lang(ko) {
+  --font-locale: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Source Han Sans K", sans-serif;
 }

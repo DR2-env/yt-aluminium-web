@@ -60,7 +60,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <p>
             {SITE.legalName} <span dir="ltr">· ABN {SITE.abn}</span>
           </p>
-          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label={d.a11y.footer}>
             {nav.map((n) => (
               <Link key={n.href} href={localePath(lang, n.href)} className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
                 {n.label}

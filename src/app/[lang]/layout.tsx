@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter_Tight, JetBrains_Mono, Noto_Sans_Arabic, Noto_Sans_KR, Noto_Sans_SC } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
 import "../globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { LanguageSuggest } from "@/components/layout/LanguageSuggest";
 import { ClosureNotice } from "@/components/layout/ClosureNotice";
+import { ScrollReveal } from "@/components/layout/ScrollReveal";
+import { HolidayNotice } from "@/components/layout/HolidayNotice";
 import type { LayoutStrings } from "@/components/layout/types";
 import { LOCALES, LOCALE_META, getDictionary, isLocale, localePath, type Locale } from "@/i18n";
 import { alternatesFor } from "@/i18n/metadata";
@@ -17,11 +19,10 @@ import { businessJsonLd, jsonLdString } from "@/lib/schema";
 
 const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], weight: ["200", "300", "400", "500", "600"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], weight: ["400", "500"] });
-// Script fonts are only applied (and so only downloaded) on their own language.
-const notoSC = Noto_Sans_SC({ variable: "--font-locale", weight: ["400", "500", "600", "700"], preload: false });
-const notoKR = Noto_Sans_KR({ variable: "--font-locale", weight: ["400", "500", "600", "700"], preload: false });
+// Chinese and Korean use the fonts already on the visitor's device (see globals.css): the web
+// fonts were over 1 MB for Chinese and made switching language slow. Arabic keeps Noto, which is small.
 const notoAR = Noto_Sans_Arabic({ variable: "--font-locale", subsets: ["arabic"], weight: ["400", "500", "600", "700"], preload: false });
-const LOCALE_FONT: Partial<Record<Locale, string>> = { zh: notoSC.variable, ko: notoKR.variable, ar: notoAR.variable };
+const LOCALE_FONT: Partial<Record<Locale, string>> = { ar: notoAR.variable };
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -74,6 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     whatsapp: d.nav.whatsapp,
     hours: d.site.hours,
     address: `${SITE.address.street}, ${SITE.address.suburb}`,
+    a11y: { main: d.a11y.main, quickActions: d.a11y.quickActions },
   };
 
   return (
@@ -82,13 +84,17 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2">
           {d.nav.skip}
         </a>
-        <LanguageSuggest lang={lang} texts={Object.fromEntries(LOCALES.map((l) => [l, getDictionary(l).suggest.text])) as Record<Locale, string>} />
+        <LanguageSuggest lang={lang} texts={Object.fromEntries(LOCALES.map((l) => [l, getDictionary(l).suggest.text])) as Record<Locale, string>} closes={Object.fromEntries(LOCALES.map((l) => [l, getDictionary(l).a11y.close])) as Record<Locale, string>} />
         <ClosureNotice lang={lang} />
         <SiteHeader s={strings} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(businessJsonLd(d.meta.description)) }} />
-        <main id="main">{children}</main>
+        <main id="main">
+          <HolidayNotice h={d.holiday} />
+          {children}
+        </main>
         <SiteFooter lang={lang} />
         <MobileActionBar s={strings} />
+        <ScrollReveal />
         <Analytics />
       </body>
     </html>

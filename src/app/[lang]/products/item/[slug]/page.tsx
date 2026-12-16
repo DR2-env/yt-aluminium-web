@@ -163,6 +163,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             finishNames: finishNameMap(lang),
             quoteHref: localePath(lang, "/quote"),
             quoteEnabled: QUOTE_ENABLED,
+            viewerLabel: d.a11y.viewer,
           }}
         />
       </Suspense>
