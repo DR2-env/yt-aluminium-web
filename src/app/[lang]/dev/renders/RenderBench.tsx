@@ -65,7 +65,7 @@ export function RenderBench({ items: all }: { items: BenchItem[] }) {
               // eslint-disable-next-line @next/next/no-img-element -- dev tool
               <img src={it.photo} alt="" className="mt-1 aspect-[4/3] w-full bg-white object-contain" />
             ) : (
-              <div className="mt-1 grid aspect-[4/3] place-items-center bg-white text-[10px] text-muted">no photo</div>
+              <div className="mt-1 grid aspect-[4/3] place-items-center bg-white text-xs text-muted">no photo</div>
             ))}
             <figcaption className="mt-1 text-xs">
               <b className="font-mono">{it.code}</b> {it.name}

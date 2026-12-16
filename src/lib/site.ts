@@ -27,7 +27,7 @@ export const SITE = {
   priceListDate: "16 February 2026",
   // Christmas closure, as ISO dates (e.g. "2026-12-24"). Leave empty to hide the notice.
   // When set, a notice shows at the top of every page.
-  closure: { from: "", to: "" },
+  closure: { from: "2026-12-25", to: "2027-01-11" }, // "to" is the day you reopen; remove after 11 January 2027
 } as const;
 
 export const fullAddress = `${SITE.address.street}, ${SITE.address.suburb} ${SITE.address.state} ${SITE.address.postcode}`;

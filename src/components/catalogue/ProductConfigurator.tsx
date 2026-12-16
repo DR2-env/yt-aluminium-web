@@ -231,7 +231,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
             <span className="absolute start-3 top-3 rounded-sm bg-surface px-2 py-0.5 font-mono text-xs" dir="ltr">
               {v.code}
             </span>
-            {s.tag && <span className="absolute end-3 top-3 rounded-sm bg-accent px-1.5 py-0.5 text-[11px] font-medium text-accent-ink">{s.tag}</span>}
+            {s.tag && <span className="absolute end-3 top-3 rounded-sm bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">{s.tag}</span>}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             {views.length > 1 ? (
@@ -274,6 +274,30 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
           {v.code}
         </p>
 
+        {showFinishPicker && (
+          <fieldset className="mt-6">
+            <legend className="text-sm font-medium">
+              {s.finish}: <span className="font-normal text-muted">{fname(activeFinish)}</span>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={s.finish}>
+              {v.fin.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={f === activeFinish}
+                  onClick={() => setFinish(f)}
+                  title={fname(f)}
+                  className={`flex items-center gap-2 rounded border py-1 pe-2.5 ps-1 text-sm transition-colors ${f === activeFinish ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-line-strong"}`}
+                >
+                  <span className="size-6 rounded-sm ring-1 ring-inset ring-line-strong" style={{ background: swatchBackground(f) }} />
+                  <span>{fname(f)}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         <h2 className="mt-6 text-[15px] font-semibold">{s.specs}</h2>
         <dl className="mt-2 divide-y divide-line border-y border-line text-[15px]">
           {specs.map(({ k, val, ltr }) => (
@@ -309,36 +333,13 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
                   className={`rounded border px-3 py-1.5 text-start text-sm transition-colors ${i === vi ? "border-accent bg-accent-soft" : "border-line-strong bg-surface hover:border-ink"}`}
                 >
                   <span className="block" dir="ltr">{x.label}</span>
-                  <span className="block font-mono text-[11px] text-muted" dir="ltr">{x.code}</span>
+                  <span className="block font-mono text-xs text-muted" dir="ltr">{x.code}</span>
                 </button>
               ))}
             </div>
           </fieldset>
         )}
 
-        {showFinishPicker && (
-          <fieldset className="mt-6">
-            <legend className="text-sm font-medium">
-              {s.finish}: <span className="font-normal text-muted">{fname(activeFinish)}</span>
-            </legend>
-            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={s.finish}>
-              {v.fin.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="radio"
-                  aria-checked={f === activeFinish}
-                  onClick={() => setFinish(f)}
-                  title={fname(f)}
-                  className={`flex items-center gap-2 rounded border py-1 pe-2.5 ps-1 text-sm transition-colors ${f === activeFinish ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-line-strong"}`}
-                >
-                  <span className="size-6 rounded-sm ring-1 ring-inset ring-line-strong" style={{ background: swatchBackground(f) }} />
-                  <span>{fname(f)}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        )}
 
         {s.quoteEnabled && (
           <>

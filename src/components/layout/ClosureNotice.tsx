@@ -9,7 +9,7 @@ export function ClosureNotice({ lang, className = "" }: { lang: Locale; classNam
   const date = (iso: string) =>
     new Intl.DateTimeFormat(LOCALE_META[lang].htmlLang, { weekday: "short", day: "numeric", month: "long", timeZone: "Australia/Sydney" }).format(new Date(`${iso}T12:00:00+10:00`));
   return (
-    <div className={`border-b border-line bg-accent-soft ${className}`} role="note">
+    <div className={`bg-[#14472f] text-white [body:has([data-holiday])_&]:hidden ${className}`} role="note">
       <p className="mx-auto max-w-[1280px] px-4 py-2.5 text-sm md:px-8">
         <span className="font-medium">{d.closure.title}: </span>
         {fmt(d.closure.text, { from: date(from), to: date(to) })}

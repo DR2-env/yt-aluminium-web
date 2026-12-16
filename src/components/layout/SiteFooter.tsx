@@ -27,10 +27,10 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         </div>
         <div className="md:col-span-5">
           <h2 className="eyebrow text-muted">{d.footer.ranges}</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-muted">
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-0 text-sm sm:gap-y-1.5 text-muted">
             {RANGES.map((r) => (
               <li key={r.id}>
-                <Link href={localePath(lang, rangeHref(r))} className="hover:text-ink">
+                <Link href={localePath(lang, rangeHref(r))} className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
                   {tc(lang, r.name)}
                 </Link>
               </li>
@@ -62,7 +62,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           </p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
             {nav.map((n) => (
-              <Link key={n.href} href={localePath(lang, n.href)} className="hover:text-ink">
+              <Link key={n.href} href={localePath(lang, n.href)} className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
                 {n.label}
               </Link>
             ))}

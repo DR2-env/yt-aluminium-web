@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRODUCTS } from "@/lib/catalogue";
 import { COLOUR_CODES, finishOf, swatchBackground } from "@/lib/finishes";
-import { finishName, finishType, fmt, getDictionary, isLocale } from "@/i18n";
+import { finishName, finishType, fmt, getDictionary, isLocale, localePath } from "@/i18n";
 import { alternatesFor } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/finishes">): Promise<Metadata> {
@@ -33,17 +34,17 @@ export default async function FinishesPage({ params }: PageProps<"/[lang]/finish
           <h2 className="border-b border-line pb-2 text-lg font-semibold">{g.title}</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {g.codes.map((code) => (
-              <div key={code} className="overflow-hidden rounded-md border border-line">
+              <Link key={code} href={`${localePath(lang, "/products")}?fin=${code}`} className="group overflow-hidden rounded-md border border-line bg-surface shadow-card hover:border-ink">
                 <div className="aspect-[4/3]" style={{ background: swatchBackground(code) }} />
                 <div className="border-t border-line p-3">
                   <p className="text-sm font-medium">{finishName(lang, code)}</p>
                   <p className="text-xs text-muted">{finishType(lang, code)}</p>
                   <p className="mt-2 flex justify-between text-xs text-muted">
                     <span className="font-mono" dir="ltr">{code}</span>
-                    <span>{fmt(d.finishesPage.products, { n: count(code) })}</span>
+                    <span className="font-medium text-accent group-hover:underline">{fmt(d.finishesPage.products, { n: count(code) })}</span>
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

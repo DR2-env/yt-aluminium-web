@@ -33,7 +33,12 @@ export default function Viewer3D({ item, finish, autoRotate = true, resetKey = 0
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return;
-    const stage = makeStage(canvas);
+    let stage: Stage;
+    try {
+      stage = makeStage(canvas);
+    } catch {
+      return; // no 3D graphics on this device: onReady never fires, so the still picture stays
+    }
     const controls = new OrbitControls(stage.camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;

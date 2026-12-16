@@ -27,7 +27,7 @@ export function LanguageLinks({ lang, label, className = "", compact = false }: 
           prefetch={false}
           onClick={remember}
           aria-current={l === lang ? "true" : undefined}
-          className={`${compact ? "px-1 text-[12px] sm:px-2 sm:text-[13px]" : "px-2 text-[13px]"} transition-colors ${i > 0 && !compact ? "border-s border-line-strong" : ""} ${l === lang ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
+          className={`inline-flex items-center ${compact ? "min-h-11 min-w-8 justify-center px-1 text-xs sm:px-2" : "min-h-11 px-2 text-sm"} transition-colors ${i > 0 && !compact ? "border-s border-line-strong" : ""} ${l === lang ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
         >
           {LOCALE_META[l].short}
         </Link>

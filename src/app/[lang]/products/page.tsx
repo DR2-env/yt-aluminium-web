@@ -61,9 +61,9 @@ export default async function ProductsPage({ params }: PageProps<"/[lang]/produc
     .map((code) => ({ code, name: finishName(lang, code) }));
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-20 pt-10 md:px-8 md:pt-12">
-      <h1 className="text-3xl font-semibold md:text-4xl">{d.meta.productsTitle}</h1>
-      <p className="mt-3 max-w-[65ch] text-muted">{fmt(QUOTE_ENABLED ? d.catalogue.intro : d.catalogue.introNoQuote, { codes: CODE_COUNT })}</p>
+    <div data-wide className="mx-auto max-w-[1920px] px-4 pb-20 pt-10 md:px-8 md:pt-12">
+      <h1 className="text-3xl font-semibold md:text-5xl">{d.meta.productsTitle}</h1>
+      <p className="mt-3 max-w-[65ch] text-lg text-muted md:text-xl">{fmt(QUOTE_ENABLED ? d.catalogue.intro : d.catalogue.introNoQuote, { codes: CODE_COUNT, products: products.length })}</p>
       <div className="mt-6">
         <Suspense fallback={<div className="h-[60vh] rounded-md bg-surface-2" />}>
           <CatalogueBrowser

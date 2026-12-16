@@ -15,7 +15,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
   return (
     <Link
       href={localePath(lang, productHref(product))}
-      className="group flex flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-line-strong"
+      className="group flex flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card transition-colors hover:border-line-strong"
     >
       <div className={`relative aspect-[4/3] p-3 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
         <ProductVisual item={{ ...item, name: tc(lang, item.name) }} />
@@ -23,10 +23,10 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
       </div>
       <div className="flex flex-1 flex-col gap-2 border-t border-line p-3">
         <div>
-          <p className="font-mono text-sm text-ink/75" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
-          <h3 className="mt-0.5 text-[15px] font-semibold leading-snug group-hover:text-accent md:text-base">{tc(lang, product.name)}</h3>
+          <p className="font-mono text-sm text-ink/75 md:text-base" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
+          <h3 className="mt-0.5 text-base font-semibold leading-snug group-hover:text-accent md:text-xl">{tc(lang, product.name)}</h3>
           {size && (
-            <p className="mt-0.5 text-sm text-muted" dir="ltr">
+            <p className="mt-0.5 text-sm text-muted md:text-base" dir="ltr">
               {size}
             </p>
           )}
@@ -35,7 +35,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <SwatchStrip fin={item.fin} lang={lang} standardLabel={d.catalogue.standardFinish} max={5} />
           {/* "Accessory" says nothing useful, so show the pack size instead. */}
-          <span className="shrink-0 whitespace-nowrap text-sm text-muted">{product.len === "Accessory" ? packLabel(lang, d, item) : tc(lang, product.len)}</span>
+          <span className="shrink-0 whitespace-nowrap text-sm text-muted md:text-base">{product.len === "Accessory" ? packLabel(lang, d, item) : tc(lang, product.len)}</span>
         </div>
       </div>
     </Link>

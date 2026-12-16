@@ -45,7 +45,7 @@ export function SiteHeader({ s }: { s: LayoutStrings }) {
     >
       {s.quote.label}
       {lines.length > 0 && (
-        <span className="grid min-w-5 place-items-center rounded-full bg-white px-1.5 text-[11px] leading-5 text-ink tabular-nums">
+        <span className="grid min-w-5 place-items-center rounded-full bg-white px-1.5 text-xs leading-5 text-ink tabular-nums">
           {lines.length}
         </span>
       )}
@@ -59,7 +59,7 @@ export function SiteHeader({ s }: { s: LayoutStrings }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/45 backdrop-blur-xl">
-      <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-[1fr_auto] items-center gap-6 px-4 md:px-8 xl:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-[1fr_auto] items-center gap-2 px-3 sm:gap-6 sm:px-4 md:px-8 xl:grid-cols-[1fr_auto_1fr]">
         <Logo href={s.home} />
 
         <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
@@ -77,12 +77,12 @@ export function SiteHeader({ s }: { s: LayoutStrings }) {
           ))}
         </nav>
 
-        <div className="flex items-center justify-end gap-2 sm:gap-4">
+        <div className="flex items-center justify-end gap-1 sm:gap-4">
           <LanguageLinks lang={s.lang} label={s.menu.language} compact />
           <div className="hidden sm:block">{ctaButton()}</div>
           <button
             type="button"
-            className="relative grid size-10 place-items-center rounded-full border border-line-strong xl:hidden"
+            className="relative grid size-11 place-items-center rounded-full border border-line-strong xl:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"

@@ -99,7 +99,7 @@ const en = {
   edge: {
     title: "Why customers choose YT",
     items: [
-      { title: "Everything in one place", text: "222 product codes, from shopfront frames to locks and mesh." },
+      { title: "Everything in one place", text: "{codes} product codes, from shopfront frames to locks and mesh." },
       { title: "No minimum order", text: "Buy one length or a full bundle." },
       { title: "Same-day delivery", text: "Across Sydney." },
       { title: "Prices the same day", text: "Send your list or a photo of it. We usually reply the same day." },
@@ -107,8 +107,8 @@ const en = {
     trust: ["20+ years in aluminium", "Around 200 regular customers", "Trade counter in Milperra"],
   },
   catalogue: {
-    intro: "{codes} product codes from our current price list. Add items to a quote request to get pricing.",
-    introNoQuote: "{codes} product codes from our current price list. For prices, call us, message us on WhatsApp or visit the trade counter.",
+    intro: "{products} products ({codes} codes counting each size) from our current price list. Add items to a quote request to get pricing.",
+    introNoQuote: "{products} products ({codes} codes counting each size) from our current price list. For prices, call us, message us on WhatsApp or visit the trade counter.",
     searchLabel: "Search by code or name",
     searchPlaceholder: "Search by code or name, for example AU014",
     clearSearch: "Clear search",

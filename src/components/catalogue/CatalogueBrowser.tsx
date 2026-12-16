@@ -64,7 +64,9 @@ interface Props {
 }
 
 // Cards shown per range before "Show more", when nothing narrows the list.
+// Phones and tablets show 6; wide screens show 12, which fills 3 rows of four or 2 rows of six.
 const RANGE_PREVIEW = 6;
+const RANGE_PREVIEW_WIDE = 12;
 
 const fill = (t: string, vars: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
@@ -171,17 +173,17 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
   const resetAll = () => setParams({ q: "", cat: "", range: "", tag: "", fin: "" });
 
   const treeButton = (active: boolean) =>
-    `flex w-full items-start justify-between gap-3 rounded-md px-3 py-2 text-start text-sm transition-colors ${active ? "bg-accent-soft font-medium text-ink" : "text-ink hover:bg-surface"}`;
+    `flex w-full items-start justify-between gap-3 rounded-md px-3 py-2 text-start text-base transition-colors ${active ? "bg-accent-soft font-medium text-ink" : "text-ink hover:bg-surface"}`;
 
   const panel = (
     <div className="space-y-8">
       <div>
-        <h2 className="mb-2 px-3 text-[15px] font-semibold">{s.category}</h2>
+        <h2 className="mb-2 px-3 text-lg font-semibold">{s.category}</h2>
         <ul className="space-y-0.5">
           <li>
             <button type="button" className={treeButton(!catFilter)} aria-pressed={!catFilter} onClick={() => setParams({ cat: "", range: "" })}>
               <span>{s.allProducts}</span>
-              <span className="text-[13px] tabular-nums text-muted">{allCount}</span>
+              <span className="text-sm tabular-nums text-muted">{allCount}</span>
             </button>
           </li>
           {categories.map((c) => {
@@ -199,7 +201,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                     <CaretDown size={12} className={`mt-1 shrink-0 text-muted transition-transform ${open ? "" : "-rotate-90 rtl:rotate-90"}`} aria-hidden />
                     {c.name}
                   </span>
-                  <span className="text-[13px] tabular-nums text-muted">{countIds(c.ranges.flatMap(itemsOf))}</span>
+                  <span className="text-sm tabular-nums text-muted">{countIds(c.ranges.flatMap(itemsOf))}</span>
                 </button>
                 {open && (
                   <ul className="mb-1 ms-5 mt-0.5 space-y-0.5 border-s border-line ps-2">
@@ -215,7 +217,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                             onClick={() => setParams({ cat: c.id, range: rangeParam === r.id ? "" : r.id })}
                           >
                             <span>{r.name}</span>
-                            <span className="text-[13px] tabular-nums text-muted">{n}</span>
+                            <span className="text-sm tabular-nums text-muted">{n}</span>
                           </button>
                         </li>
                       );
@@ -226,29 +228,25 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
             );
           })}
         </ul>
-        <label className="mt-3 flex cursor-pointer items-center gap-2.5 px-3 text-sm">
+        <label className="mt-3 flex cursor-pointer items-center gap-2.5 px-3 text-base">
           <input type="checkbox" className="size-4 accent-[var(--ink)]" checked={tag === "new"} onChange={() => setParams({ tag: tag === "new" ? "" : "new" })} />
           {s.new}
         </label>
       </div>
 
       <div>
-        <h2 className="mb-2 px-3 text-[15px] font-semibold">{s.finish}</h2>
-        <ul className="space-y-0.5">
+        <h2 className="mb-2 px-3 text-lg font-semibold">{s.finish}</h2>
+        <ul className="grid grid-cols-3 gap-1">
           {finishes.map((f) => {
             const n = finishCounts[f.code] ?? 0;
             const on = fins.includes(f.code);
             return (
               <li key={f.code}>
-                <label className={`flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm hover:bg-surface has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${!n && !on ? "opacity-40" : ""}`}>
+                <label className={`flex h-full cursor-pointer flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-sm leading-tight has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${on ? "border-ink bg-accent-soft font-medium" : "border-transparent hover:border-line-strong"} ${!n && !on ? "opacity-40" : ""}`}>
                   <input type="checkbox" className="sr-only" checked={on} disabled={!n && !on} onChange={() => toggleFin(f.code)} />
-                  <span
-                    className={`size-4 shrink-0 rounded-full ring-1 ring-inset ring-line-strong ${on ? "outline outline-2 outline-offset-2 outline-ink" : ""}`}
-                    style={{ background: swatchBackground(f.code) }}
-                    aria-hidden
-                  />
-                  <span className={`flex-1 ${on ? "font-medium" : ""}`}>{f.name}</span>
-                  <span className="text-[13px] tabular-nums text-muted">{n}</span>
+                  <span className="size-11 shrink-0 rounded-full ring-1 ring-inset ring-line-strong" style={{ background: swatchBackground(f.code) }} aria-hidden />
+                  <span>{f.name}</span>
+                  <span className="tabular-nums text-muted">{n}</span>
                 </label>
               </li>
             );
@@ -272,13 +270,13 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
   );
 
   return (
-    <div className="lg:grid lg:grid-cols-[272px_1fr] lg:gap-10">
+    <div className="lg:grid lg:grid-cols-[304px_1fr] lg:gap-10">
       <aside className="hidden lg:block">
         <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-6 pe-1 [scrollbar-width:thin]">{panel}</div>
       </aside>
 
       <div className="min-w-0">
-        <div className="z-20 -mx-4 border-b border-line bg-bg px-4 py-3 md:-mx-8 md:px-8 lg:sticky lg:top-16 lg:mx-0 lg:px-0">
+        <div className="z-20 -mx-4 border-b border-line bg-white/70 px-4 py-3 backdrop-blur-md md:-mx-8 md:px-8 lg:sticky lg:top-16 lg:mx-0 lg:px-0">
           <div className="flex flex-wrap items-center gap-2">
             <label className="relative block w-full min-w-0 sm:w-auto sm:flex-1">
               <span className="sr-only">{s.searchLabel}</span>
@@ -288,7 +286,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                 value={q}
                 onChange={(e) => setParams({ q: e.target.value })}
                 placeholder={s.searchPlaceholder}
-                className="h-10 w-full rounded-full border border-line-strong bg-surface pe-9 ps-9 text-sm placeholder:text-muted focus:border-accent focus:outline-none"
+                className="h-12 w-full rounded-full border border-line-strong bg-surface pe-9 ps-9 text-base placeholder:text-muted focus:border-accent focus:outline-none"
                 autoComplete="off"
               />
               {q && (
@@ -304,7 +302,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
             >
               <Faders size={16} aria-hidden />
               {s.filters}
-              {activeFilters > 0 && <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] text-white">{activeFilters}</span>}
+              {activeFilters > 0 && <span className="grid size-5 place-items-center rounded-full bg-ink text-xs text-white">{activeFilters}</span>}
             </button>
             <div className="flex shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface">
               {viewButton("grid", s.gridView, <SquaresFour size={16} />)}
@@ -314,7 +312,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-4">
-          <p className="text-sm text-muted" aria-live="polite">
+          <p className="text-base text-muted" aria-live="polite">
             {total === 1 ? s.result : fill(s.results, { n: total })}
           </p>
           {(activeFilters > 0 || q) && (
@@ -336,10 +334,10 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
           visible.map((c) => (
             <section key={c.id} id={c.id} aria-labelledby={`cat-${c.id}`} className="mt-12 scroll-mt-40 first-of-type:mt-4">
               <div className="border-b border-ink pb-3">
-                <h2 id={`cat-${c.id}`} className="text-2xl font-semibold">
-                  {c.name} <span className="text-base font-normal text-muted">({countIds(c.ranges.flatMap(itemsOf))})</span>
+                <h2 id={`cat-${c.id}`} className="text-2xl font-semibold md:text-3xl">
+                  {c.name} <span className="text-lg font-normal text-muted">({countIds(c.ranges.flatMap(itemsOf))})</span>
                 </h2>
-                <p className="mt-1 max-w-[70ch] text-sm text-muted">{c.text}</p>
+                <p className="mt-1 max-w-[70ch] text-base text-muted md:text-lg">{c.text}</p>
               </div>
               {c.ranges.map((r) => {
                 const ids = itemsOf(r);
@@ -350,8 +348,8 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                 return (
                   <div key={r.id} className="mt-8">
                     <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="text-lg font-semibold">{r.name}</h3>
-                      <Link href={r.href} className="shrink-0 text-sm text-muted hover:text-ink">
+                      <h3 className="text-xl font-semibold md:text-2xl">{r.name}</h3>
+                      <Link href={r.href} className="shrink-0 text-base text-muted hover:text-ink">
                         {s.rangePage}
                       </Link>
                     </div>
@@ -373,9 +371,9 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                       </div>
                     ) : hidden ? (
                       // Preview: one flat grid of the first cards, so no group is left with a lone card.
-                      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
-                        {ids.map((id) => (
-                          <div key={id} className={shown.has(id) ? "contents" : "hidden"}>
+                      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-6">
+                        {ids.map((id, i) => (
+                          <div key={id} className={i < RANGE_PREVIEW ? "contents" : i < RANGE_PREVIEW_WIDE ? "hidden xl:contents" : "hidden"}>
                             {cards[id]}
                           </div>
                         ))}
@@ -386,7 +384,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                         return (
                           <div key={g.name || "all"} className={`mt-3 ${groupShown.length ? "" : "hidden"}`}>
                             {g.name && r.groups.length > 1 && <h4 className="mb-2 text-sm font-medium text-muted">{g.name}</h4>}
-                            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-6">
                               {g.items.map((id) => (
                                 <div key={id} className={shown.has(id) ? "contents" : "hidden"}>
                                   {cards[id]}
@@ -398,7 +396,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                       })
                     )}
                     {previewing && (hidden > 0 || open) && (
-                      <div className="mt-4 flex justify-center">
+                      <div className={`mt-4 flex justify-center ${!open && ids.length <= RANGE_PREVIEW_WIDE ? "xl:hidden" : ""}`}>
                         <button
                           type="button"
                           onClick={() =>
@@ -411,7 +409,14 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                           }
                           className="rounded-full border border-ink px-5 py-2 text-sm font-medium transition-colors hover:bg-ink hover:text-white"
                         >
-                          {open ? s.showLess : fill(s.showMore, { n: hidden })}
+                          {open ? (
+                            s.showLess
+                          ) : (
+                            <>
+                              <span className="xl:hidden">{fill(s.showMore, { n: hidden })}</span>
+                              <span className="hidden xl:inline">{fill(s.showMore, { n: ids.length - RANGE_PREVIEW_WIDE })}</span>
+                            </>
+                          )}
                         </button>
                       </div>
                     )}
