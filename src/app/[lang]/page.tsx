@@ -5,7 +5,6 @@ import { ProductVisual } from "@/components/catalogue/ProductVisual";
 import { SectionDrawing } from "@/components/catalogue/SectionDrawing";
 import { HeroRequest } from "@/components/quote/HeroRequest";
 import { ProductCard } from "@/components/catalogue/ProductCard";
-import { HolidayNotice } from "@/components/layout/HolidayNotice";
 import { QUOTE_ENABLED } from "@/lib/features";
 import { CATEGORIES, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
 import { COLOUR_CODES, swatchBackground } from "@/lib/finishes";
@@ -65,10 +64,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="ambient">
-        {/* Seasonal: after 11 January 2027 delete this block and the `holiday` strings. */}
-        <aside aria-label={d.holiday.title} className={`${wrap} pt-4 md:pt-8`}>
-          <HolidayNotice h={d.holiday} />
-        </aside>
         <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-20 md:pt-8 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-7">
             <h1 className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>

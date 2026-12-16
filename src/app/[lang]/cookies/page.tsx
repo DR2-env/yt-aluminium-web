@@ -37,6 +37,7 @@ export default async function CookiesPage({ params }: PageProps<"/[lang]/cookies
       "What is saved in your browser",
       [
         ...(QUOTE_ENABLED ? ["Your quote list (yt-quote-v3): the products you add, so the list is still there when you come back. It stays until you remove the items or clear your browser data."] : []),
+        "Holiday notice (yt-holiday-seen): remembers that you closed the holiday notice, so it does not pop up again on every page. It is deleted when you close the tab.",
         "Language banner choice (yt-lang-suggest-dismissed): remembers that you closed the language suggestion or picked a language, so it does not show again.",
         ...(QUOTE_ENABLED ? ["Quote hand-off (yt-quote-draft): carries what you type or photograph in the box on the home page to the quote page. It is deleted as soon as the quote page reads it, and when you close the tab."] : []),
       ],

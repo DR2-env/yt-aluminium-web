@@ -9,6 +9,7 @@ import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { LanguageSuggest } from "@/components/layout/LanguageSuggest";
 import { ClosureNotice } from "@/components/layout/ClosureNotice";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
+import { HolidayNotice } from "@/components/layout/HolidayNotice";
 import type { LayoutStrings } from "@/components/layout/types";
 import { LOCALES, LOCALE_META, getDictionary, isLocale, localePath, type Locale } from "@/i18n";
 import { alternatesFor } from "@/i18n/metadata";
@@ -87,7 +88,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <ClosureNotice lang={lang} />
         <SiteHeader s={strings} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(businessJsonLd(d.meta.description)) }} />
-        <main id="main">{children}</main>
+        <main id="main">
+          <HolidayNotice h={d.holiday} />
+          {children}
+        </main>
         <SiteFooter lang={lang} />
         <MobileActionBar s={strings} />
         <ScrollReveal />
