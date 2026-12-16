@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ArrowCounterClockwise, Check, Minus, Package, Pause, Play, Plus, WhatsappLogo } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Check, EnvelopeSimple, Minus, Package, Pause, Play, Plus, WhatsappLogo } from "@phosphor-icons/react";
 import { LazyViewer } from "@/components/three/LazyViewer";
 import { SectionDrawing } from "./SectionDrawing";
 import { finishOf, swatchBackground } from "@/lib/finishes";
 import { quote, useQuote } from "@/lib/quote-store";
-import { whatsappLink } from "@/lib/site";
+import { HAS_WHATSAPP, messageLink } from "@/lib/site";
 import { isLightHex, type Section } from "@/lib/catalogue";
 
 export interface ConfigVariant {
@@ -210,8 +210,9 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
         </Link>
       ),
     });
-  const askHref = whatsappLink(fill(s.askMessage, { code: v.code, name: product.nameEn }));
-  const sampleHref = whatsappLink(fill(s.sampleMessage, { code: v.code, name: product.nameEn, finish: finishOf(activeFinish).name }));
+  const askHref = messageLink(fill(s.askMessage, { code: v.code, name: product.nameEn }), `${v.code} ${product.nameEn}`);
+  const sampleHref = messageLink(fill(s.sampleMessage, { code: v.code, name: product.nameEn, finish: finishOf(activeFinish).name }), `Sample: ${v.code} ${product.nameEn}`);
+  const AskIcon = HAS_WHATSAPP ? WhatsappLogo : EnvelopeSimple;
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -287,7 +288,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
         <p className="mt-4 rounded border border-line bg-surface-2 p-3 text-sm leading-relaxed">{s.quoteEnabled ? s.price : s.priceNoQuote}</p>
         <div ref={actionsRef} className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <a href={askHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded border border-line-strong px-4 text-[15px] font-medium hover:bg-surface-2">
-            <WhatsappLogo size={18} />
+            <AskIcon size={18} />
             {s.ask}
           </a>
           <a href={sampleHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded border border-line-strong px-4 text-[15px] font-medium hover:bg-surface-2">
@@ -400,7 +401,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
             <span className="hidden md:inline">{s.sample}</span>
           </a>
           <a href={askHref} target="_blank" rel="noopener noreferrer" aria-label={s.ask} className="inline-flex h-10 items-center justify-center gap-2 rounded border border-line-strong px-3 text-sm font-medium hover:bg-surface-2">
-            <WhatsappLogo size={18} />
+            <AskIcon size={18} />
             <span className="hidden md:inline">{s.ask}</span>
           </a>
           {s.quoteEnabled && (

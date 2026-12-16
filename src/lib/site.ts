@@ -12,7 +12,8 @@ export const SITE = {
   // e.g. 61451569228) and NEXT_PUBLIC_WECHAT_ID in Vercel once confirmed. Until then the
   // site shows "to be confirmed", and WhatsApp buttons open WhatsApp without a recipient.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  wechatId: process.env.NEXT_PUBLIC_WECHAT_ID ?? "",
+  // WeChat ID confirmed by the owner on 16 December 2026.
+  wechatId: process.env.NEXT_PUBLIC_WECHAT_ID || "@DiegoReineck",
   email: "ytaluminium@gmail.com",
   address: {
     street: "3 Marigold Place",
@@ -32,6 +33,9 @@ export const SITE = {
 
 export const fullAddress = `${SITE.address.street}, ${SITE.address.suburb} ${SITE.address.state} ${SITE.address.postcode}`;
 
+/** False until the WhatsApp number is set: WhatsApp buttons are hidden rather than opening an empty chat. */
+export const HAS_WHATSAPP = Boolean(SITE.whatsapp);
+
 export const whatsappLink = (text: string) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -44,3 +48,6 @@ export const whatsappDisplay = (): string | null => {
 
 export const mailtoLink = (subject: string, body: string) =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** WhatsApp when the number is set, otherwise email with the same message. */
+export const messageLink = (text: string, subject: string) => (HAS_WHATSAPP ? whatsappLink(text) : mailtoLink(subject, text));

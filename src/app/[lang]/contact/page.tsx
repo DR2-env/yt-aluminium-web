@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const c = d.contactPage;
   // Messaging channels. WhatsApp and WeChat show "to be confirmed" until their env vars are set.
   const messages = [
-    { label: c.whatsapp, value: whatsappDisplay() ?? c.pending, href: SITE.whatsapp ? whatsappLink("Hi YT Aluminium, ") : null, ltr: Boolean(SITE.whatsapp) },
+    ...(SITE.whatsapp ? [{ label: c.whatsapp, value: whatsappDisplay() ?? c.pending, href: whatsappLink("Hi YT Aluminium, "), ltr: true }] : []),
     { label: c.wechat, value: SITE.wechatId || c.pending, href: null, ltr: Boolean(SITE.wechatId) },
     { label: c.email, value: SITE.email, href: `mailto:${SITE.email}`, ltr: true },
   ];

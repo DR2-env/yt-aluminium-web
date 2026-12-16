@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ClipboardText, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { useQuote } from "@/lib/quote-store";
-import { SITE, whatsappLink } from "@/lib/site";
+import { HAS_WHATSAPP, SITE, whatsappLink } from "@/lib/site";
 import type { LayoutStrings } from "./types";
 
 // Call, WhatsApp and quote (or directions while quotes are off) within thumb reach on phones.
@@ -16,10 +16,12 @@ export function MobileActionBar({ s }: { s: LayoutStrings }) {
         <Phone size={20} aria-hidden />
         {s.call}
       </a>
-      <a href={whatsappLink("Hi YT Aluminium, ")} className={item} target="_blank" rel="noopener noreferrer">
-        <WhatsappLogo size={20} aria-hidden />
-        {s.whatsapp}
-      </a>
+      {HAS_WHATSAPP && (
+        <a href={whatsappLink("Hi YT Aluminium, ")} className={item} target="_blank" rel="noopener noreferrer">
+          <WhatsappLogo size={20} aria-hidden />
+          {s.whatsapp}
+        </a>
+      )}
       {s.quote ? (
       <Link href={s.quote.href} className={`${item} text-accent`}>
         <span className="relative">

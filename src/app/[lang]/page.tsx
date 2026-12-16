@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/catalogue/ProductCard";
 import { QUOTE_ENABLED } from "@/lib/features";
 import { CATEGORIES, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
 import { COLOUR_CODES, swatchBackground } from "@/lib/finishes";
-import { SITE, fullAddress, whatsappLink } from "@/lib/site";
+import { HAS_WHATSAPP, SITE, fullAddress, whatsappLink } from "@/lib/site";
 import { finishName, fmt, getDictionary, isLocale, localePath, tc } from "@/i18n";
 
 function rangeCover(rangeId: string) {
@@ -49,15 +49,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {d.nav.call} <span dir="ltr">{SITE.mobile}</span>
         </a>
       )}
-      <a
-        href={sendListHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium hover:border-ink"
-      >
-        <WhatsappLogo size={18} />
-        {d.home.sendList}
-      </a>
+      {HAS_WHATSAPP && (
+        <a
+          href={sendListHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium hover:border-ink"
+        >
+          <WhatsappLogo size={18} />
+          {d.home.sendList}
+        </a>
+      )}
     </div>
   );
 
@@ -95,10 +97,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                     <Phone size={16} />
                     {d.nav.call}
                   </a>
-                  <a href={sendListHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-medium hover:border-ink">
-                    <WhatsappLogo size={16} />
-                    {d.nav.whatsapp}
-                  </a>
+                  {HAS_WHATSAPP && (
+                    <a href={sendListHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/20 px-4 text-sm font-medium hover:border-ink">
+                      <WhatsappLogo size={16} />
+                      {d.nav.whatsapp}
+                    </a>
+                  )}
                 </div>
               </div>
               <p className="text-[13px] text-muted sm:col-span-2 sm:text-sm">{d.home.languages}</p>
