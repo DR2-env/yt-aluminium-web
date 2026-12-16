@@ -49,6 +49,7 @@ export interface ConfigProduct {
 }
 
 export interface ConfigStrings {
+  viewerLabel: string;
   view3d: string;
   viewSection: string;
   rotate: string;
@@ -223,7 +224,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
               // eslint-disable-next-line @next/next/no-img-element -- local pre-rendered placeholder
               <img src={product.poster} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-6" />
             )}
-            {mode === "3d" && <LazyViewer item={viewItem} finish={activeFinish} autoRotate={spin} resetKey={resetKey} onInteract={() => setSpin(false)} onReady={() => setReady(true)} />}
+            {mode === "3d" && <LazyViewer item={viewItem} finish={activeFinish} autoRotate={spin} resetKey={resetKey} onInteract={() => setSpin(false)} onReady={() => setReady(true)} label={s.viewerLabel} />}
             {mode === "section" && section && (
               <div className="absolute inset-0 p-8 md:p-12">
                 <SectionDrawing section={section} finish={activeFinish} dims={v.dims} showDims className="h-full w-full text-ink" title={product.name} />

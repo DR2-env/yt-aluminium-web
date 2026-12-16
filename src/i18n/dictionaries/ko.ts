@@ -13,7 +13,7 @@ const ko: Dictionary = {
     aboutTitle: "회사 소개",
     aboutDescription: "YT Aluminium은 시드니 Milperra의 알루미늄 자재 도·소매 업체입니다. 샷시 자재, 망, 철물, 도어락을 공급합니다.",
     contactTitle: "연락처",
-    contactDescription: "YT Aluminium 매장 주소, 영업시간, 전화, WhatsApp, 이메일.",
+    contactDescription: "YT Aluminium 매장 주소, 영업시간, 전화, 위챗, 이메일.",
     quoteTitle: "견적 요청",
     quoteDescription: "필요한 제품 코드를 목록으로 보내 주시면 견적을 드립니다.",
     productDescription: "{code} {name} ({range}), 시드니 Milperra의 YT Aluminium. 픽업 또는 시드니 전역 배송. 온라인으로 견적을 요청하세요.",
@@ -33,6 +33,13 @@ const ko: Dictionary = {
     skip: "본문 바로가기",
     call: "전화",
     whatsapp: "WhatsApp",
+  },
+  a11y: {
+    main: "주 메뉴",
+    footer: "하단 링크",
+    quickActions: "바로가기",
+    close: "닫기",
+    viewer: "3D 보기. 드래그해서 돌려 보세요.",
   },
   holiday: {
     title: "크리스마스 연휴 영업 안내",
@@ -59,7 +66,7 @@ const ko: Dictionary = {
     heroTitle: "시드니 알루미늄 자재 매장.",
     heroSub: "프로파일, 방충망, 철물까지 Milperra 매장에 재고가 있습니다.",
     heroText: "매장 방문, 전화, 또는 목록을 보내 주세요. 보통 당일에 견적 드려요.",
-    languages: "상담 언어: English · Français · 普通话 · 粤语",
+    languages: "상담 언어: 영어, 프랑스어, 중국어(만다린), 광둥어",
     searchButton: "검색",
     groupsTitle: "카테고리별 보기",
     latestTitle: "최신 카탈로그",
@@ -104,7 +111,7 @@ const ko: Dictionary = {
   edge: {
     title: "YT를 선택하는 이유",
     items: [
-      { title: "한곳에서 모두", text: "샷시 프레임부터 잠금장치, 방충망까지 222개 제품 코드." },
+      { title: "한곳에서 모두", text: "샷시 프레임부터 잠금장치, 방충망까지 제품 코드 {codes}개." },
       { title: "최소 주문 없음", text: "한 본도, 한 묶음도 주문할 수 있어요." },
       { title: "시드니 당일 배송", text: "시드니 전 지역으로 배송해요." },
       { title: "당일 견적", text: "목록이나 목록 사진을 보내 주세요. 보통 당일에 답변드려요." },
@@ -113,7 +120,7 @@ const ko: Dictionary = {
   },
   catalogue: {
     intro: "현재 가격표 기준 제품 코드 {codes}개. 견적 목록에 담아 보내 주시면 가격을 알려 드려요.",
-    introNoQuote: "현재 가격표 기준 제품 코드 {codes}개. 가격은 전화, WhatsApp 또는 매장 방문으로 문의해 주세요.",
+    introNoQuote: "현재 가격표 기준 제품 코드 {codes}개. 가격은 전화나 메시지로 문의하시거나 매장에 들러 주세요.",
     searchLabel: "코드나 제품명으로 검색",
     searchPlaceholder: "코드나 제품명 검색 (예: AU014)",
     clearSearch: "검색어 지우기",
@@ -179,14 +186,14 @@ const ko: Dictionary = {
     ask: "이 제품 문의하기",
     askMessage: "안녕하세요 YT Aluminium, {code} {name} 문의드립니다.",
     sample: "샘플 요청",
-    sampleMessage: "Hi YT Aluminium, could I get a sample of {code} {name} in {finish}?",
+    sampleMessage: "안녕하세요 YT Aluminium, {code} {name} {finish} 색상 샘플을 받아 볼 수 있을까요?",
     specs: "사양",
     code: "코드",
     range: "제품군",
     colours: "색상",
     coloursCount: "{n}가지 선택 가능",
     price: "가격은 문의 주세요. 견적 목록에 담거나 WhatsApp으로 메시지 주시면 보통 당일에 답변드려요.",
-    priceNoQuote: "가격은 문의해 주세요. 전화나 WhatsApp으로 연락 주시면 보통 당일에 답변드려요.",
+    priceNoQuote: "가격은 전화나 메시지로 문의해 주세요. 보통 당일에 답변드려요.",
   },
   units: {
     length: ["본", "본"],
@@ -254,7 +261,7 @@ const ko: Dictionary = {
     phoneError: "연락받으실 전화번호를 적어 주세요.",
     sendWhatsapp: "WhatsApp으로 보내기",
     sendEmail: "이메일",
-    copy: "복사하기 (WeChat용)",
+    copy: "복사하기 (위챗용)",
     copied: "복사했어요",
     footnote: "견적은 보통 당일(영업일)에 드려요. 급하시면 {phone}로 전화 주세요.",
     privacyNote: "입력하신 정보는 견적 답변에만 사용해요.",
@@ -264,7 +271,7 @@ const ko: Dictionary = {
     photoText: "사진 찍어서 WhatsApp으로 보내 주세요. 확인하고 견적 보내 드릴게요.",
     photoButton: "WhatsApp으로 사진 보내기",
     photoMessage: "안녕하세요 YT Aluminium, 목록 사진 보내드립니다:",
-    wechat: "WeChat ID: {id}",
+    wechat: "위챗 ID: {id}",
   },
   suggest: {
     text: "한국어로 보기",
@@ -296,7 +303,7 @@ const ko: Dictionary = {
     office: "사무실",
     mobile: "휴대폰",
     whatsapp: "WhatsApp",
-    wechat: "WeChat",
+    wechat: "위챗",
     pending: "준비 중",
     email: "이메일",
     address: "매장 주소",
@@ -320,7 +327,7 @@ const ko: Dictionary = {
     search: "제품 검색",
   },
   faqPage: {
-    priceAnswerNoForm: "{phone}로 전화하시거나 WhatsApp, WeChat, 이메일로 목록을 보내 주세요. 매장에 직접 가져오셔도 돼요. 보통 당일에 견적 드려요.",
+    priceAnswerNoForm: "{phone}로 전화 주시거나 메시지, 이메일로 목록을 보내 주세요. 매장에 직접 가져오셔도 돼요. 보통 당일에 견적 드려요.",
     filters: {
       all: "전체",
       order: "가격과 주문",
@@ -342,15 +349,15 @@ const ko: Dictionary = {
   },
   privacyPage: {
     title: "개인정보 처리방침",
-    englishNote: "이 개인정보 처리방침은 영어로 제공됩니다.",
+    englishNote: "한국어 번역은 참고용이며, 내용이 다를 경우 영어 원문이 우선합니다.",
   },
   cookiesPage: {
     title: "쿠키 정책",
-    englishNote: "이 쿠키 정책은 영어로 제공됩니다.",
+    englishNote: "한국어 번역은 참고용이며, 내용이 다를 경우 영어 원문이 우선합니다.",
   },
   termsPage: {
     title: "이용약관",
-    englishNote: "이 이용약관은 영어로 제공됩니다.",
+    englishNote: "한국어 번역은 참고용이며, 내용이 다를 경우 영어 원문이 우선합니다.",
   },
   closure: {
     title: "연말 휴무 안내",

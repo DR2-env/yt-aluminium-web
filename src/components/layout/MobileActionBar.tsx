@@ -11,7 +11,7 @@ export function MobileActionBar({ s }: { s: LayoutStrings }) {
   const lines = useQuote();
   const item = "flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium";
   return (
-    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <nav aria-label={s.a11y.quickActions} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] sm:hidden">
       <a href={SITE.mobileHref} className={item}>
         <Phone size={20} aria-hidden />
         {s.call}

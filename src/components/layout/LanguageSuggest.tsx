@@ -25,7 +25,7 @@ function detectPreferred(): Locale | null {
   return found ?? null;
 }
 
-export function LanguageSuggest({ lang, texts }: { lang: Locale; texts: Record<Locale, string> }) {
+export function LanguageSuggest({ lang, texts, closes }: { lang: Locale; texts: Record<Locale, string>; closes: Record<Locale, string> }) {
   const pathname = usePathname();
   const preferred = useSyncExternalStore(noopSubscribe, detectPreferred, () => null);
   const [dismissed, setDismissed] = useState(false);
@@ -49,7 +49,7 @@ export function LanguageSuggest({ lang, texts }: { lang: Locale; texts: Record<L
         <Link href={localePath(target, stripLocale(pathname))} prefetch={false} className="text-[15px] font-medium text-accent underline underline-offset-4" onClick={dismiss}>
           {texts[target]}
         </Link>
-        <button type="button" onClick={dismiss} className="grid size-8 place-items-center rounded text-muted hover:text-ink" aria-label="Close">
+        <button type="button" onClick={dismiss} className="grid size-8 place-items-center rounded text-muted hover:text-ink" aria-label={closes[target]}>
           <X size={16} />
         </button>
       </div>

@@ -6,7 +6,7 @@ import { SectionDrawing } from "@/components/catalogue/SectionDrawing";
 import { HeroRequest } from "@/components/quote/HeroRequest";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { QUOTE_ENABLED } from "@/lib/features";
-import { CATEGORIES, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
+import { CATEGORIES, CODE_COUNT, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
 import { COLOUR_CODES, swatchBackground } from "@/lib/finishes";
 import { HAS_WHATSAPP, SITE, fullAddress, whatsappLink } from "@/lib/site";
 import { finishName, fmt, getDictionary, isLocale, localePath, tc } from "@/i18n";
@@ -228,7 +228,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {d.edge.items.map((item) => (
               <div key={item.title} data-reveal className="sm:border-t sm:border-ink sm:pt-6">
                 <h3 className="text-lg font-medium sm:text-xl">{item.title}</h3>
-                <p className="mt-1 leading-relaxed text-muted sm:mt-3">{item.text}</p>
+                <p className="mt-1 leading-relaxed text-muted sm:mt-3">{fmt(item.text, { codes: CODE_COUNT })}</p>
               </div>
             ))}
           </div>

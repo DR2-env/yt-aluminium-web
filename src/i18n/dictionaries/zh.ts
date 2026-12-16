@@ -13,10 +13,10 @@ const zh: Dictionary = {
     aboutTitle: "关于我们",
     aboutDescription: "YT Aluminium 是悉尼 Milperra 的铝材供应商，批发零售都做，供应铝型材、纱网、五金和门锁。",
     contactTitle: "联系我们",
-    contactDescription: "YT Aluminium 门店地址、营业时间、电话、WhatsApp、微信和邮箱。",
+    contactDescription: "YT Aluminium 门店地址、营业时间、电话、微信和邮箱。",
     quoteTitle: "询价",
     quoteDescription: "把要的产品编号列成清单发给我们，拿报价。",
-    productDescription: "{code} {name}（{range}），YT Aluminium 悉尼 Milperra 门市供货，可自取或悉尼送货。在线询价。",
+    productDescription: "{code} {name}（{range}），YT Aluminium 悉尼 Milperra 门店供货，可自提或悉尼送货。",
   },
   nav: {
     quoteCta: "获取报价",
@@ -33,6 +33,13 @@ const zh: Dictionary = {
     skip: "跳到正文",
     call: "打电话",
     whatsapp: "WhatsApp",
+  },
+  a11y: {
+    main: "主菜单",
+    footer: "页脚链接",
+    quickActions: "快捷操作",
+    close: "关闭",
+    viewer: "3D 视图，拖动可以转动",
   },
   holiday: {
     title: "圣诞及新年营业时间",
@@ -59,7 +66,7 @@ const zh: Dictionary = {
     heroTitle: "悉尼铝材批发门店。",
     heroSub: "型材、纱网、五金，Milperra 门店现货供应。",
     heroText: "可以到店、打电话，或者把清单发给我们，一般当天报价。",
-    languages: "我们讲 English · Français · 普通话 · 粤语",
+    languages: "我们会说英语、法语、普通话和粤语",
     searchButton: "搜索",
     groupsTitle: "按类别浏览",
     latestTitle: "最新产品目录",
@@ -104,7 +111,7 @@ const zh: Dictionary = {
   edge: {
     title: "客户为什么选择 YT",
     items: [
-      { title: "一站购齐", text: "222 个产品编号，从门面框材到门锁、纱网。" },
+      { title: "一站购齐", text: "{codes} 个产品编号，从门面框材到门锁、纱网。" },
       { title: "不设最低订量", text: "买一支或整捆都可以。" },
       { title: "悉尼当天送货", text: "悉尼各区都送。" },
       { title: "当天报价", text: "把清单或清单照片发给我们，一般当天回复。" },
@@ -113,7 +120,7 @@ const zh: Dictionary = {
   },
   catalogue: {
     intro: "共 {codes} 个产品编号。加到询价单里，我们给您报价。",
-    introNoQuote: "共 {codes} 个产品编号。要报价请打电话、WhatsApp 联系我们，或直接来门市。",
+    introNoQuote: "共 {codes} 个产品编号。要报价请打电话、发消息，或者直接来门店。",
     searchLabel: "搜编号或名称",
     searchPlaceholder: "搜编号或名称，比如 AU014",
     clearSearch: "清除",
@@ -179,14 +186,14 @@ const zh: Dictionary = {
     ask: "问一下这个产品",
     askMessage: "您好 YT Aluminium，想问一下 {code} {name}。",
     sample: "索取样品",
-    sampleMessage: "Hi YT Aluminium, could I get a sample of {code} {name} in {finish}?",
+    sampleMessage: "您好 YT Aluminium，想要一个 {code} {name} 的样品，颜色是 {finish}。",
     specs: "规格",
     code: "编号",
     range: "系列",
     colours: "颜色",
     coloursCount: "{n} 种可选",
     price: "价格请问我们。加入询价单或者 WhatsApp 发消息，一般当天回复。",
-    priceNoQuote: "价格请咨询。打电话或 WhatsApp 联系我们，一般当天回复。",
+    priceNoQuote: "价格请打电话或发消息问我们，一般当天回复。",
   },
   units: {
     length: ["支", "支"],
@@ -286,12 +293,12 @@ const zh: Dictionary = {
   },
   contactPage: {
     title: "联系我们",
-    intro: "询价、打电话，或者来 Milperra 门市都可以。",
+    intro: "询价、打电话，或者来 Milperra 门店都可以。",
     priceTitle: "询价",
     priceText: "把清单发给我们，一般当天回复报价。",
     messageLabel: "或者发消息",
     callTitle: "打电话",
-    visitTitle: "来门市",
+    visitTitle: "来门店",
     directions: "导航到这里",
     office: "座机",
     mobile: "手机",
@@ -320,7 +327,7 @@ const zh: Dictionary = {
     search: "搜产品",
   },
   faqPage: {
-    priceAnswerNoForm: "打 {phone}，或通过 WhatsApp、微信、邮件把清单发给我们，也可以直接拿到门市。一般当天回复报价。",
+    priceAnswerNoForm: "打 {phone}，或者发消息、发邮件把清单给我们，也可以直接拿到门店。一般当天回复报价。",
     filters: {
       all: "全部",
       order: "价格和下单",
@@ -342,15 +349,15 @@ const zh: Dictionary = {
   },
   privacyPage: {
     title: "隐私政策",
-    englishNote: "本隐私政策以英文提供。",
+    englishNote: "中文版仅供参考，如有出入以英文版为准。",
   },
   cookiesPage: {
     title: "Cookie 政策",
-    englishNote: "本 Cookie 政策以英文提供。",
+    englishNote: "中文版仅供参考，如有出入以英文版为准。",
   },
   termsPage: {
     title: "使用条款",
-    englishNote: "本使用条款以英文提供。",
+    englishNote: "中文版仅供参考，如有出入以英文版为准。",
   },
   closure: {
     title: "圣诞假期停业",

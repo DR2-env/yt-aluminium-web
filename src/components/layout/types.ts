@@ -19,4 +19,5 @@ export interface LayoutStrings {
   whatsapp: string;
   hours: string;
   address: string;
+  a11y: { main: string; quickActions: string };
 }

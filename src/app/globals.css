@@ -218,3 +218,11 @@ body {
       transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
+
+/* Chinese and Korean use the system fonts every phone and computer already has: no download. */
+html:lang(zh) {
+  --font-locale: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+html:lang(ko) {
+  --font-locale: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Source Han Sans K", sans-serif;
+}

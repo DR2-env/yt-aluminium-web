@@ -11,7 +11,7 @@ const en = {
     aboutTitle: "About",
     aboutDescription: "YT Aluminium is a wholesale supplier of aluminium extrusions, mesh, hardware and locks, based in Milperra NSW.",
     contactTitle: "Contact",
-    contactDescription: "Trade counter address, opening hours, phone, WhatsApp and email for YT Aluminium.",
+    contactDescription: "Trade counter address, opening hours, phone, WeChat and email for YT Aluminium.",
     quoteTitle: "Quote request",
     quoteDescription: "Prepare a list of YT Aluminium product codes and send it for pricing.",
     productDescription: "{code} {name} ({range}) from YT Aluminium in Milperra, Sydney. Pick up or delivery across Sydney. Request a price online.",
@@ -31,6 +31,13 @@ const en = {
     skip: "Skip to content",
     call: "Call",
     whatsapp: "WhatsApp",
+  },
+  a11y: {
+    main: "Main menu",
+    footer: "Footer links",
+    quickActions: "Quick actions",
+    close: "Close",
+    viewer: "3D view. Drag to rotate.",
   },
   holiday: {
     title: "Christmas trading hours",
@@ -102,7 +109,7 @@ const en = {
   edge: {
     title: "Why customers choose YT",
     items: [
-      { title: "Everything in one place", text: "222 product codes, from shopfront frames to locks and mesh." },
+      { title: "Everything in one place", text: "{codes} product codes, from shopfront frames to locks and mesh." },
       { title: "No minimum order", text: "Buy one length or a full bundle." },
       { title: "Same-day delivery", text: "Across Sydney." },
       { title: "Prices the same day", text: "Send your list or a photo of it. We usually reply the same day." },
@@ -111,7 +118,7 @@ const en = {
   },
   catalogue: {
     intro: "{codes} product codes from our current price list. Add items to a quote request to get pricing.",
-    introNoQuote: "{codes} product codes from our current price list. For prices, call us, message us on WhatsApp or visit the trade counter.",
+    introNoQuote: "{codes} product codes from our current price list. For prices, call us, send us a message or visit the trade counter.",
     searchLabel: "Search by code or name",
     searchPlaceholder: "Search by code or name, for example AU014",
     clearSearch: "Clear search",
@@ -184,7 +191,7 @@ const en = {
     colours: "Colours",
     coloursCount: "{n} available",
     price: "Price: ask us. Add it to your quote or message us on WhatsApp. We usually reply the same day.",
-    priceNoQuote: "Price: ask us. Call or message us on WhatsApp. We usually reply the same day.",
+    priceNoQuote: "Call or message us for a price. We usually reply the same day.",
   },
   units: {
     length: ["length", "lengths"],
@@ -318,7 +325,7 @@ const en = {
     search: "Search products",
   },
   faqPage: {
-    priceAnswerNoForm: "Call us on {phone}, send your list by WhatsApp, WeChat or email, or bring it to the trade counter. We usually reply with prices the same day.",
+    priceAnswerNoForm: "Call us on {phone}, message or email us your list, or bring it to the trade counter. We usually reply with prices the same day.",
     filters: {
       all: "All",
       order: "Prices and ordering",
