@@ -5,6 +5,7 @@ import { ProductVisual } from "@/components/catalogue/ProductVisual";
 import { SectionDrawing } from "@/components/catalogue/SectionDrawing";
 import { HeroRequest } from "@/components/quote/HeroRequest";
 import { ProductCard } from "@/components/catalogue/ProductCard";
+import { HolidayNotice } from "@/components/layout/HolidayNotice";
 import { QUOTE_ENABLED } from "@/lib/features";
 import { CATEGORIES, NEW_PRODUCTS, isLightRender, PRODUCTS, RANGES, SECTIONS, productHref, productsInRange, rangeHref, resolveItem } from "@/lib/catalogue";
 import { COLOUR_CODES, swatchBackground } from "@/lib/finishes";
@@ -64,34 +65,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="ambient">
-        {/* Seasonal: after 11 January 2027 delete this block and the `holiday` strings, and restore
-            the hero grid classes `lg:min-h-[calc(100svh-4rem)] lg:py-10 md:pt-14`. */}
-        <aside aria-labelledby="holiday-title" className={`${wrap} pt-6 md:pt-12`}>
-          {/* Frosted card on the hero glow; pine green blends into the site's violet only as accents. */}
-          <div className="relative overflow-hidden rounded-2xl bg-white/60 bg-[radial-gradient(70%_120%_at_0%_0%,rgb(31_122_85/0.16),transparent_65%),radial-gradient(70%_120%_at_100%_100%,rgb(139_92_246/0.16),transparent_65%)] p-5 shadow-[0_8px_30px_rgb(40_40_90/0.08)] ring-1 ring-white/70 backdrop-blur-md md:p-7">
-            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1f7a55] via-[#4f6bd8] to-[#8b5cf6]" />
-            <h2 id="holiday-title" className="display mt-1 text-3xl md:text-5xl">{d.holiday.title}</h2>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-[#3a3f58] md:text-lg">
-              {d.holiday.greeting} {d.holiday.intro}
-            </p>
-            <dl className="mt-5 grid gap-3 md:grid-cols-3">
-              {[
-                [d.holiday.lastLabel, d.holiday.lastDate, d.holiday.lastNote, "bg-[#1f7a55]"],
-                [d.holiday.closedLabel, d.holiday.closedDate, undefined, "bg-[#4f6bd8]"],
-                [d.holiday.resumeLabel, d.holiday.resumeDate, undefined, "bg-[#8b5cf6]"],
-              ].map(([label, date, note, dot]) => (
-                <div key={label} className="rounded-xl bg-white/80 p-4">
-                  <dt className="flex items-center gap-2 text-[13px] font-semibold text-[#6b7087]">
-                    <span aria-hidden className={`size-2 rounded-full ${dot}`} />
-                    {label}
-                  </dt>
-                  <dd className="mt-1.5 text-lg font-medium leading-snug md:text-xl">{date}</dd>
-                  {note && <dd className="mt-1.5 text-sm text-muted">{note}</dd>}
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 text-[15px] text-[#3a3f58] md:text-base">{d.holiday.thanks}</p>
-          </div>
+        {/* Seasonal: after 11 January 2027 delete this block and the `holiday` strings. */}
+        <aside aria-label={d.holiday.title} className={`${wrap} pt-4 md:pt-8`}>
+          <HolidayNotice h={d.holiday} />
         </aside>
         <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-20 md:pt-8 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-7">

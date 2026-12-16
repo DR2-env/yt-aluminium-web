@@ -46,6 +46,9 @@ const zh: Dictionary = {
     resumeLabel: "恢复营业",
     resumeDate: "2027年1月11日（星期一）",
     thanks: "感谢您全年以来的一贯支持。祝您圣诞快乐，新年快乐！",
+    summary: "假期安排：12月25日至1月10日休业，12月24日仅限自提。",
+    details: "查看详情",
+    close: "关闭",
   },
   home: {
     askLabel: "您需要什么？",

@@ -46,6 +46,9 @@ const ko: Dictionary = {
     resumeLabel: "영업 재개",
     resumeDate: "2027년 1월 11일 (월)",
     thanks: "한 해 동안 보내주신 성원에 감사드립니다. 즐거운 성탄절 보내시고 새해 복 많이 받으세요!",
+    summary: "연휴 안내: 12월 25일부터 1월 10일까지 휴무, 12월 24일은 픽업만 가능해요.",
+    details: "자세히 보기",
+    close: "닫기",
   },
   home: {
     askLabel: "무엇이 필요하세요?",

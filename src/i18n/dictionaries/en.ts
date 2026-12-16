@@ -44,6 +44,9 @@ const en = {
     resumeLabel: "Trading Resumes",
     resumeDate: "Monday, 11th of January 2027",
     thanks: "Thank you for your continuous support throughout the year. Wishing you a Merry Christmas and a Happy New Year!",
+    summary: "Holiday hours: closed 25 Dec to 10 Jan. Last day 24 Dec, pick-up only.",
+    details: "See details",
+    close: "Close",
   },
   home: {
     askLabel: "What do you need?",
