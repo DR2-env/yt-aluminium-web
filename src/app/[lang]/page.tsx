@@ -19,7 +19,7 @@ function rangeCover(rangeId: string) {
   return pick ? resolveItem(pick) : null;
 }
 
-const wrap = "mx-auto max-w-[1280px] px-4 md:px-8";
+const wrap = "mx-auto max-w-[1920px] px-4 md:px-8";
 
 // The 17 ranges grouped into five plain categories, in the same order as d.home.groups.
 const GROUPS: string[][] = CATEGORIES.map((c) => c.ranges);
@@ -70,8 +70,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      {/* Lets the header and footer use the same wide frame as the content, like the catalogue pages. */}
+      <span data-wide hidden />
       <section className="ambient">
-        <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-14 md:pt-10 lg:grid-cols-12 lg:gap-10`}>
+        <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-14 md:pt-10 lg:grid-cols-12 lg:items-stretch lg:gap-10`}>
           <div className="lg:col-span-7">
             <h1 data-hero style={{ "--i": 0 } as React.CSSProperties} className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>
             <p data-hero style={{ "--i": 1 } as React.CSSProperties} className="mt-3 max-w-[36ch] text-lg leading-snug sm:mt-4 md:text-2xl">{d.home.heroSub}</p>
@@ -128,9 +130,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
           </div>
 
-          <Link href={p(productHref(hero))} data-hero style={{ "--i": 3 } as React.CSSProperties} className="group hidden lg:col-span-5 lg:block" aria-label={`${hero.code} ${tc(lang, hero.name)}`}>
-            <div data-tilt className="blueprint rounded-2xl bg-white shadow-card p-6 transition-colors group-hover:border-ink/30 md:p-8">
-              <SectionDrawing section={heroSection} finish="MM" dims={hero.dims} showDims className="mx-auto aspect-[4/3] w-full max-w-[400px] text-ink lg:max-h-[42vh]" title={tc(lang, hero.name)} />
+          <Link href={p(productHref(hero))} data-hero style={{ "--i": 3 } as React.CSSProperties} className="group hidden lg:col-span-5 lg:flex" aria-label={`${hero.code} ${tc(lang, hero.name)}`}>
+            <div data-tilt className="blueprint flex w-full flex-col justify-center rounded-2xl bg-white shadow-card p-6 transition-colors group-hover:border-ink/30 md:p-8">
+              <SectionDrawing section={heroSection} finish="MM" dims={hero.dims} showDims className="mx-auto aspect-[4/3] w-full max-w-[560px] text-ink lg:max-h-[52vh]" title={tc(lang, hero.name)} />
               <p className="mt-4 flex items-center justify-between text-sm">
                 <span>
                   <span className="font-mono text-muted" dir="ltr">{hero.code}</span>
@@ -152,7 +154,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <ArrowRight size={14} className="rtl:-scale-x-100" />
           </Link>
         </div>
-        <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-12 lg:grid-cols-3 xl:grid-cols-5">
           {GROUPS.map((ids, i) => {
             const ranges = ids.map((id) => RANGES.find((r) => r.id === id)).filter((r): r is (typeof RANGES)[number] => Boolean(r));
             const cover = ranges[0] ? rangeCover(ranges[0].id) : null;
@@ -205,8 +207,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               </Link>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-              {NEW_PRODUCTS.map((np) => (
-                <ProductCard key={np.id} product={np} lang={lang} />
+              {NEW_PRODUCTS.map((np, i) => (
+                // Phones show six, which is three full rows; larger screens show all eight.
+                <div key={np.id} className={i >= 6 ? "hidden sm:contents" : "contents"}>
+                  <ProductCard product={np} lang={lang} />
+                </div>
               ))}
             </div>
           </div>
