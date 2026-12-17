@@ -18,7 +18,7 @@ export function ProductRow({ product, lang }: { product: Product; lang: Locale }
       href={localePath(lang, productHref(product))}
       className="group grid grid-cols-[56px_1fr_auto] items-center gap-x-4 border-b border-line px-2 py-2 transition-colors hover:bg-surface xl:grid-cols-[64px_110px_minmax(0,1fr)_150px_110px_130px]"
     >
-      <div className={`aspect-[4/3] rounded-sm p-1 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
+      <div className={`aspect-[4/3] rounded-lg p-1 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
         <ProductVisual item={{ ...item, name: tc(lang, item.name) }} sizes="64px" alt="" />
       </div>
       <p className="hidden font-mono text-sm text-ink/75 xl:block" dir="ltr">
@@ -29,7 +29,7 @@ export function ProductRow({ product, lang }: { product: Product; lang: Locale }
         <p className="font-mono text-sm text-ink/75 xl:hidden" dir="ltr">{product.code}</p>
         <p className="truncate text-[15px] font-medium group-hover:text-accent">
           {tc(lang, product.name)}
-          {product.tag === "New" && <span className="ms-2 rounded-sm bg-accent px-1.5 py-0.5 align-middle text-xs font-medium text-accent-ink">{d.catalogue.new}</span>}
+          {product.tag === "New" && <span className="ms-2 rounded-full bg-accent px-2 py-0.5 align-middle text-xs font-medium text-accent-ink">{d.catalogue.new}</span>}
         </p>
         {size && <p className="truncate text-sm text-muted xl:hidden" dir="ltr">{size}</p>}
       </div>

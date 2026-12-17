@@ -219,7 +219,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
         <div className="lg:sticky lg:top-24">
-          <div className={`relative aspect-[4/3] overflow-hidden rounded-md border border-line transition-colors ${darkStage && mode === "3d" ? "bg-tile-dark" : "bg-tile"}`}>
+          <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-card transition-colors ${darkStage && mode === "3d" ? "bg-tile-dark" : "bg-tile"}`}>
             {mode === "3d" && !ready && (
               // eslint-disable-next-line @next/next/no-img-element -- local pre-rendered placeholder
               <img src={product.poster} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-6" />
@@ -233,7 +233,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
             <span className="absolute start-3 top-3 rounded-sm bg-surface px-2 py-0.5 font-mono text-xs" dir="ltr">
               {v.code}
             </span>
-            {s.tag && <span className="absolute end-3 top-3 rounded-sm bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">{s.tag}</span>}
+            {s.tag && <span className="absolute end-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-ink">{s.tag}</span>}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             {views.length > 1 ? (

@@ -155,7 +155,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             return (
               <div key={group.title} data-reveal className="flex gap-4 sm:block">
                 <Link href={p(rangeHref(ranges[0]))} className="group shrink-0 sm:block" tabIndex={-1} aria-hidden>
-                  <div className={`size-20 rounded-xl p-2 shadow-card sm:aspect-[4/3] sm:size-auto sm:rounded-2xl sm:p-3 ${cover && isLightRender(cover) ? "bg-tile-dark" : "bg-tile"}`}>
+                  <div className={`lift size-20 overflow-hidden rounded-xl p-2 shadow-card sm:aspect-[4/3] sm:size-auto sm:rounded-2xl sm:p-4 ${cover && isLightRender(cover) ? "bg-tile-dark" : "bg-tile"}`}>
                     {cover && <ProductVisual item={{ ...cover, name: group.title }} alt="" />}
                   </div>
                 </Link>
@@ -249,7 +249,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className="mt-8 grid grid-cols-5 gap-x-2 gap-y-4 sm:mt-12 sm:gap-x-3 sm:gap-y-6 lg:grid-cols-10">
             {COLOUR_CODES.map((code) => (
               <div key={code} data-reveal>
-                <div className="aspect-square rounded-md ring-1 ring-inset ring-black/10" style={{ background: swatchBackground(code) }} />
+                <div className="lift aspect-square rounded-xl shadow-card ring-1 ring-inset ring-black/10" style={{ background: swatchBackground(code) }} />
                 <p className="mt-1.5 text-xs leading-snug text-muted sm:mt-2 sm:text-xs">{finishName(lang, code)}</p>
               </div>
             ))}

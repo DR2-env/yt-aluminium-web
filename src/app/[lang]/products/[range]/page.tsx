@@ -61,7 +61,7 @@ export default async function RangePage({ params }: PageProps<"/[lang]/products/
         </section>
       ))}
 
-      <Link href={localePath(lang, rangeHref(next))} className="group mt-16 flex items-center justify-between rounded-md border border-line p-5 hover:border-line-strong">
+      <Link href={localePath(lang, rangeHref(next))} className="lift group mt-16 flex items-center justify-between rounded-2xl border border-line bg-surface p-6 shadow-card hover:border-line-strong">
         <span>
           <span className="block text-sm text-muted">{d.catalogue.nextRange}</span>
           <span className="mt-1 block text-lg font-medium group-hover:text-accent">{tc(lang, next.name)}</span>

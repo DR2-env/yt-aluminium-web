@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
         <span className="text-ink" dir="ltr">{p.code}</span>
       </nav>
 
-      <Suspense fallback={<div className="aspect-[4/3] rounded-md bg-surface-2 lg:w-7/12" />}>
+      <Suspense fallback={<div className="aspect-[4/3] rounded-2xl bg-surface-2 lg:w-7/12" />}>
         <ProductConfigurator
           product={toConfig(p, lang)}
           s={{
@@ -169,7 +169,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       </Suspense>
 
       {(p.note || suits) && (
-        <div className="mt-8 space-y-1 rounded-md border border-line bg-surface-2 p-4 text-sm leading-relaxed lg:ms-auto lg:w-5/12">
+        <div className="mt-8 space-y-1 rounded-2xl border border-line bg-surface-2 p-5 text-sm leading-relaxed lg:ms-auto lg:w-5/12">
           {p.note && <p>{tc(lang, p.note)}</p>}
           {suits && (() => {
             // Split the sentence around {item} so the link sits where each language needs it.

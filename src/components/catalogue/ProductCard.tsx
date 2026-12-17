@@ -16,13 +16,13 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
     <Link
       href={localePath(lang, productHref(product))}
       data-reveal
-      className="group flex flex-col overflow-hidden rounded-md border border-line bg-surface shadow-card transition-colors hover:border-line-strong"
+      className="lift group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card hover:border-line-strong"
     >
-      <div className={`relative aspect-[4/3] p-3 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
+      <div className={`relative aspect-[4/3] overflow-hidden p-4 ${isLightRender(product) ? "bg-tile-dark" : "bg-tile"}`}>
         <ProductVisual item={{ ...item, name: tc(lang, item.name) }} />
-        {tag && <span className="absolute start-2 top-2 rounded-sm bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">{tag}</span>}
+        {tag && <span className="absolute start-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-ink">{tag}</span>}
       </div>
-      <div className="flex flex-1 flex-col gap-2 border-t border-line p-3">
+      <div className="flex flex-1 flex-col gap-2 border-t border-line p-4">
         <div>
           <p className="font-mono text-sm text-ink/75 md:text-base" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
           <h3 className="mt-0.5 text-base font-medium leading-snug group-hover:text-accent md:text-xl">{tc(lang, product.name)}</h3>

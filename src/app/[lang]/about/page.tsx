@@ -47,13 +47,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
         <div className="grid grid-cols-2 gap-3 self-start lg:col-span-6">
           {SHOWCASE.map((id) => PRODUCTS[id]).filter(Boolean).map((p) => (
-            <div key={p.id} className="aspect-[4/3] rounded-md border border-line bg-tile p-3">
+            <div key={p.id} className="aspect-[4/3] rounded-2xl bg-tile p-4 shadow-card">
               <ProductVisual item={{ ...resolveItem(p), name: tc(lang, p.name) }} sizes="(min-width: 1024px) 24vw, 45vw" />
             </div>
           ))}
         </div>
       </div>
-      <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
+      <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-card md:grid-cols-4">
         {facts.map(([n, l]) => (
           <div key={l} className="bg-surface p-5">
             <p className="display text-4xl md:text-5xl">{n}</p>

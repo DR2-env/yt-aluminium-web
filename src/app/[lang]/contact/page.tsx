@@ -104,7 +104,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </section>
       </div>
 
-      <div className="mt-16 overflow-hidden rounded-lg border border-line">
+      <div className="mt-16 overflow-hidden rounded-2xl border border-line shadow-card">
         <MapEmbed src={SITE.mapsEmbed} title={fmt(c.map, { address: fullAddress })} address={fullAddress} loadLabel={c.mapLoad} note={c.mapNote} directionsHref={SITE.mapsUrl} />
       </div>
     </div>

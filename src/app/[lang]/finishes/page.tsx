@@ -34,7 +34,7 @@ export default async function FinishesPage({ params }: PageProps<"/[lang]/finish
           <h2 className="border-b border-line pb-2 text-lg font-medium">{g.title}</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {g.codes.map((code) => (
-              <Link key={code} href={`${localePath(lang, "/products")}?fin=${code}`} className="group overflow-hidden rounded-md border border-line bg-surface shadow-card hover:border-ink">
+              <Link key={code} href={`${localePath(lang, "/products")}?fin=${code}`} className="lift group overflow-hidden rounded-2xl border border-line bg-surface shadow-card hover:border-line-strong">
                 <div className="aspect-[4/3]" style={{ background: swatchBackground(code) }} />
                 <div className="border-t border-line p-3">
                   <p className="text-sm font-medium">{finishName(lang, code)}</p>

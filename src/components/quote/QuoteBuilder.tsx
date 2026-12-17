@@ -117,7 +117,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
 
   if (status === "sent") {
     return (
-      <div className="mx-auto max-w-xl rounded-lg border border-line bg-surface p-8 text-center md:p-12">
+      <div className="mx-auto max-w-xl rounded-2xl border border-line bg-surface shadow-card p-8 text-center md:p-12">
         <CheckCircle size={44} weight="light" className="mx-auto text-ink" />
         <h2 className="mt-4 text-2xl font-medium">{q.sentTitle}</h2>
         <p className="mt-2 text-muted">{fill(q.sentText, { name: sentName })}</p>
@@ -128,7 +128,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
     );
   }
 
-  const input = "h-12 w-full rounded-lg border border-line-strong bg-surface px-4 text-[15px] text-ink placeholder:text-muted focus:border-ink focus:outline-none aria-[invalid=true]:border-red-600";
+  const input = "h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-[15px] text-ink placeholder:text-muted focus:border-ink focus:outline-none aria-[invalid=true]:border-red-600";
   const label = "text-sm font-medium";
 
   return (
@@ -141,7 +141,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
           {lines.length > 0 && (
             <div className="mt-4">
               <p className="text-sm text-muted">{q.fromCatalogue}</p>
-              <ul className="mt-2 divide-y divide-line rounded-lg border border-line bg-surface">
+              <ul className="mt-2 divide-y divide-line rounded-xl border border-line bg-surface">
                 {lines.map((l) => (
                   <li key={`${l.code}|${l.finish}`} className="flex flex-wrap items-center gap-4 p-4">
                     <span className="size-8 shrink-0 rounded ring-1 ring-inset ring-black/10" style={{ background: swatchBackground(l.finish) }} aria-hidden />
@@ -193,13 +193,13 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
               value={list}
               onChange={(e) => setList(e.target.value)}
               placeholder={q.typePlaceholder}
-              className="w-full rounded-lg border border-line-strong bg-surface p-4 text-[15px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+              className="w-full rounded-xl border border-line-strong bg-surface p-4 text-[15px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
             />
           </div>
 
           <div className="mt-4">
             {photo ? (
-              <div className="flex items-center gap-4 rounded-lg border border-line bg-surface p-3">
+              <div className="flex items-center gap-4 rounded-xl border border-line bg-surface p-3">
                 {photo.type.startsWith("image/") ? (
                   // eslint-disable-next-line @next/next/no-img-element -- local preview of the chosen photo
                   <img src={photo.dataUrl} alt="" className="size-16 rounded object-cover" />
@@ -215,7 +215,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex w-full items-center gap-3 rounded-lg border border-dashed border-line-strong bg-surface px-4 py-4 text-start hover:border-ink"
+                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-line-strong bg-surface px-4 py-4 text-start hover:border-ink"
               >
                 <Camera size={22} className="shrink-0" />
                 <span>
@@ -239,7 +239,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
 
       {/* 2. Your details and Send */}
       <div className="lg:col-span-5">
-        <section className="rounded-lg border border-line bg-surface p-5 md:p-7 lg:sticky lg:top-24">
+        <section className="rounded-2xl border border-line bg-surface p-5 shadow-card md:p-7 lg:sticky lg:top-24">
           <h2 className="text-xl font-medium">{q.details}</h2>
           <div className="mt-5 grid gap-4">
             <div className="flex flex-col gap-1.5">
@@ -297,7 +297,7 @@ export function QuoteBuilder({ lang, q, units, finishNames, localNames, products
           </button>
 
           {(status === "failed" || status === "not_ready") && (
-            <div className="mt-4 rounded-lg bg-surface-2 p-4 text-sm" role="alert">
+            <div className="mt-4 rounded-xl bg-surface-2 p-4 text-sm" role="alert">
               <p>{status === "not_ready" ? q.notReady : q.sendFailed}</p>
               <a href={whatsappLink(fallbackText)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 font-medium underline underline-offset-4">
                 <WhatsappLogo size={16} />

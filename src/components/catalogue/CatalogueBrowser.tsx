@@ -323,7 +323,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
         </div>
 
         {visible.length === 0 ? (
-          <div className="mt-8 rounded-md border border-line bg-surface-2 p-10 text-center">
+          <div className="mt-8 rounded-2xl border border-line bg-surface-2 p-10 text-center">
             <p className="font-medium">{fill(s.noResults, { q })}</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">{s.noResultsText}</p>
             <Link href={s.contactHref} className="mt-4 inline-block text-sm font-medium text-accent hover:underline">
