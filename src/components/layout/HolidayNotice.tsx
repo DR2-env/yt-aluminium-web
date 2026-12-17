@@ -72,9 +72,10 @@ export function HolidayNotice({ h }: { h: HolidayStrings }) {
           type="button"
           onClick={() => ref.current?.showModal()}
           aria-haspopup="dialog"
-          className="inline-flex h-10 shrink-0 items-center rounded-full bg-ink px-4 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="group inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
         >
           {h.details}
+          <span aria-hidden className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
         </button>
       </div>
       </div>

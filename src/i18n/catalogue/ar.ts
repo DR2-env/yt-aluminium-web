@@ -24,9 +24,9 @@ const ar: Record<string, string> = {
     "نظام بتزجيج مركزي مقاس 101.6 × 45 مم لواجهات المحلات والمداخل ذات الزجاج المفرد. إطارات وعتبات ومحولات وكشوف وملحقات، أغلبها بطول 6.5 م.",
   "Stiles, rails, beads and thresholds for commercial hinged doors, plus the full awning window sash system with hinges, stops and corners.":
     "قوائم وعوارض وكشوف وعتبات للأبواب المفصلية التجارية، إضافة إلى نظام ضلف النوافذ العلوية الكامل مع المفصلات والمصدات والزوايا.",
-  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black Matt, white, Monument Matt or mill.":
+  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black Matte, white, Monument Matte or mill.":
     "قطاعات الأبواب القابلة للطي: قائم القفل، وعتبات مشقوقة وقابلة للقلب، وحلق، ومسار علوي 60 مم. أسود مطفي أو أبيض أو Monument مطفي أو خام.",
-  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black Matt, white, Monument Matt, clear anodised or mill.":
+  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black Matte, white, Monument Matte, clear anodised or mill.":
     "نظام زجاج مزدوج تجاري: إطار رئيسي وعتبة ومحول وكشف. أسود مطفي أو أبيض أو Monument مطفي أو أنودايز فضي أو خام.",
   "Frames, tracks, receivers, interlocks and beads for hinged and sliding security doors and windows. A wide choice of colours across the range, with Western Red Cedar on selected frames.":
     "إطارات ومسارات ومستقبلات وقطع تعشيق وكشوف للأبواب والنوافذ الأمنية المفصلية والمنزلقة. تشكيلة ألوان واسعة في المجموعة، مع نقشة Western Red Cedar لبعض الإطارات.",
@@ -36,7 +36,7 @@ const ar: Record<string, string> = {
     "إطارات ومسارات وزوايا ونوابض ومشابك للمناخل، مع حبال تثبيت مطاطية وإسفنجية على بكرات من 300 إلى 500 م.",
   "Flyscreen mesh in 50 m rolls from 610 to 1800 mm wide, and heavy duty pet mesh in 15 m rolls.":
     "شبك منخل بلفات 50 م بعرض من 610 إلى 1800 مم، وشبك متين للحيوانات الأليفة بلفات 15 م.",
-  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matt, white or clear anodised.":
+  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matte, white or clear anodised.":
     "نظام قواطع 45 × 25 مم للمكاتب وتجهيز المحلات: إطارات وكشوف زجاج وحلوق أبواب ووزرات وزوايا. أسود مطفي أو أبيض أو أنودايز فضي.",
   "Vertical blind track and tilt rod, roller blind tubes, bottom bar, clutches and end caps.":
     "مسار الستائر العمودية وقضيب الإمالة، وأنابيب الستائر الدوارة، والقضيب السفلي، والقوابض، والأغطية الطرفية.",
@@ -103,7 +103,7 @@ const ar: Record<string, string> = {
   "Door Cover": "غطاء الباب",
   "Colonial Bar 20 × 1.6": "قضيب زخرفي 20 × 1.6",
   Spigot: "مسمار توجيه",
-  "Spigot New": "مسمار توجيه (طراز جديد)",
+  "Spigot (Updated Model)": "مسمار توجيه (طراز جديد)",
   "Awning Sash": "ضلفة النافذة العلوية",
   "Awning Bead": "كشف النافذة العلوية",
   "Awning Stop": "مصد النافذة العلوية",
@@ -180,7 +180,6 @@ const ar: Record<string, string> = {
   "45 mm Tube": "أنبوب 45 مم",
   "Bottom Bar": "القضيب السفلي",
   "38 mm Roller Blind Clutch": "قابض ستارة دوارة 38 مم",
-  "38 mm Roller Blind Clutch New": "قابض ستارة دوارة 38 مم (طراز جديد)",
   "4.5 × 6 Connector": "وصلة 4.5 × 6",
   "Roller Oval End Cap": "غطاء طرفي بيضاوي للستارة الدوارة",
   "Curtain Rod": "قضيب الستارة",
@@ -296,11 +295,11 @@ const ar: Record<string, string> = {
   "Apo Grey": "رمادي فاتح",
   "Ultra Silver": "فضي لامع",
   "Woodland Grey": "رمادي مخضر",
-  "Monument Matt": "رمادي فحمي مطفي",
+  "Monument Matte": "رمادي فحمي مطفي",
   Brown: "بني",
   "Bronze Anodised": "أنودايز برونزي",
   Charcoal: "فحمي",
-  "Black Matt": "أسود مطفي",
+  "Black Matte": "أسود مطفي",
   "Dune Matte": "رملي مطفي",
   "Notre Dame": "رمادي متوسط",
   "Western Red Cedar": "نقشة خشب الأرز الأحمر",
@@ -310,7 +309,7 @@ const ar: Record<string, string> = {
   Anodised: "أنودايز",
   "Powder coat": "دهان بودرة",
   "Pearl powder coat": "دهان بودرة لؤلؤي",
-  "Matt powder coat": "دهان بودرة مطفي",
+  "Matte powder coat": "دهان بودرة مطفي",
   "Timber finish": "نقشة خشب",
   Rubber: "مطاط",
   "Standard finish": "تشطيب قياسي",

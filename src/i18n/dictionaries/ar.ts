@@ -61,7 +61,7 @@ const ar: Dictionary = {
   },
   home: {
     askLabel: "ماذا تحتاج؟",
-    askPlaceholder: "مثال: AU014 الإطار الرئيسي، Monument Matt، 10 قطع",
+    askPlaceholder: "مثال: AU014 الإطار الرئيسي، Monument Matte، 10 قطع",
     askButton: "اطلب تسعيرة",
     askPhoto: "أو أضف صورة قائمتك",
     askPhotoHint: "صورة أو PDF",
@@ -118,7 +118,7 @@ const ar: Dictionary = {
       { title: "توصيل في اليوم نفسه", text: "داخل سيدني." },
       { title: "الأسعار في اليوم نفسه", text: "أرسل قائمتك أو صورة عنها. نرد عادةً في اليوم نفسه." },
     ],
-    trust: ["أكثر من 20 عامًا في الألمنيوم", "نحو 200 عميل دائم", "محل في ميلبيرا"],
+    stats: [["+20 عامًا", "في الألمنيوم"], ["نحو 200", "عميل دائم"]] as [string, string][],
   },
   catalogue: {
     intro: "{products} منتجًا ({codes} كودًا حسب المقاسات) من لائحة الأسعار. أضف المنتجات إلى التسعيرة لتصلك الأسعار.",
@@ -222,7 +222,7 @@ const ar: Dictionary = {
     fromCatalogue: "من الكتالوج",
     typeLabel: "اكتب قائمتك",
     typeHelp: "الأكواد والأسماء والمقاسات والألوان والكميات. اكتبها كما تشاء.",
-    typePlaceholder: "مثال: AU014 الإطار الرئيسي، Monument Matt، 10 قطع",
+    typePlaceholder: "مثال: AU014 الإطار الرئيسي، Monument Matte، 10 قطع",
     photoAdd: "أضف صورة قائمتك",
     photoHint: "صورة أو PDF، حتى 10 ميغابايت",
     photoRemove: "احذف الصورة",

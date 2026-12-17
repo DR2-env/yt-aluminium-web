@@ -24,9 +24,9 @@ const zh: Record<string, string> = {
     "101.6 × 45 毫米中置玻璃系统，适用于单层玻璃商铺门面及入口。框材、下框、转接件、压条及配件，大部分长度 6.5 米。",
   "Stiles, rails, beads and thresholds for commercial hinged doors, plus the full awning window sash system with hinges, stops and corners.":
     "商用平开门的竖梃、横档、压条及门槛，以及包含铰链、止口和角码的完整上悬窗扇系统。",
-  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black Matt, white, Monument Matt or mill.":
+  "Bifold door section: lock stile, slotted and reversible sills, jamb and a 60 mm head track. Black Matte, white, Monument Matte or mill.":
     "折叠门型材：锁侧竖梃、开槽及可翻转下槛、边框及 60 毫米顶轨。颜色有哑光黑、白色、Monument 哑光深灰或原色。",
-  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black Matt, white, Monument Matt, clear anodised or mill.":
+  "Double glazed commercial suite: main frame, sill, adaptor and bead. Black Matte, white, Monument Matte, clear anodised or mill.":
     "商用双层玻璃系统：主框、下框、转接件及压条。颜色有哑光黑、白色、Monument 哑光深灰、银色阳极氧化或原色。",
   "Frames, tracks, receivers, interlocks and beads for hinged and sliding security doors and windows. A wide choice of colours across the range, with Western Red Cedar on selected frames.":
     "平开及推拉防盗门窗的框材、轨道、接收件、扣合件及压条。整个系列颜色选择丰富，部分框材提供 Western Red Cedar 木纹。",
@@ -36,7 +36,7 @@ const zh: Record<string, string> = {
     "纱窗框、轨道、角码、弹簧及卡子，以及 300 至 500 米轴装橡胶及泡棉压条。",
   "Flyscreen mesh in 50 m rolls from 610 to 1800 mm wide, and heavy duty pet mesh in 15 m rolls.":
     "50 米卷装纱网，宽度 610 至 1800 毫米；以及 15 米卷装加厚防宠物网。",
-  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matt, white or clear anodised.":
+  "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matte, white or clear anodised.":
     "45 × 25 毫米办公及店铺装修隔断系统：框材、玻璃压条、门边框、踢脚线及角码。颜色有哑光黑、白色或银色阳极氧化。",
   "Vertical blind track and tilt rod, roller blind tubes, bottom bar, clutches and end caps.":
     "垂直百叶帘轨道及调光杆、卷帘管、底杆、离合器及端盖。",
@@ -103,7 +103,7 @@ const zh: Record<string, string> = {
   "Door Cover": "门盖板",
   "Colonial Bar 20 × 1.6": "装饰格条 20 × 1.6",
   Spigot: "定位销",
-  "Spigot New": "定位销（新款）",
+  "Spigot (Updated Model)": "定位销（新款）",
   "Awning Sash": "上悬窗扇",
   "Awning Bead": "上悬窗压条",
   "Awning Stop": "上悬窗止口",
@@ -180,7 +180,6 @@ const zh: Record<string, string> = {
   "45 mm Tube": "45 毫米卷管",
   "Bottom Bar": "底杆",
   "38 mm Roller Blind Clutch": "38 毫米卷帘离合器",
-  "38 mm Roller Blind Clutch New": "38 毫米卷帘离合器（新款）",
   "4.5 × 6 Connector": "4.5 × 6 连接件",
   "Roller Oval End Cap": "卷帘椭圆端盖",
   "Curtain Rod": "窗帘杆",
@@ -296,11 +295,11 @@ const zh: Record<string, string> = {
   "Apo Grey": "浅灰",
   "Ultra Silver": "超亮银",
   "Woodland Grey": "灰绿色",
-  "Monument Matt": "哑光深炭灰",
+  "Monument Matte": "哑光深炭灰",
   Brown: "棕色",
   "Bronze Anodised": "古铜色阳极氧化",
   Charcoal: "炭灰",
-  "Black Matt": "哑光黑",
+  "Black Matte": "哑光黑",
   "Dune Matte": "哑光沙色",
   "Notre Dame": "中灰色",
   "Western Red Cedar": "红雪松木纹",
@@ -310,7 +309,7 @@ const zh: Record<string, string> = {
   Anodised: "阳极氧化",
   "Powder coat": "粉末喷涂",
   "Pearl powder coat": "珠光粉末喷涂",
-  "Matt powder coat": "哑光粉末喷涂",
+  "Matte powder coat": "哑光粉末喷涂",
   "Timber finish": "木纹",
   Rubber: "橡胶",
   "Standard finish": "标准色",

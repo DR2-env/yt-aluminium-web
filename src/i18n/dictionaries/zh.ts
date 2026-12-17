@@ -116,7 +116,7 @@ const zh: Dictionary = {
       { title: "悉尼当天送货", text: "悉尼各区都送。" },
       { title: "当天报价", text: "把清单或清单照片发给我们，一般当天回复。" },
     ],
-    trust: ["20 多年铝材经验", "约 200 位老客户", "Milperra 门店"],
+    stats: [["20+", "年铝材经验"], ["约 200", "位老客户"]] as [string, string][],
   },
   catalogue: {
     intro: "共 {products} 款产品（按尺寸计 {codes} 个编号）。加到询价单里，我们给您报价。",

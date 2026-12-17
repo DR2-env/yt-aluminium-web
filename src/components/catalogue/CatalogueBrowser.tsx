@@ -178,7 +178,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
   const panel = (
     <div className="space-y-8">
       <div>
-        <h2 className="mb-2 px-3 text-lg font-semibold">{s.category}</h2>
+        <h2 className="mb-2 px-3 text-lg font-medium">{s.category}</h2>
         <ul className="space-y-0.5">
           <li>
             <button type="button" className={treeButton(!catFilter)} aria-pressed={!catFilter} onClick={() => setParams({ cat: "", range: "" })}>
@@ -235,7 +235,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
       </div>
 
       <div>
-        <h2 className="mb-2 px-3 text-lg font-semibold">{s.finish}</h2>
+        <h2 className="mb-2 px-3 text-lg font-medium">{s.finish}</h2>
         <ul className="grid grid-cols-3 gap-1">
           {finishes.map((f) => {
             const n = finishCounts[f.code] ?? 0;
@@ -334,7 +334,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
           visible.map((c) => (
             <section key={c.id} id={c.id} aria-labelledby={`cat-${c.id}`} className="mt-12 scroll-mt-40 first-of-type:mt-4">
               <div className="border-b border-ink pb-3">
-                <h2 id={`cat-${c.id}`} className="text-2xl font-semibold md:text-3xl">
+                <h2 id={`cat-${c.id}`} className="text-2xl font-medium tracking-tight md:text-3xl">
                   {c.name} <span className="text-lg font-normal text-muted">({countIds(c.ranges.flatMap(itemsOf))})</span>
                 </h2>
                 <p className="mt-1 max-w-[70ch] text-base text-muted md:text-lg">{c.text}</p>
@@ -348,7 +348,7 @@ export function CatalogueBrowser({ categories, entries, cards, rows, finishes, s
                 return (
                   <div key={r.id} className="mt-8">
                     <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="text-xl font-semibold md:text-2xl">{r.name}</h3>
+                      <h3 className="text-xl font-medium md:text-2xl">{r.name}</h3>
                       <Link href={r.href} className="shrink-0 text-base text-muted hover:text-ink">
                         {s.rangePage}
                       </Link>

@@ -25,7 +25,7 @@ export function ProductCard({ product, lang }: { product: Product; lang: Locale 
       <div className="flex flex-1 flex-col gap-2 border-t border-line p-3">
         <div>
           <p className="font-mono text-sm text-ink/75 md:text-base" dir="ltr">{sizes ? fmt(d.catalogue.sizes, { n: sizes }) : product.code}</p>
-          <h3 className="mt-0.5 text-base font-semibold leading-snug group-hover:text-accent md:text-xl">{tc(lang, product.name)}</h3>
+          <h3 className="mt-0.5 text-base font-medium leading-snug group-hover:text-accent md:text-xl">{tc(lang, product.name)}</h3>
           {size && (
             <p className="mt-0.5 text-sm text-muted md:text-base" dir="ltr">
               {size}

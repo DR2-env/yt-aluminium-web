@@ -80,6 +80,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* No single word stranded on the last line of a heading or paragraph. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);
@@ -171,8 +181,8 @@ body {
 
 /* Large headings: regular weight, slightly tight. Clean without being faint. */
 @utility display {
-  font-weight: 550;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.035em;
   line-height: 1.04;
 }
 

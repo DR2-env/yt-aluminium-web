@@ -59,7 +59,7 @@ const ko: Dictionary = {
   },
   home: {
     askLabel: "무엇이 필요하세요?",
-    askPlaceholder: "예: AU014 메인 프레임, Monument Matt, 10본",
+    askPlaceholder: "예: AU014 메인 프레임, Monument Matte, 10본",
     askButton: "견적 받기",
     askPhoto: "또는 목록 사진 올리기",
     askPhotoHint: "사진 또는 PDF",
@@ -116,7 +116,7 @@ const ko: Dictionary = {
       { title: "시드니 당일 배송", text: "시드니 전 지역으로 배송해요." },
       { title: "당일 견적", text: "목록이나 목록 사진을 보내 주세요. 보통 당일에 답변드려요." },
     ],
-    trust: ["알루미늄 20년 이상", "약 200곳의 단골 고객", "Milperra 매장"],
+    stats: [["20년+", "알루미늄 경력"], ["약 200", "곳의 단골 고객"]] as [string, string][],
   },
   catalogue: {
     intro: "현재 가격표 기준 제품 {products}종(치수별 코드 {codes}개). 견적 목록에 담아 보내 주시면 가격을 알려 드려요.",
@@ -220,7 +220,7 @@ const ko: Dictionary = {
     fromCatalogue: "카탈로그에서 추가",
     typeLabel: "목록 직접 쓰기",
     typeHelp: "코드, 이름, 규격, 색상, 수량. 편하게 써 주세요.",
-    typePlaceholder: "예: AU014 메인 프레임, Monument Matt, 10본",
+    typePlaceholder: "예: AU014 메인 프레임, Monument Matte, 10본",
     photoAdd: "목록 사진 올리기",
     photoHint: "사진 또는 PDF, 최대 10MB",
     photoRemove: "사진 삭제",

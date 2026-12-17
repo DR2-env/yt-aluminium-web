@@ -32,7 +32,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <div className="mx-auto max-w-[1280px] px-4 pb-20 pt-10 md:px-8 md:pt-12">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h1 className="text-3xl font-semibold md:text-4xl">{d.aboutPage.title}</h1>
+          <h1 className="display text-4xl md:text-6xl">{d.aboutPage.title}</h1>
           <div className="mt-6 max-w-[62ch] space-y-4 leading-relaxed text-muted">
             {d.aboutPage.paragraphs.map((para) => (
               <p key={para}>{para}</p>
@@ -56,7 +56,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
         {facts.map(([n, l]) => (
           <div key={l} className="bg-surface p-5">
-            <p className="text-3xl font-semibold">{n}</p>
+            <p className="display text-4xl md:text-5xl">{n}</p>
             <p className="mt-1 text-sm text-muted">{l}</p>
           </div>
         ))}

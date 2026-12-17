@@ -46,12 +46,12 @@ export default async function RangePage({ params }: PageProps<"/[lang]/products/
         <CaretRight size={12} className="rtl:-scale-x-100" />
         <span className="text-ink">{tc(lang, r.name)}</span>
       </nav>
-      <h1 className="mt-5 text-3xl font-semibold md:text-5xl">{tc(lang, r.name)}</h1>
+      <h1 className="mt-5 display text-4xl md:text-6xl">{tc(lang, r.name)}</h1>
       <p className="mt-3 max-w-[70ch] text-lg leading-relaxed text-muted md:text-xl">{tc(lang, r.blurb)}</p>
 
       {groups.map((g) => (
         <section key={g.name || "all"} className="mt-10">
-          {g.name && groups.length > 1 && <h2 className="mb-4 border-b border-line pb-2 text-lg font-semibold">{tc(lang, g.name)}</h2>}
+          {g.name && groups.length > 1 && <h2 className="mb-4 border-b border-line pb-2 text-lg font-medium">{tc(lang, g.name)}</h2>}
           {/* 5 or 9 cards in four columns would leave one on its own, so those use three. */}
           <div className={`grid grid-cols-2 gap-3 md:grid-cols-3 ${g.items.length % 4 === 1 ? "" : "xl:grid-cols-4"} ${g.items.length % 6 === 1 ? "" : "min-[1800px]:grid-cols-6"}`}>
             {g.items.map((p) => (
@@ -64,7 +64,7 @@ export default async function RangePage({ params }: PageProps<"/[lang]/products/
       <Link href={localePath(lang, rangeHref(next))} className="group mt-16 flex items-center justify-between rounded-md border border-line p-5 hover:border-line-strong">
         <span>
           <span className="block text-sm text-muted">{d.catalogue.nextRange}</span>
-          <span className="mt-1 block text-lg font-semibold group-hover:text-accent">{tc(lang, next.name)}</span>
+          <span className="mt-1 block text-lg font-medium group-hover:text-accent">{tc(lang, next.name)}</span>
         </span>
         <CaretRight size={18} className="text-muted rtl:-scale-x-100" />
       </Link>

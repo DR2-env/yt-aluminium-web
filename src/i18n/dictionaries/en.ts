@@ -57,7 +57,7 @@ const en = {
   },
   home: {
     askLabel: "What do you need?",
-    askPlaceholder: "e.g. AU014 Main Frame, Monument Matt, 10 lengths",
+    askPlaceholder: "e.g. AU014 Main Frame, Monument Matte, 10 lengths",
     askButton: "Get a quote",
     askPhoto: "or add a photo of your list",
     askPhotoHint: "Photo or PDF",
@@ -114,7 +114,7 @@ const en = {
       { title: "Same-day delivery", text: "Across Sydney." },
       { title: "Prices the same day", text: "Send your list or a photo of it. We usually reply the same day." },
     ],
-    trust: ["20+ years in aluminium", "Around 200 regular customers", "Trade counter in Milperra"],
+    stats: [["20+", "Years in aluminium"], ["~200", "Regular customers"]] as [string, string][],
   },
   catalogue: {
     intro: "{products} products ({codes} codes counting each size) from our current price list. Add items to a quote request to get pricing.",
@@ -218,7 +218,7 @@ const en = {
     fromCatalogue: "From the catalogue",
     typeLabel: "Type your list",
     typeHelp: "Codes, names, sizes, colours and quantities. Anything is fine.",
-    typePlaceholder: "e.g. AU014 Main Frame, Monument Matt, 10 lengths",
+    typePlaceholder: "e.g. AU014 Main Frame, Monument Matte, 10 lengths",
     photoAdd: "Add a photo of your list",
     photoHint: "Photo or PDF, up to 10 MB",
     photoRemove: "Remove photo",

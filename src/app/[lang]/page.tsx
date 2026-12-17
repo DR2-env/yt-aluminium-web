@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, MagnifyingGlass, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
+import { ArrowRight, EnvelopeSimple, MagnifyingGlass, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
 import { ProductVisual } from "@/components/catalogue/ProductVisual";
 import { SectionDrawing } from "@/components/catalogue/SectionDrawing";
 import { HeroRequest } from "@/components/quote/HeroRequest";
@@ -139,9 +139,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Five plain categories; each lists its ranges. */}
-      <section className={`${wrap} pb-10 pt-4 sm:py-14 md:py-16`}>
+      <section className={`${wrap} pb-14 pt-4 sm:py-20 md:py-24`}>
         <div className="flex items-end justify-between gap-6">
-          <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.groupsTitle}</h2>
+          <h2 data-reveal className="display text-3xl md:text-6xl">{d.home.groupsTitle}</h2>
           <Link href={p("/products")} className="mb-1 hidden shrink-0 sm:inline-flex items-center gap-1.5 text-[15px] text-muted hover:text-ink">
             {d.home.viewProducts}
             <ArrowRight size={14} className="rtl:-scale-x-100" />
@@ -177,17 +177,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               </div>
             );
           })}
-          <Link href={p("/products")} className="group hidden lg:block">
-            <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-ink text-lg text-white transition-opacity group-hover:opacity-90">
-              <span className="inline-flex items-center gap-2 text-[15px]">
-                {d.home.viewProducts}
-                <ArrowRight size={16} className="rtl:-scale-x-100" />
-              </span>
-            </div>
-          </Link>
         </div>
-        {/* Phones and tablets: a normal button instead of the big empty tile, then search. */}
-        <Link href={p("/products")} className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white sm:w-auto sm:px-6 lg:hidden">
+        {/* A real button under the categories on every screen size. */}
+        <Link href={p("/products")} className="mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white transition-opacity hover:opacity-90 sm:mt-14 sm:w-auto sm:px-7">
           {d.home.viewProducts}
           <ArrowRight size={16} className="rtl:-scale-x-100" />
         </Link>
@@ -196,10 +188,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Our latest catalogue: products marked NEW in the current price list. */}
       {NEW_PRODUCTS.length > 0 && (
         <section className="border-line sm:border-t">
-          <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
+          <div className={`${wrap} py-14 sm:py-20 md:py-24`}>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.latestTitle}</h2>
+                <h2 data-reveal className="display text-3xl md:text-6xl">{d.home.latestTitle}</h2>
                 <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{d.home.latestText}</p>
               </div>
               <Link href={`${p("/products")}?tag=new`} className="mb-1 inline-flex shrink-0 items-center gap-1.5 text-[15px] text-muted hover:text-ink">
@@ -218,8 +210,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* Why customers choose YT: four plain promises and a short line of facts. */}
       <section className="border-line sm:border-t">
-        <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
-          <h2 data-reveal className="display text-3xl md:text-5xl">{d.edge.title}</h2>
+        <div className={`${wrap} py-14 sm:py-20 md:py-24`}>
+          <h2 data-reveal className="display text-3xl md:text-6xl">{d.edge.title}</h2>
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:mt-14 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
             {d.edge.items.map((item) => (
               <div key={item.title} data-reveal className="sm:border-t sm:border-ink sm:pt-6">
@@ -228,22 +220,25 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               </div>
             ))}
           </div>
-          <ul className="mt-8 flex flex-col gap-1 text-[15px] text-muted sm:mt-16 sm:flex-row sm:flex-wrap sm:gap-y-2">
-            {d.edge.trust.map((fact, i) => (
-              <li key={fact} className={i > 0 ? "sm:ms-5 sm:border-s sm:border-line-strong sm:ps-5" : ""}>
-                {fact}
-              </li>
+          {/* Short facts as large numbers, the same way the About page shows them. */}
+          <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-line-strong pt-10 sm:mt-16 sm:gap-x-8 lg:grid-cols-4">
+            {[...d.edge.stats, [String(RANGES.length), d.aboutPage.facts.ranges], [String(COLOUR_CODES.length), d.aboutPage.facts.finishes]].map(([n, label]) => (
+              <div key={label} data-reveal>
+                <dt className="sr-only">{label}</dt>
+                <dd className="display whitespace-nowrap text-5xl md:text-6xl" dir="auto">{n}</dd>
+                <dd className="mt-2 text-[15px] text-muted md:text-base">{label}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
       {/* Colours. */}
       <section className="border-line sm:border-t">
-        <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
+        <div className={`${wrap} py-14 sm:py-20 md:py-24`}>
           <div className="flex items-end justify-between gap-6">
             <div>
-              <h2 data-reveal className="display text-3xl md:text-5xl">{d.home.finishesTitle}</h2>
+              <h2 data-reveal className="display text-3xl md:text-6xl">{d.home.finishesTitle}</h2>
               <p className="mt-3 max-w-[52ch] leading-relaxed text-muted sm:mt-5 sm:text-lg">{fmt(d.home.finishesText, { n: COLOUR_CODES.length })}</p>
             </div>
             <Link href={p("/finishes")} className="mb-1 hidden shrink-0 items-center gap-1.5 text-[15px] text-muted hover:text-ink sm:inline-flex">
@@ -267,23 +262,45 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="ambient-end">
-        <div className={`${wrap} py-10 sm:py-14 md:py-16`}>
-          <h2 data-reveal className="display max-w-[16ch] text-balance text-3xl md:text-5xl">{QUOTE_ENABLED ? d.home.requestQuote : d.contactPage.priceTitle}</h2>
-          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted">{QUOTE_ENABLED ? d.home.orderSteps[1].text : d.contactPage.priceText}</p>
-          {QUOTE_ENABLED && (
-          <div className="mt-10 max-w-[560px]">
-            <HeroRequest
-              quoteHref={p("/quote")}
-              label={d.home.askLabel}
-              placeholder={d.home.askPlaceholder}
-              button={d.home.askButton}
-              photo={d.home.askPhoto}
-              photoHint={d.home.askPhotoHint}
-              photoTooBig={d.quote.photoTooBig}
-            />
+        <div className={`${wrap} grid grid-cols-1 items-center gap-10 py-16 sm:py-24 md:py-28 lg:grid-cols-12 lg:gap-12`}>
+          <div className="lg:col-span-7">
+            <h2 data-reveal className="display max-w-[16ch] text-3xl md:text-6xl">{QUOTE_ENABLED ? d.home.requestQuote : d.contactPage.priceTitle}</h2>
+            <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted">{QUOTE_ENABLED ? d.home.orderSteps[1].text : d.contactPage.priceText}</p>
+            {QUOTE_ENABLED && (
+            <div className="mt-10 max-w-[560px]">
+              <HeroRequest
+                quoteHref={p("/quote")}
+                label={d.home.askLabel}
+                placeholder={d.home.askPlaceholder}
+                button={d.home.askButton}
+                photo={d.home.askPhoto}
+                photoHint={d.home.askPhotoHint}
+                photoTooBig={d.quote.photoTooBig}
+              />
+            </div>
+            )}
+            <div className="mt-8">{actions}</div>
           </div>
-          )}
-          <div className="mt-6">{actions}</div>
+
+          {/* Visit details beside the call to action, so the section is not one lone button. */}
+          <div data-reveal className="rounded-2xl bg-white p-6 shadow-card sm:p-8 lg:col-span-5">
+            <p className="eyebrow text-muted">{d.home.visitTitle}</p>
+            <p className="mt-3 text-lg">{fullAddress}</p>
+            <p className="mt-1 text-[15px] text-muted">{d.site.hours}</p>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium hover:text-accent">
+              <MapPin size={16} />
+              {d.home.directions}
+            </a>
+            <div className="mt-5 border-t border-ink/10 pt-6">
+              <p className="eyebrow text-muted">{d.nav.call}</p>
+              <a href={SITE.mobileHref} className="mt-3 block text-2xl font-medium hover:text-accent" dir="ltr">{SITE.mobile}</a>
+              <a href={SITE.phoneHref} className="mt-1 block text-[15px] text-muted hover:text-ink" dir="ltr">{SITE.phone}</a>
+              <a href={`mailto:${SITE.email}`} className="mt-2 inline-flex min-h-11 items-center gap-1.5 break-all text-[15px] font-medium hover:text-accent" dir="ltr">
+                <EnvelopeSimple size={16} />
+                {SITE.email}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </>

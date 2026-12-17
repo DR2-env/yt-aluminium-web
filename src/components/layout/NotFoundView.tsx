@@ -19,7 +19,7 @@ export function NotFoundView({ strings }: { strings: Record<Locale, NotFoundStri
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-24 md:px-8">
       <p className="font-mono text-sm text-muted">404</p>
-      <h1 className="mt-2 text-3xl font-semibold md:text-4xl">{s.title}</h1>
+      <h1 className="mt-2 display text-4xl md:text-6xl">{s.title}</h1>
       <p className="mt-3 max-w-[50ch] text-muted">{s.text}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <LinkButton href={localePath(lang, "/products")}>{s.search}</LinkButton>
