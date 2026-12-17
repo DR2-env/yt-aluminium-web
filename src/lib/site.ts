@@ -11,8 +11,8 @@ export const SITE = {
   // WhatsApp uses the business mobile (international format, digits only). Both can be
   // overridden with NEXT_PUBLIC_WHATSAPP_NUMBER and NEXT_PUBLIC_WECHAT_ID in Vercel.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "61451569228",
-  // WeChat ID confirmed by the owner on 16 December 2026.
-  wechatId: process.env.NEXT_PUBLIC_WECHAT_ID || "@DiegoReineck",
+  // WeChat ID given by Diego on 17 December 2026.
+  wechatId: process.env.NEXT_PUBLIC_WECHAT_ID || "YT Aluminium",
   email: "ytaluminium@gmail.com",
   address: {
     street: "3 Marigold Place",
