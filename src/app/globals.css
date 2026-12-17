@@ -26,15 +26,11 @@
   --brand-bg: #0b0d1a;
   --brand-bg-hover: #23263a;
   --band-ink: #2f3aa8;
-  /* Hero glows: deeper indigo, blue, violet and cyan. */
-  --glow-periwinkle: rgb(99 102 241 / 0.62);
-  --glow-baby: rgb(59 130 246 / 0.5);
-  --glow-lilac: rgb(139 92 246 / 0.48);
-  --glow-aqua: rgb(34 211 238 / 0.45);
-  /* The same colours, faint, washed over the whole page so sections blend into the hero. */
-  --wash-1: rgb(99 102 241 / 0.13);
-  --wash-2: rgb(59 130 246 / 0.1);
-  --wash-3: rgb(139 92 246 / 0.1);
+  /* Hero glows: purples only (no blue or aqua): violet, lavender, purple and a soft orchid. */
+  --glow-violet: rgb(139 92 246 / 0.6);
+  --glow-lavender: rgb(167 139 250 / 0.55);
+  --glow-purple: rgb(168 85 247 / 0.42);
+  --glow-orchid: rgb(232 121 249 / 0.3);
   --shadow: 0 1px 2px rgb(11 13 26 / 0.06);
   color-scheme: light;
 }
@@ -71,9 +67,9 @@ body {
   background-color: var(--bg);
   /* Colour glow at the top of every page, fading into white. */
   background-image:
-    radial-gradient(55% 520px at 8% 0, rgb(99 102 241 / 0.34), transparent 70%),
-    radial-gradient(50% 480px at 55% 0, rgb(59 130 246 / 0.24), transparent 70%),
-    radial-gradient(50% 520px at 95% 40px, rgb(139 92 246 / 0.28), transparent 70%);
+    radial-gradient(55% 520px at 8% 0, rgb(139 92 246 / 0.3), transparent 70%),
+    radial-gradient(50% 480px at 55% 0, rgb(167 139 250 / 0.26), transparent 70%),
+    radial-gradient(50% 520px at 95% 40px, rgb(168 85 247 / 0.24), transparent 70%);
   background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-sans);
@@ -109,9 +105,11 @@ button.rounded-full {
   transition-property: opacity, background-color, border-color, color, transform;
   transition-duration: 0.15s;
 }
-a.rounded-full:active,
-button.rounded-full:active {
-  transform: scale(0.97);
+@media (hover: hover) {
+  a.rounded-full:active,
+  button.rounded-full:active {
+    transform: scale(0.97);
+  }
 }
 
 /* No single word stranded on the last line of a heading or paragraph. */
@@ -168,6 +166,8 @@ p {
 @utility ambient {
   position: relative;
   isolation: isolate;
+  /* The drifting glow must never make the page scroll sideways. */
+  overflow-x: clip;
   &::before {
     content: "";
     position: absolute;
@@ -177,11 +177,11 @@ p {
     pointer-events: none;
     opacity: 0.6;
     background-image:
-      radial-gradient(60% 70% at 12% 18%, var(--glow-periwinkle) 0%, transparent 70%),
-      radial-gradient(50% 60% at 45% 0%, var(--glow-baby) 0%, transparent 70%),
-      radial-gradient(55% 65% at 92% 28%, var(--glow-lilac) 0%, transparent 70%),
-      radial-gradient(50% 55% at 75% 85%, var(--glow-aqua) 0%, transparent 70%),
-      radial-gradient(45% 50% at 22% 90%, var(--glow-baby) 0%, transparent 70%);
+      radial-gradient(60% 70% at 12% 18%, var(--glow-violet) 0%, transparent 70%),
+      radial-gradient(50% 60% at 45% 0%, var(--glow-lavender) 0%, transparent 70%),
+      radial-gradient(55% 65% at 92% 28%, var(--glow-purple) 0%, transparent 70%),
+      radial-gradient(50% 55% at 75% 85%, var(--glow-orchid) 0%, transparent 70%),
+      radial-gradient(45% 50% at 22% 90%, var(--glow-lavender) 0%, transparent 70%);
     /* Fade out at the bottom so the hero melts into the page instead of ending on a hard edge. */
     -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
@@ -200,17 +200,17 @@ p {
 
 /* Soft gradient panel (facts band). */
 @utility band {
-  background-image: linear-gradient(120deg, #e3e7ff 0%, #e6f0ff 50%, #efe9ff 100%);
+  background-image: linear-gradient(120deg, #ede9fe 0%, #f3e8ff 50%, #f5ecff 100%);
   color: var(--band-ink);
 }
 
 /* Closing section: the hero glows mirrored, so the page ends as it starts. */
 @utility ambient-end {
   background-image:
-    radial-gradient(55% 70% at 85% 10%, var(--glow-periwinkle) 0%, transparent 70%),
-    radial-gradient(50% 60% at 15% 30%, var(--glow-baby) 0%, transparent 70%),
-    radial-gradient(50% 60% at 30% 100%, var(--glow-lilac) 0%, transparent 70%),
-    radial-gradient(45% 55% at 95% 90%, var(--glow-aqua) 0%, transparent 70%);
+    radial-gradient(55% 70% at 85% 10%, var(--glow-violet) 0%, transparent 70%),
+    radial-gradient(50% 60% at 15% 30%, var(--glow-lavender) 0%, transparent 70%),
+    radial-gradient(50% 60% at 30% 100%, var(--glow-purple) 0%, transparent 70%),
+    radial-gradient(45% 55% at 95% 90%, var(--glow-orchid) 0%, transparent 70%);
 }
 
 /* Large headings: regular weight, slightly tight. Clean without being faint. */
@@ -261,17 +261,80 @@ body:has([data-wide]) footer > div > div {
   already on screen, so nothing above the fold ever hides. No JavaScript or reduced motion:
   everything stays visible.
 */
-@media (prefers-reduced-motion: no-preference) {
+/*
+  Motion is for laptops and desktops only (wide screen with a mouse). Phones, tablets and anyone
+  who asks for reduced motion get a still page.
+*/
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (hover: hover) {
+  /* Scroll reveal: blocks rise, sharpen and fade in as they come into view. */
   html.reveal-on [data-reveal]:not(.is-in) {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(40px) scale(0.985);
+    filter: blur(6px);
   }
   html.reveal-on [data-reveal] {
     transition:
-      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
       box-shadow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
       border-color 0.2s ease;
+  }
+
+  /* Hero: heading, text, search and drawing arrive one after another on load. */
+  [data-hero] {
+    animation: hero-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+
+  /* The hero glow drifts slowly, so the page feels alive without distracting. */
+  .ambient::before {
+    animation: glow-drift 18s ease-in-out infinite alternate;
+  }
+
+  /* Tilt cards (hero drawing, category pictures): follow the mouse with a soft light. */
+  [data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+  [data-tilt].is-tilting {
+    transition: transform 0.12s linear;
+  }
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(167 139 250 / 0.18), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
   }
 }
 

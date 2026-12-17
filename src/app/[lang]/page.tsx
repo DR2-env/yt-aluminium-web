@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, EnvelopeSimple, MagnifyingGlass, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
@@ -68,12 +69,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="ambient">
         <div className={`${wrap} grid grid-cols-1 items-center gap-12 pb-3 pt-5 sm:pb-14 md:pt-10 lg:grid-cols-12 lg:gap-10`}>
           <div className="lg:col-span-7">
-            <h1 className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>
-            <p className="mt-3 max-w-[36ch] text-lg leading-snug sm:mt-4 md:text-2xl">{d.home.heroSub}</p>
-            <p className="mt-3 hidden max-w-[48ch] text-[15px] leading-relaxed text-muted sm:block md:text-base">{d.home.heroText}</p>
+            <h1 data-hero style={{ "--i": 0 } as React.CSSProperties} className="display text-balance text-[2.1rem] sm:text-6xl lg:text-[clamp(2.75rem,8vh,4.25rem)]">{d.home.heroTitle}</h1>
+            <p data-hero style={{ "--i": 1 } as React.CSSProperties} className="mt-3 max-w-[36ch] text-lg leading-snug sm:mt-4 md:text-2xl">{d.home.heroSub}</p>
+            <p data-hero style={{ "--i": 2 } as React.CSSProperties} className="mt-3 hidden max-w-[48ch] text-[15px] leading-relaxed text-muted sm:block md:text-base">{d.home.heroText}</p>
 
             {/* Product search by code or name; the Products page reads ?q=. */}
-            <form action={p("/products")} method="get" role="search" className="mt-4 flex max-w-[620px] items-center gap-2 rounded-full border border-ink/20 bg-white p-1.5 ps-4 shadow-card sm:mt-7 sm:p-2 sm:ps-5">
+            <form data-hero style={{ "--i": 3 } as React.CSSProperties} action={p("/products")} method="get" role="search" className="mt-4 flex max-w-[620px] items-center gap-2 rounded-full border border-ink/20 bg-white p-1.5 ps-4 shadow-card sm:mt-7 sm:p-2 sm:ps-5">
               <MagnifyingGlass size={18} className="shrink-0 text-muted" aria-hidden />
               <label htmlFor="home-search" className="sr-only">{d.catalogue.searchLabel}</label>
               <input id="home-search" name="q" type="search" placeholder={d.catalogue.searchPlaceholder} className="h-11 min-w-0 flex-1 bg-transparent text-base placeholder:text-muted focus:outline-none" />
@@ -83,7 +84,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </form>
 
             {/* Visit or call: the main thing this page is for. */}
-            <div className="mt-4 grid max-w-[620px] gap-3 rounded-2xl bg-white p-4 shadow-card sm:grid-cols-2 sm:gap-5 sm:p-6">
+            <div data-hero style={{ "--i": 4 } as React.CSSProperties} className="mt-4 grid max-w-[620px] gap-3 rounded-2xl bg-white p-4 shadow-card sm:grid-cols-2 sm:gap-5 sm:p-6">
               <div>
                 <p className="eyebrow text-muted">{d.home.visitTitle}</p>
                 <p className="mt-2 text-[15px]">{fullAddress}</p>
@@ -123,8 +124,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
           </div>
 
-          <Link href={p(productHref(hero))} className="group hidden lg:col-span-5 lg:block" aria-label={`${hero.code} ${tc(lang, hero.name)}`}>
-            <div className="blueprint rounded-2xl bg-white shadow-card p-6 transition-colors group-hover:border-ink/30 md:p-8">
+          <Link href={p(productHref(hero))} data-hero style={{ "--i": 3 } as React.CSSProperties} className="group hidden lg:col-span-5 lg:block" aria-label={`${hero.code} ${tc(lang, hero.name)}`}>
+            <div data-tilt className="blueprint rounded-2xl bg-white shadow-card p-6 transition-colors group-hover:border-ink/30 md:p-8">
               <SectionDrawing section={heroSection} finish="MM" dims={hero.dims} showDims className="mx-auto aspect-[4/3] w-full max-w-[400px] text-ink lg:max-h-[42vh]" title={tc(lang, hero.name)} />
               <p className="mt-4 flex items-center justify-between text-sm">
                 <span>
@@ -225,7 +226,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {[...d.edge.stats, [String(RANGES.length), d.aboutPage.facts.ranges], [String(COLOUR_CODES.length), d.aboutPage.facts.finishes]].map(([n, label]) => (
               <div key={label} data-reveal>
                 <dt className="sr-only">{label}</dt>
-                <dd className="display whitespace-nowrap text-5xl md:text-6xl" dir="auto">{n}</dd>
+                <dd data-count className="display whitespace-nowrap text-5xl tabular-nums md:text-6xl" dir="auto">{n}</dd>
                 <dd className="mt-2 text-[15px] text-muted md:text-base">{label}</dd>
               </div>
             ))}
