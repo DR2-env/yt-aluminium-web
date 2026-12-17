@@ -31,7 +31,7 @@ export default async function FinishesPage({ params }: PageProps<"/[lang]/finish
       <p className="mt-3 max-w-[70ch] leading-relaxed text-muted">{d.finishesPage.intro}</p>
       {groups.map((g) => (
         <section key={g.title} className="mt-12">
-          <h2 className="border-b border-line pb-2 text-lg font-medium">{g.title}</h2>
+          <h2 className="border-b border-line pb-2 text-lg font-semibold">{g.title}</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {g.codes.map((code) => (
               <Link key={code} href={`${localePath(lang, "/products")}?fin=${code}`} className="lift group overflow-hidden rounded-2xl border border-line bg-surface shadow-card hover:border-line-strong">

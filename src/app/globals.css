@@ -215,8 +215,8 @@ p {
 
 /* Large headings: regular weight, slightly tight. Clean without being faint. */
 @utility display {
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  font-weight: 550; /* heavier than regular: easier to read on the glow */
+  letter-spacing: -0.03em;
   line-height: 1.04;
 }
 

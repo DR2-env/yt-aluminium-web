@@ -300,7 +300,7 @@ export function ProductConfigurator({ product, s }: { product: ConfigProduct; s:
           </fieldset>
         )}
 
-        <h2 className="mt-6 text-[15px] font-medium">{s.specs}</h2>
+        <h2 className="mt-6 text-[15px] font-semibold">{s.specs}</h2>
         <dl className="mt-2 divide-y divide-line border-y border-line text-[15px]">
           {specs.map(({ k, val, ltr }) => (
             <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2.5">

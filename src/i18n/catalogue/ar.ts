@@ -11,12 +11,12 @@ const ar: Record<string, string> = {
   Flyscreen: "مناخل (شبك حشرات)",
   "Flyscreen and Pet Mesh": "شبك المناخل وشبك الحيوانات الأليفة",
   "Partition System": "نظام القواطع",
-  Blinds: "الستائر المعدنية والدوارة",
+  Blinds: "ستائر عمودية ورول",
   "Curtain Rod and Track": "قضبان ومسارات الستائر",
   "Aluminium Angle": "زوايا الألمنيوم",
   "Stainless Steel Mesh": "شبك الفولاذ المقاوم للصدأ",
   "Grills and Security Mesh": "الشبكات الحديدية والشبك الأمني",
-  "Pile and Glazing Wedge": "الفرش العازلة وأسافين الزجاج",
+  "Pile and Glazing Wedge": "الفرشاة العازلة وأسافين الزجاج",
   Hardware: "الإكسسوارات المعدنية",
   Locks: "الأقفال",
   // Range descriptions
@@ -39,7 +39,7 @@ const ar: Record<string, string> = {
   "45 × 25 mm partition system for office and shopfitting: frames, glazing beads, door jambs, skirting and corners. Black Matte, white or clear anodised.":
     "نظام قواطع 45 × 25 مم للمكاتب وتجهيز المحلات: إطارات وكشوف زجاج وحلوق أبواب ووزرات وزوايا. أسود مطفي أو أبيض أو أنودايز فضي.",
   "Vertical blind track and tilt rod, roller blind tubes, bottom bar, clutches and end caps.":
-    "مسار الستائر العمودية وقضيب الإمالة، وأنابيب الستائر الدوارة، والقضيب السفلي، والقوابض، والأغطية الطرفية.",
+    "مسار الستائر العمودية وقضيب الإمالة، وأنابيب ستائر الرول، والقضيب السفلي، والقوابض، والأغطية الطرفية.",
   "Curtain rods and commercial and style curtain tracks, with wheels, carriers, end caps and wall and ceiling brackets.":
     "قضبان ستائر ومسارات ستائر تجارية وزخرفية، مع عجلات وحوامل وأغطية طرفية وحوامل جدارية وسقفية.",
   "Unequal and equal aluminium angles from 12 × 12 to 50 × 50 mm in 6.5 m lengths, available in almost every finish we offer.":
@@ -69,7 +69,7 @@ const ar: Record<string, string> = {
   "Corners and clips": "الزوايا والمشابك",
   Spline: "حبال التثبيت",
   "Vertical blind": "الستائر العمودية",
-  "Roller blind": "الستائر الدوارة",
+  "Roller blind": "ستائر الرول",
   "Curtain rod": "قضيب الستارة",
   "Curtain track": "مسار الستارة",
   Hinges: "المفصلات",
@@ -179,9 +179,9 @@ const ar: Record<string, string> = {
   "38 mm Tube": "أنبوب 38 مم",
   "45 mm Tube": "أنبوب 45 مم",
   "Bottom Bar": "القضيب السفلي",
-  "38 mm Roller Blind Clutch": "قابض ستارة دوارة 38 مم",
+  "38 mm Roller Blind Clutch": "قابض ستارة رول 38 مم",
   "4.5 × 6 Connector": "وصلة 4.5 × 6",
-  "Roller Oval End Cap": "غطاء طرفي بيضاوي للستارة الدوارة",
+  "Roller Oval End Cap": "غطاء طرفي بيضاوي لستارة الرول",
   "Curtain Rod": "قضيب الستارة",
   "Curtain Rod Wall Bracket": "حامل جداري لقضيب الستارة",
   "Curtain Rod Ceiling Bracket": "حامل سقفي لقضيب الستارة",

@@ -61,6 +61,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {d.home.sendList}
         </a>
       )}
+      <a href={`mailto:${SITE.email}`} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium hover:border-ink">
+        <EnvelopeSimple size={18} />
+        {d.home.emailUs}
+      </a>
     </div>
   );
 
